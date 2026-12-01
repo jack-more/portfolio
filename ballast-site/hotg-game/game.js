@@ -119,11 +119,12 @@ const whose = () => S.mode === 'pp' ? `<span class="who o${S.cur}">${nm(S.cur)}<
 function render() { app.innerHTML = ({title, how, draft, scenario, handoff, lineup, coach, result, end})[S.screen](); window.scrollTo(0, 0) }
 function title() {
   return `<section class="title"><img class="t-lock" src="img/lockup-crop.png" alt="History of the Game">
-   <div class="t-ball"><img src="img/ball-a.jpg" alt="The HOTG ball"></div>
-   <h1>Legends Fantasy Game</h1><p>Two coaches. Draft your eight from 58 legends, start your five and outscore each other over four quarters.</p>
-   <div class="row"><button class="btn" data-mode="pp">Play a friend</button><button class="btn ghost" data-mode="cpu">Play the computer</button></div>
-   <div class="row"><button class="link" data-go="how">How it works</button></div>
-   <p class="fine">Digital prototype · two players on one device · demo ratings · rules from Baron’s quick start</p></section>`;
+   <div class="hero"><img class="hero-ball" src="img/ball-a.jpg" alt="The HOTG ball">
+    <div class="hero-copy"><span class="hero-tag">Starter set · two coaches</span><h1>Legends<br>Fantasy Game</h1>
+     <p>Draft your eight from 58 legends, start your five and outscore each other over four quarters.</p>
+     <div class="row"><button class="btn cream" data-mode="pp">Play a friend</button><button class="btn ghost-c" data-mode="cpu">Play the computer</button></div>
+     <button class="link-c" data-go="how">How it works</button></div></div>
+   <p class="fine">Digital prototype · demo ratings and scoring · rules from Baron’s quick start</p></section>`;
 }
 function how() {
   const steps = [['Build your 8', 'Take turns drafting legends until each coach has eight. Everyone starts at 3 energy.'], ['Draw a scenario', 'One shared scenario changes the game before tip-off.'],

@@ -115,3 +115,23 @@ h1,h2,h3,p{margin:0}
 .c-art .mono em{position:absolute;font:700 22px Heros;font-style:normal;color:var(--cream);bottom:44px}
 .c-art .mono .bl{margin-top:-30px}
 .c-type{position:relative;z-index:1;width:100%;text-align:center;background:linear-gradient(transparent,rgba(27,23,20,.85));color:var(--cream);padding:22px 6px 8px;font:700 13px Heros}
+
+/* title hero: the ball on blue, words on the blue */
+.title{padding-top:4px}
+.hero{position:relative;width:100%;margin:18px 0 0;border-radius:20px;overflow:hidden;background:#1942C8;display:grid;grid-template-columns:1fr}
+.hero-ball{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:22% 50%;display:block}
+.hero-copy{padding:4px 22px 26px;color:var(--cream);background:#1942C8}
+.hero-tag{display:inline-block;align-self:flex-start;font:700 13px Heros;color:#1942C8;background:var(--cream);border-radius:999px;padding:6px 12px}
+.hero-copy h1{font:700 clamp(40px,9vw,84px)/.92 Heros;letter-spacing:-2.5px;margin:14px 0 12px;color:var(--cream)}
+.hero-copy p{font:400 18px/1.45 Heros;color:rgba(248,242,236,.85);max-width:440px}
+.btn.cream{background:var(--cream);color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.btn.ghost-c{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 2px var(--cream)}
+.link-c{all:unset;cursor:pointer;display:inline-block;margin-top:18px;font:700 16px Heros;color:var(--cream);text-decoration:underline;text-underline-offset:4px}
+@media (min-width:760px){
+ .hero{grid-template-columns:1fr;min-height:520px}
+ .hero-ball{position:absolute;left:-9%;top:0;height:100%;width:auto;aspect-ratio:auto;max-width:none}
+ .hero-copy{position:relative;margin-left:auto;width:50%;padding:56px 52px 48px 0;background:none;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+ .hero-copy h1{font-size:clamp(56px,6.2vw,84px)}
+}
+.hero-ball{-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent);mask-image:linear-gradient(to bottom,#000 80%,transparent)}
+@media (min-width:760px){.hero-ball{-webkit-mask-image:linear-gradient(to right,#000 72%,transparent);mask-image:linear-gradient(to right,#000 72%,transparent)}}
