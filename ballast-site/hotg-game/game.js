@@ -1,6 +1,5 @@
-// HOTG Legends Fantasy Game, digital prototype. Two players on one device (pass and play), or one player against the computer.
-// Flow follows Baron's quick-start cards: build your 8, draw a scenario, start your 5, draw 4, coach, lock, score, four quarters, ties go to overtime.
-// Player ratings and the scoring numbers are demo values until Baron's card list and rulebook arrive. No player images are used.
+// HOTG Legends Fantasy Game, digital prototype. Open five packs, build your five, then watch the game play out against a friend or the computer.
+// Built on Baron's Legends Fantasy Game. Player ratings and the game engine are demo values until Baron's card list and rulebook arrive.
 (() => {
 const app = document.querySelector('#app');
 const COL = {red:'#D7263D', blue:'#2E3FB0', green:'#17963F', yel:'#F5C400', ink:'#1B1714', cream:'#F8F2EC', ball:'#B04B1C'};
@@ -26,7 +25,7 @@ const CITY = {
   'Toronto':['#CE1141', '#1B1714'], 'Atlanta':['#E03A3E', '#C1D32F'], 'Oklahoma City':['#007AC1', '#EF3B24'], 'Minneapolis':['#0C2340', '#78BE20'],
   'Cleveland':['#860038', '#FDBB30'], 'Denver':['#0E2240', '#FEC524'], 'Indiana':['#002D62', '#FDBB30'], 'Memphis':['#5D76A9', '#12173F'],
   'New Jersey':['#002A60', '#CD1041'], 'Milwaukee':['#00471B', '#EEE1C6'], 'Brooklyn':['#1B1714', '#F8F2EC']};
-const P = (name, city, type, o, d, p, best, face) => ({id:name.replace(/\W/g, ''), name, city, type, o, d, p, best, face, a:CITY[city][0], b:CITY[city][1]});
+const P = (name, city, type, o, d, p, best, face) => ({id:name.replace(/\W/g, ''), name, city, type, o, d, p, best, face, cut:face ? face.replace('img/f/', 'img/c/').replace('.jpg', '.webp') : null, a:CITY[city][0], b:CITY[city][1]});
 const F = n => 'img/f/' + n + '.jpg';
 const ALL = [
   // Baron's named legends
@@ -65,123 +64,126 @@ const ALL = [
 const POOLSIZE = 24;
 const drawPool = () => { const baron = shuffle(ALL.slice(0, 9)).slice(0, 5), rest = shuffle(ALL.slice(9)).slice(0, POOLSIZE - 5); return shuffle([...baron, ...rest]) };
 
-// ---------- scenarios (one shared, drawn before tip-off)
-const SCEN = [
-  {t:'Playoff intensity', d:'Defense travels. Every defender’s stop counts double.', mod:{stop:2}},
-  {t:'Run and gun', d:'Fast pace. Playmakers and secondary scorers get +2.', mod:{pp:2, ss:2}},
-  {t:'Home crowd', d:'The building is loud. The team that’s behind gets +4 each quarter.', mod:{trail:4}},
-  {t:'Rivalry night', d:'Big games make big moments. Every Moment is worth +2 more.', mod:{moment:2}},
-  {t:'Shootout', d:'Shooters cook. A primary scorer in their best role gets +4 instead of +2.', mod:{psfit:2}},
-  {t:'Back-to-back', d:'Tired legs. Bench players recover 2 energy instead of 1.', mod:{rest:2}}];
-
-// ---------- quarter deck
-const DECK = [
-  ...Array(5).fill({k:'boost', t:'Boost', d:'+3 to one active player this quarter.', target:'any'}),
-  ...Array(3).fill({k:'energy', t:'Second wind', d:'+1 energy to one player.', target:'any'}),
-  ...Array(2).fill({k:'timeout', t:'Timeout', d:'+1 energy to your whole active five.', target:'none'}),
-  {k:'moment', role:'PS', t:'Buzzer beater', d:'Moment: +6 to your primary scorer.', target:'none'},
-  {k:'moment', role:'SS', t:'And-one', d:'Moment: +5 to your secondary scorer.', target:'none'},
-  {k:'moment', role:'PP', t:'No-look dime', d:'Moment: +6 to your primary playmaker.', target:'none'},
-  {k:'moment', role:'PD', t:'Chase-down block', d:'Moment: +5 to your primary defender, and +2 stop.', target:'none'},
-  {k:'moment', role:'GG', t:'Hustle play', d:'Moment: +5 to your glue guy.', target:'none'},
-  ...Array(2).fill({k:'mboost', t:'Moment boost', d:'+3 to an active Moment. Only this can stack on a Moment.', target:'none'})];
-const SNAKE = [0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0];
-
 // ---------- state
+const TC = ['#D7263D', '#2E3FB0'];
 let S;
-const team = () => ({team:[], roles:{}, hand:[], played:[], energy:{}});
-const fresh = (mode = 'pp') => ({mode, screen:'title', pool:drawPool(), pick:0, owner:{}, scen:null, q:0, score:[0, 0], T:[team(), team()], cur:0,
-  sel:null, pending:null, last:null, after:null});
+const fresh = (mode = 'pp') => ({mode, screen:'title', cur:0, used:new Set(), pack:[], packN:0, lineup:[{}, {}], pick:null,
+  score:[0, 0], q:1, box:{}, feed:[], mods:[{}, {}], speed:1, running:false});
 S = fresh();
-const NAMES = () => S.mode === 'cpu' ? ['You', 'CPU'] : ['Player 1', 'Player 2'];
-const me = () => S.T[S.cur], nm = i => NAMES()[i];
+const nm = i => S.mode === 'cpu' ? ['You', 'CPU'][i] : ['Player 1', 'Player 2'][i];
+const players = i => ROLES.map(r => S.lineup[i][r.k]).filter(Boolean);
 
-// ---------- view helpers
-const chip = (k, small) => `<i class="chip ${small ? 'sm' : ''}" data-k="${k}">${k}</i>`;
-const pips = e => `<span class="pips">${[0, 1, 2].map(i => `<i class="${i < e ? 'on' : ''}"></i>`).join('')}<b>${e}</b></span>`;
-const short = n => n.split(' ').slice(-1)[0];
-function card(c, o = {}) {
-  const e = o.energy ?? null, role = o.role ? chip(o.role, true) : '', own = o.own ? `<span class="own o${o.own - 1}">${o.ownName}</span>` : '';
-  return `<button class="card ${o.cls || ''}" data-id="${c.id}" style="--a:${c.a};--b:${c.b}" ${o.dis ? 'disabled' : ''}>${own}
-   <span class="c-top"><span class="c-city">${bloom(c.b, c.b, c.a, 26)}</span><span class="c-name"><b>${c.name}</b><em>${c.city}</em></span>${role}</span>
-   <span class="c-art">${c.face ? `<img class="face" src="${c.face}" alt="${c.name}" loading="lazy">` : `<span class="mono">${bloom(c.a, COL.ball, COL.cream, 70, 'big')}<em>${c.name.split(' ').map(w => w[0]).join('')}</em></span>`}<span class="c-type">${c.type}</span></span>
-   <span class="c-stats"><span><em>Off</em><b>${c.o}</b></span><span><em>Def</em><b>${c.d}</b></span><span><em>Play</em><b>${c.p}</b></span></span>
-   <span class="c-foot"><span>Best as ${c.best}</span>${e === null ? '' : pips(e)}</span></button>`;
+// ---------- helpers
+const chip = (k, small) => `<i class="chip ${small ? 'sm' : ''}">${k}</i>`;
+const ini = c => c.name.split(' ').map(w => w[0]).join('').slice(0, 2);
+const face = (c, size = 48, ring) => `<span class="fc" style="width:${size}px;height:${size}px;--a:${c.a};--b:${c.b}${ring ? `;box-shadow:0 0 0 3px ${ring}` : ''}">${c.cut ? `<img src="${c.cut}" alt="">` : `<em style="font-size:${Math.round(size * .36)}px">${ini(c)}</em>`}</span>`;
+const fit = (c, r) => c.best === r;
+const roleVal = (c, r) => ROLE[r].v(c) + (fit(c, r) ? 2 : 0);
+function rating(i) {
+  const L = S.lineup[i], ps = ROLES.map(r => L[r.k] ? roleVal(L[r.k], r.k) : 0);
+  const off = ROLES.reduce((a, r) => a + (L[r.k] ? L[r.k].o + (fit(L[r.k], r.k) ? 1 : 0) : 0), 0);
+  const def = ROLES.reduce((a, r) => a + (L[r.k] ? L[r.k].d + (r.k === 'PD' ? 2 : 0) : 0), 0);
+  const play = ROLES.reduce((a, r) => a + (L[r.k] ? L[r.k].p : 0), 0);
+  return {ovr:Math.round(40 + ps.reduce((a, b) => a + b, 0) * 1.25), off, def, play};
 }
-const qlabel = q => ({moment:'Moment', mboost:'Moment boost', energy:'Energy', timeout:'Timeout', boost:'Boost'})[q.k];
-const qcard = (q, i, o = {}) => `<button class="qc qc-${q.k} ${o.cls || ''}" data-i="${i}" ${o.dis ? 'disabled' : ''}><span class="qc-t">${qlabel(q)}</span><b>${q.t}</b><span>${q.d}</span></button>`;
-const qname = () => S.q > 4 ? 'OT' : 'Q' + Math.max(1, S.q);
-const scoreboard = () => `<div class="sb"><div class="sb-t"><span>${nm(0)}</span><b>${S.score[0]}</b></div><div class="sb-q">${qname()}</div><div class="sb-t"><b>${S.score[1]}</b><span>${nm(1)}</span></div></div>`;
-const head = (t, sub) => `<header class="top">${bloom(COL.red, COL.ball, COL.cream, 34)}<div><h1>${t}</h1>${sub ? `<p>${sub}</p>` : ''}</div></header>`;
-const whose = () => S.mode === 'pp' ? `<span class="who o${S.cur}">${nm(S.cur)}</span>` : '';
 
 // ---------- screens
-function render() { app.innerHTML = ({title, how, draft, scenario, handoff, lineup, coach, result, end})[S.screen](); window.scrollTo(0, 0) }
+function render() {
+  const keep = S.keep; S.keep = false;
+  app.innerHTML = ({title, how, packs, built, matchup, game, final})[S.screen]() + (S.sheet ? `<div class="sheet-bg" data-act="close"></div><div class="sheet">${S.sheet()}</div>` : '');
+  if (!keep) window.scrollTo(0, 0);
+  if (S.screen === 'game') mountGame();
+}
 function title() {
-  return `<section class="title"><img class="t-lock" src="img/lockup-crop.png" alt="History of the Game">
-   <div class="hero"><img class="hero-ball" src="img/ball-a.jpg" alt="The HOTG ball">
-    <div class="hero-copy"><span class="hero-tag">Starter set · two coaches</span><h1>Legends<br>Fantasy Game</h1>
-     <p>Draft your eight from 58 legends, start your five and outscore each other over four quarters.</p>
-     <div class="row"><button class="btn cream" data-mode="pp">Play a friend</button><button class="btn ghost-c" data-mode="cpu">Play the computer</button></div>
-     <button class="link-c" data-go="how">How it works</button></div></div>
-   <p class="fine">Digital prototype · demo ratings and scoring · rules from Baron’s quick start</p></section>`;
+  const pick = ['BaronDavis', 'DwyaneWade', 'KevinGarnett'].map(id => ALL.find(c => c.id === id));
+  return `<section class="ti"><div class="ti-g"></div><div class="ti-burst">${bloom(COL.cream, COL.cream, '#0D0B0A', 900)}</div>
+   <div class="ti-cuts">${pick.map((c, k) => `<img class="ti-c c${k}" src="${c.cut}" alt="${c.name}">`).join('')}</div>
+   <div class="ti-top"><img src="img/lockup-ondark.png" alt="History of the Game"><span>Legends only.</span></div>
+   <div class="ti-copy"><h1><em>Legends</em>Fantasy<br>Game</h1><p>Open five packs. Build your five from 58 legends. Watch them play it out.</p>
+    <div class="row"><button class="btn cream" data-mode="pp">Play a friend</button><button class="btn ghost-c" data-mode="cpu">Play the computer</button></div>
+    <button class="link-c" data-go="how">How it works</button></div></section>`;
 }
 function how() {
-  const steps = [['Build your 8', 'Take turns drafting legends until each coach has eight. Everyone starts at 3 energy.'], ['Draw a scenario', 'One shared scenario changes the game before tip-off.'],
-    ['Start your 5', 'Field five, bench three. Give each starter a role: PS, SS, PP, PD and GG.'], ['Draw 4', 'Each quarter each coach draws four cards and can play two.'],
-    ['Lock and score', 'Both coaches lock their five. Starters score from their role, then lose 1 energy; the bench gets 1 back.'], ['Four quarters', 'Highest score wins. A tie goes to overtime.']];
-  return head('How it works') + `<ol class="steps">${steps.map((s, i) => `<li><span class="bul b${i % 4}">${i + 1}</span><div><b>${s[0]}</b><p>${s[1]}</p></div></li>`).join('')}</ol>
-   <div class="roles">${ROLES.map(r => `<div>${chip(r.k)}<span><b>${r.name}</b>${r.how}. +2 in the card’s best role. Half value at 0 energy.</span></div>`).join('')}</div>
-   <p class="fine">With a friend, pass the phone when asked so each coach sets a lineup and plays cards in private. Role meanings, ratings and scoring are stand-ins until Baron’s rulebook and card list.</p>
+  const st = [['Open a pack', 'Four legends come out. Pick one.'], ['Give him a role', 'Primary scorer, secondary scorer, playmaker, defender or glue guy. Players in their best role get a bonus.'],
+    ['Five packs, five starters', 'Then your friend builds theirs.'], ['Tip off', 'Watch the game play out. Between quarters, each coach makes one call.']];
+  return `<header class="top"><h1>How it works</h1></header><ol class="steps">${st.map((s, i) => `<li><span class="bul b${i % 4}">${i + 1}</span><div><b>${s[0]}</b><p>${s[1]}</p></div></li>`).join('')}</ol>
+   <h3 class="sub">The five roles</h3><div class="roles">${ROLES.map(r => `<div>${chip(r.k)}<span><b>${r.name}</b>${r.how}.</span></div>`).join('')}</div>
    <div class="row"><button class="btn" data-mode="pp">Play a friend</button><button class="btn ghost" data-mode="cpu">Play the computer</button></div>`;
 }
-function draft() {
-  const done = S.pick >= 16, who = SNAKE[S.pick];
-  const sub = done ? 'Both rosters are set.' : `${nm(who)} ${S.mode === 'cpu' && who === 0 ? 'pick' : 'picks'} next · pick ${S.pick + 1} of 16`;
-  return head('Build your 8', sub) + `<div class="drafted">${[0, 1].map(i => `<div><span class="own o${i}">${nm(i)}</span><b>${S.T[i].team.length} / 8</b></div>`).join('')}</div>
-   <div class="grid">${S.pool.map(c => { const o = S.owner[c.id]; return card(c, {cls:o !== undefined ? 'taken' : '', dis:done || o !== undefined, own:o !== undefined ? o + 1 : 0, ownName:o !== undefined ? nm(o) : ''}) }).join('')}</div>
-   <div class="bar"><span>${done ? 'Draft complete' : nm(who) + ' on the clock'}</span><button class="btn" data-act="draftdone" ${done ? '' : 'disabled'}>Draw the scenario</button></div>`;
+function board(i, highlight) {
+  const L = S.lineup[i];
+  return `<div class="lb">${ROLES.map(r => { const c = L[r.k];
+    return `<div class="lb-s ${c ? 'full' : ''} ${highlight && !c ? 'open' : ''}">${chip(r.k, true)}${c ? `${face(c, 40)}<span class="lb-n"><b>${c.name}</b><em>${roleVal(c, r.k)} pts${fit(c, r.k) ? ' · best role' : ''}</em></span>` : `<span class="lb-n"><b>${r.name}</b><em>Open</em></span>`}</div>` }).join('')}</div>`;
 }
-function scenario() {
-  return head('The scenario', 'Drawn before tip-off. It applies to both teams.') +
-   `<div class="scen"><img src="img/board-hoop.jpg" alt=""><div><span class="tag">Scenario</span><h2>${S.scen.t}</h2><p>${S.scen.d}</p></div></div>
-   <div class="row"><button class="btn" data-act="startq">Start your 5</button></div>`;
+function poster(c, extra = '') {
+  const parts = c.name.split(' '), first = parts.length > 1 ? parts.slice(0, -1).join(' ') : '', last = parts[parts.length - 1];
+  const bar = (k, v) => `<span class="ps-r"><i>${k}</i><span class="ps-b"><span style="width:${v * 20}%"></span></span><b>${v}</b></span>`;
+  return `<span class="po" style="--a:${c.a};--b:${c.b}"><span class="po-g"></span><span class="po-burst">${bloom(COL.cream, COL.cream, '#0D0B0A', 300)}</span>
+   ${c.cut ? `<img class="po-cut" src="${c.cut}" alt="${c.name}">` : `<span class="po-mono">${ini(c)}</span>`}
+   <span class="po-city">${c.city}</span><span class="po-mark"><i></i><i></i></span>
+   <span class="po-name"><em>${first}</em><b>${last}</b></span>
+   <span class="po-st">${bar('OFF', c.o)}${bar('DEF', c.d)}${bar('PLAY', c.p)}</span>
+   <span class="po-ft"><span>${c.type}</span>${chip(c.best, true)}</span>${extra}</span>`;
 }
-function handoff() {
-  return `<section class="hand-off">${bloom(COL.red, COL.ball, COL.cream, 96)}<h1>Pass to ${nm(S.cur)}</h1><p>${nm(1 - S.cur)}, no peeking. ${S.after === 'lineup' ? 'Set your five in private.' : 'Play your cards in private.'}</p>
-   <button class="btn" data-act="ready">I’m ${nm(S.cur)}</button></section>`;
+function bigCard(c) { return `<button class="pk" data-pick="${c.id}">${poster(c)}</button>` }
+function packs() {
+  const i = S.cur;
+  const fl = S.flash ? `<div class="flash">${S.flash}</div>` : ''; S.flash = null;
+  return fl + `<div class="stage-h" style="--t:${TC[i]}"><span>${nm(i)} · build your five</span><b>Pack ${S.packN + 1} of 5</b><em>Pick one legend, then choose his role.</em></div>
+   ${board(i, true)}<div class="packs">${S.pack.map(bigCard).join('')}</div>
+   <div class="row"><button class="link" data-act="reroll">Don’t like this pack? Open a new one (${S.rerolls[i]} left)</button></div>`;
 }
-function lineup() {
-  const T = me(), need = ROLES.filter(r => !T.roles[r.k]);
-  return head(`${S.q > 4 ? 'Overtime' : 'Quarter ' + S.q}: start your 5`, 'Tap a player, then tap a role. Tap a filled role to clear it.') + whose() + scoreboard() +
-   `<div class="slots">${ROLES.map(r => { const id = T.roles[r.k], c = id && T.team.find(x => x.id === id);
-     return `<button class="slot ${c ? 'full' : ''}" data-role="${r.k}">${chip(r.k)}<span>${c ? `<b>${c.name}</b><em>${r.name} · worth ${val(c, r.k, T)}</em>` : `<b>${r.name}</b><em>Empty</em>`}</span></button>` }).join('')}</div>
-   <h3 class="sub">Your eight</h3><div class="grid">${T.team.map(c => { const r = roleOf(T, c.id);
-     return card(c, {energy:T.energy[c.id], role:r, cls:(S.sel === c.id ? 'sel' : '') + (r ? ' active' : ' bench')}) }).join('')}</div>
-   <div class="bar"><button class="btn ghost" data-act="auto">Best lineup</button><button class="btn" data-act="lineupdone" ${need.length ? 'disabled' : ''}>Coach the quarter</button></div>`;
+function roleSheet() {
+  const c = S.pack.find(x => x.id === S.pick), L = S.lineup[S.cur];
+  return `<div class="sh-po">${poster(c)}</div><div class="sh-h">Where does ${c.name} play?</div><div class="list">${ROLES.filter(r => !L[r.k]).sort((a, b) => roleVal(c, b.k) - roleVal(c, a.k)).map(r =>
+    `<button class="lr" data-role="${r.k}">${chip(r.k)}<span class="lr-n"><b>${r.name}</b><em>${fit(c, r.k) ? 'His best role, +2' : r.how}</em></span><span class="worth">${roleVal(c, r.k)}<em>pts</em></span></button>`).join('')}</div>
+   <div class="sh-b"><button class="btn ghost" data-act="close">Pick someone else</button></div>`;
 }
-function coach() {
-  const T = me(), left = 2 - T.played.length;
-  return head(`${S.q > 4 ? 'Overtime' : 'Quarter ' + S.q}: coach`, S.pending ? 'Now tap one of your starters for that card.' : (left ? `Play up to ${left} card${left === 1 ? '' : 's'}, then lock your 5.` : 'Both cards played. Lock your 5.')) + whose() + scoreboard() +
-   `<div class="scen-mini"><span class="tag">Scenario</span><b>${S.scen.t}</b><span>${S.scen.d}</span></div>
-   <h3 class="sub">Your hand</h3><div class="hand">${T.hand.map((q, i) => qcard(q, i, {cls:S.pending && S.pending.i === i ? 'sel' : '', dis:!left || !playable(T, q)})).join('')}</div>
-   ${T.played.length ? `<h3 class="sub">Played</h3><div class="played">${T.played.map(p => `<span>${p.t}${p.on ? ' → ' + p.on : ''}</span>`).join('')}</div>` : ''}
-   <h3 class="sub">Your five</h3><div class="grid five">${ROLES.map(r => { const c = T.team.find(x => x.id === T.roles[r.k]); return card(c, {energy:T.energy[c.id], role:r.k, cls:S.pending ? 'target' : ''}) }).join('')}</div>
-   <div class="bar"><button class="btn ghost" data-act="back">Change lineup</button><button class="btn" data-act="lock">Lock your 5</button></div>`;
+function built() {
+  const i = S.cur, R = rating(i), other = 1 - i;
+  const next = S.mode === 'cpu' ? 'See the matchup' : i === 0 ? `Pass to ${nm(1)}` : 'See the matchup';
+  return `<div class="stage-h" style="--t:${TC[i]}"><span>${nm(i)}</span><b>Your five is set</b><em>Team rating ${R.ovr}</em></div>${board(i)}
+   <div class="bar"><span></span><button class="btn" data-act="builtnext">${next}</button></div>`;
 }
-function result() {
-  const L = S.last, col = (i, x) => `<div class="rs-col"><h3>${nm(i)}</h3>${x.lines.map(l => `<div class="rs-l">${chip(l.role, true)}<span class="nm">${l.name}</span><b>${l.pts}</b></div>`).join('')}
-    ${x.plays.length ? `<div class="rs-pl">${x.plays.map(p => `<span>${p}</span>`).join('')}</div>` : ''}
-    ${x.extra.map(e => `<div class="rs-l ex"><span class="nm">${e[0]}</span><b>${e[1] > 0 ? '+' : ''}${e[1]}</b></div>`).join('')}<div class="rs-tot"><span>Quarter</span><b>${x.total}</b></div></div>`;
-  const last = S.q >= 4 && S.score[0] !== S.score[1];
-  return head(`${L.q > 4 ? 'Overtime' : 'Quarter ' + L.q} scored`, 'The HOTG engine adds a hot-hand roll of 0 to 4 for each side.') + scoreboard() +
-   `<div class="rs">${col(0, L.r[0])}${col(1, L.r[1])}</div><div class="row"><button class="btn" data-act="next">${last ? 'Final score' : S.q >= 4 ? 'Go to overtime' : 'Next quarter'}</button></div>`;
+function teamCard(i) {
+  const R = rating(i);
+  return `<div class="tc" style="--t:${TC[i]}"><div class="tc-h"><b>${nm(i)}</b><span class="ovr">${R.ovr}</span></div>
+   <div class="tc-r"><span>Offense<b>${R.off}</b></span><span>Defense<b>${R.def}</b></span><span>Playmaking<b>${R.play}</b></span></div>
+   <div class="tc-p">${ROLES.map(r => { const c = S.lineup[i][r.k]; return `<div>${face(c, 34)}<span><b>${c.name}</b><em>${r.k}</em></span></div>` }).join('')}</div></div>`;
 }
-function end() {
-  const w = S.score[0] > S.score[1] ? 0 : 1, petals = S.mode === 'cpu' ? (w === 0 ? 8 : 4) : 8;
-  return `<section class="final">${head(`${nm(w)} ${S.mode === 'cpu' && w === 0 ? 'win' : 'wins'}`, `Final ${S.score[0]} – ${S.score[1]}${S.q > 4 ? ' after overtime' : ''}`)}
-   <div class="xp"><svg class="xpb" viewBox="0 0 640 640" aria-hidden="true">${xpPetals(petals)}</svg><div><b>+${petals === 8 ? 500 : 250} XP</b><p>${petals} of 8 petals filled. In the full HOTG app, XP from games fills your bloom toward real rewards.</p></div></div>
-   <div class="row"><button class="btn" data-act="again">Rematch</button><button class="btn ghost" data-go="title">Home</button></div></section>`;
+function matchup() {
+  return `<header class="top"><h1>The matchup</h1><p>Four quarters. Between quarters, each coach makes one call.</p></header>
+   <div class="mu">${teamCard(0)}<div class="vs">vs</div>${teamCard(1)}</div><div class="bar"><span></span><button class="btn" data-act="tip">Tip off</button></div>`;
+}
+// ---------- the game view
+const POS = [[66, 50], [80, 18], [80, 82], [88, 34], [88, 66]];           // PP, PS, SS, GG, PD spots attacking the right hoop
+const ROLEORD = ['PP', 'PS', 'SS', 'GG', 'PD'];
+function game() {
+  const tok = i => ROLES.map(r => { const c = S.lineup[i][r.k]; return `<div class="tk t${i}" id="tk-${i}-${r.k}" title="${c.name}">${face(c, 38, TC[i])}<b class="tn">${short(c.name)}</b></div>` }).join('');
+  return `<div class="sb big"><div class="sb-t"><span style="color:#F27C8A">${nm(0)}</span><b id="s0">${S.score[0]}</b></div><div class="sb-q" id="qq">Q${S.q}</div><div class="sb-t"><b id="s1">${S.score[1]}</b><span style="color:#8FA0F5">${nm(1)}</span></div></div>
+   <div class="court" id="court"><svg viewBox="0 0 940 500" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="rgba(248,242,236,.55)" stroke-width="3">
+    <rect x="6" y="6" width="928" height="488" rx="4"/><line x1="470" y1="6" x2="470" y2="494"/><circle cx="470" cy="250" r="62"/>
+    <rect x="6" y="170" width="170" height="160"/><rect x="764" y="170" width="170" height="160"/><path d="M6 40 L80 40 A230 230 0 0 1 80 460 L6 460"/><path d="M934 40 L860 40 A230 230 0 0 0 860 460 L934 460"/></g>
+    <g fill="#F8F2EC"><circle cx="46" cy="250" r="9"/><circle cx="894" cy="250" r="9"/></g></svg>
+    <div class="ctr">${bloom(COL.red, COL.ball, COL.cream, 70)}</div>${tok(0)}${tok(1)}<div class="ball" id="ball"></div><div class="pop" id="pop"></div></div>
+   <div class="ctl"><button class="btn ghost sm" data-act="speed">${S.speed === 1 ? 'Speed 1x' : 'Speed 4x'}</button><button class="btn ghost sm" data-act="skip">Skip to end of quarter</button></div>
+   <div class="feed" id="feed">${S.feed.slice(0, 40).map(l => `<div class="fl ${l.c || ''}">${l.t}</div>`).join('')}</div>`;
+}
+function final() {
+  const w = S.score[0] > S.score[1] ? 0 : 1, all = [0, 1].flatMap(i => players(i).map(c => ({c, i, ...(S.box[c.id] || {pts:0, ast:0, stk:0})})));
+  const mvp = all.slice().sort((a, b) => (b.pts + b.ast * 1.5 + b.stk * 2) - (a.pts + a.ast * 1.5 + a.stk * 2))[0];
+  const bx = i => `<div class="rs-col" style="border-top:6px solid ${TC[i]}"><h3>${nm(i)} <span>${S.score[i]}</span></h3>${all.filter(x => x.i === i).map(x =>
+    `<div class="rs-l">${face(x.c, 28)}<span class="nm">${x.c.name}</span><span class="bxs">${x.pts} pts · ${x.ast} ast${x.stk ? ' · ' + x.stk + ' stl/blk' : ''}</span></div>`).join('')}</div>`;
+  return `<div class="stage-h" style="--t:${TC[w]}"><span>Final</span><b>${nm(w)} ${S.mode === 'cpu' && w === 0 ? 'win' : 'wins'} ${S.score[w]}–${S.score[1 - w]}</b><em>${S.ot ? 'After overtime' : 'Four quarters'}</em></div>
+   <div class="mvp">${face(mvp.c, 64, TC[mvp.i])}<div><span>Player of the game</span><b>${mvp.c.name}</b><em>${mvp.pts} points, ${mvp.ast} assists</em></div></div>
+   <div class="rs">${bx(0)}${bx(1)}</div>
+   <div class="xp"><svg class="xpb" viewBox="0 0 640 640" aria-hidden="true">${xpPetals(8)}</svg><div><b>+500 XP</b><p>In the full HOTG app, every game fills your bloom toward real rewards.</p></div></div>
+   <div class="row"><button class="btn" data-act="again">Rematch</button><button class="btn ghost" data-go="title">Home</button></div>`;
+}
+function callSheet() {
+  const i = S.calling, opts = S.callOpts;
+  return `<div class="sh-h" style="color:${TC[i]}">${nm(i)}: make your call</div><p class="fine" style="margin:-6px 0 12px">End of ${S.q > 4 ? 'overtime' : 'Q' + S.q}. ${nm(0)} ${S.score[0]}, ${nm(1)} ${S.score[1]}. One call for next quarter.</p>
+   <div class="list">${opts.map((o, k) => `<button class="lr" data-call="${k}"><span class="qc-ic" style="background:${o.col}">${o.ic}</span><span class="lr-n"><b>${o.t}</b><em>${o.d}</em></span></button>`).join('')}</div>`;
 }
 function xpPetals(n) {
   let defs = '<defs>', g = '';
@@ -190,112 +192,129 @@ function xpPetals(n) {
     g += `<g clip-path="url(#xw${i})"><use href="#bloom" style="--pet:${i < n ? COL.red : '#3A332E'};--ball:${n >= 8 ? COL.ball : '#3A332E'};--seam:#1B1714"/></g>` }
   return defs + '</defs>' + g;
 }
+const short = n => n.replace(' Jr.', '').split(' ').slice(-1)[0];
 
-// ---------- rules engine
-const roleOf = (T, id) => Object.keys(T.roles).find(k => T.roles[k] === id) || null;
-function val(c, role, T) {
-  let v = ROLE[role].v(c);
-  if (role === c.best) v += 2 + (role === 'PS' && S.scen.mod.psfit ? S.scen.mod.psfit : 0);
-  const m = S.scen.mod[role.toLowerCase()]; if ((role === 'PP' || role === 'SS') && m) v += m;
-  if (T && T.energy[c.id] === 0) v = Math.floor(v / 2);
-  return v;
+// ---------- packs
+function openPack() {
+  const free = ALL.filter(c => !S.used.has(c.id));
+  const baron = shuffle(free.filter(c => ALL.indexOf(c) < 9)), rest = shuffle(free.filter(c => ALL.indexOf(c) >= 9));
+  S.pack = shuffle([...(Math.random() < .6 && baron.length ? [baron[0]] : []), ...rest]).slice(0, 4);
 }
-const playable = (T, q) => q.k !== 'mboost' || T.played.some(p => p.k === 'moment');
-function scoreSide(T, O, trail) {
-  const lines = [], extra = []; let total = 0; const boosts = {}; let moments = 0;
-  T.played.forEach(p => {
-    if (p.k === 'boost') boosts[p.id] = (boosts[p.id] || 0) + 3;
-    if (p.k === 'moment') moments += (p.role === 'PS' || p.role === 'PP' ? 6 : 5) + (S.scen.mod.moment || 0);
-    if (p.k === 'mboost') moments += 3;
-  });
-  ROLES.forEach(r => { const c = T.team.find(x => x.id === T.roles[r.k]); const v = val(c, r.k, T) + (boosts[c.id] || 0);
-    lines.push({role:r.k, name:c.name, pts:v}); total += v });
-  if (moments) { extra.push(['Moments', moments]); total += moments }
-  const pd = O.team.find(x => x.id === O.roles.PD), stop = (pd ? pd.d * (S.scen.mod.stop || 1) : 0) + (O.played.some(p => p.k === 'moment' && p.role === 'PD') ? 2 : 0);
-  if (stop) { extra.push([`Their defender’s stop`, -stop]); total -= stop }
-  if (trail) { extra.push(['Home crowd', trail]); total += trail }
-  const hot = rnd(5); extra.push(['Hot hand', hot]); total += hot;
-  return {lines, extra, total:Math.max(0, total), plays:T.played.map(p => p.t + (p.on ? ' → ' + p.on : ''))};
+function place(c, r) { S.lineup[S.cur][r] = c; S.used.add(c.id); S.packN += 1; S.pick = null; S.sheet = null;
+  if (S.packN >= 5) { S.screen = 'built'; return } openPack(); S.flash = `${c.name} is your ${ROLE[r].name.toLowerCase()}.` }
+function cpuBuild() {
+  const L = S.lineup[1];
+  for (let n = 0; n < 5; n++) { openPack();
+    let best = null, bv = -1; S.pack.forEach(c => ROLES.forEach(r => { if (L[r.k]) return; const v = roleVal(c, r.k); if (v > bv) { bv = v; best = [c, r.k] } }));
+    L[best[1]] = best[0]; S.used.add(best[0].id) }
 }
-function applyCard(T, q, id) {
-  if (q.k === 'energy') T.energy[id] = Math.min(3, T.energy[id] + 1);
-  if (q.k === 'timeout') Object.values(T.roles).forEach(x => T.energy[x] = Math.min(3, T.energy[x] + 1));
-  const c = id && T.team.find(x => x.id === id);
-  T.played.push({...q, id, on:c ? short(c.name) : ''});
-}
-function scoreQuarter() {
-  const tr = S.scen.mod.trail || 0, lead = Math.sign(S.score[0] - S.score[1]);
-  const r0 = scoreSide(S.T[0], S.T[1], lead < 0 ? tr : 0), r1 = scoreSide(S.T[1], S.T[0], lead > 0 ? tr : 0);
-  S.score[0] += r0.total; S.score[1] += r1.total; S.last = {q:S.q, r:[r0, r1]};
-  S.T.forEach(T => { const act = Object.values(T.roles);
-    T.team.forEach(c => T.energy[c.id] = act.includes(c.id) ? Math.max(0, T.energy[c.id] - 1) : Math.min(3, T.energy[c.id] + (S.scen.mod.rest || 1)));
-    T.played = []; T.hand = [] });
-  S.screen = 'result';
-}
-// ---------- the computer coach
-function bestLineup(T) {
-  T.roles = {}; const used = new Set();
-  ['PS', 'PD', 'PP', 'SS', 'GG'].forEach(r => { let best = null, bv = -1;
-    T.team.forEach(c => { if (used.has(c.id)) return; const v = val(c, r, T) + T.energy[c.id]; if (v > bv) { bv = v; best = c } });
-    T.roles[r] = best.id; used.add(best.id) });
-}
-function cpuCoach(T) {
-  bestLineup(T);
-  const hand = T.hand.slice().sort((a, b) => (b.k === 'moment') - (a.k === 'moment'));
-  for (const q of hand) { if (T.played.length >= 2) break; if (!playable(T, q)) continue;
-    let id = null; if (q.k === 'boost') id = T.roles.PS;
-    if (q.k === 'energy') id = T.team.slice().sort((a, b) => T.energy[a.id] - T.energy[b.id])[0].id;
-    applyCard(T, q, id) }
-}
-function cpuPick() {
-  const T = S.T[1], have = new Set(T.team.map(c => c.best));
-  const free = S.pool.filter(c => S.owner[c.id] === undefined);
-  const score = c => Math.max(...ROLES.map(r => ROLE[r.k].v(c) + (r.k === c.best ? 2 : 0))) + (have.has(c.best) ? 0 : 3);
-  return free.sort((a, b) => score(b) - score(a))[0];
-}
-function take(c) { S.owner[c.id] = SNAKE[S.pick]; S.T[SNAKE[S.pick]].team.push(c); S.pick += 1;
-  while (S.mode === 'cpu' && S.pick < 16 && SNAKE[S.pick] === 1) { const k = cpuPick(); S.owner[k.id] = 1; S.T[1].team.push(k); S.pick += 1 } }
 
-// ---------- flow
-function beginQuarter() { S.T.forEach(T => T.hand = shuffle(DECK).slice(0, 4)); S.cur = 0; S.after = 'lineup'; S.screen = S.mode === 'pp' ? 'handoff' : 'lineup' }
-function afterLineup() {
-  if (S.mode === 'cpu') { S.screen = 'coach'; return }
-  if (S.cur === 0) { S.cur = 1; S.after = 'lineup'; S.screen = 'handoff' } else { S.cur = 0; S.after = 'coach'; S.screen = 'handoff' }
+// ---------- the sim
+const wpick = (arr, w) => { const t = arr.reduce((a, x) => a + w(x), 0); let r = Math.random() * t; for (const x of arr) { r -= w(x); if (r <= 0) return x } return arr[arr.length - 1] };
+const SHOOTW = {PS:2, SS:1.6, PP:1.2, GG:1, PD:.7};
+const isShooter = c => /Shooter|Sixth|Scorer|Slasher|Combo|Wing/.test(c.type);
+function possession(o) {
+  const d = 1 - o, L = S.lineup[o], D = S.lineup[d], M = S.mods[o], DM = S.mods[d];
+  const off = ROLES.map(r => ({c:L[r.k], r:r.k})), def = ROLES.map(r => ({c:D[r.k], r:r.k}));
+  const defAvg = def.reduce((a, x) => a + x.c.d, 0) / 5 + (fit(D.PD, 'PD') ? .3 : 0);
+  const ev = {o, steps:[]};
+  const pp = L.PP;
+  if (Math.random() < .09 + (defAvg - 3) * .03) { const thief = wpick(def, x => x.c.d * (x.r === 'PD' ? 2 : 1)).c, loser = wpick(off, x => 6 - x.c.p).c;
+    bx(thief).stk++; ev.kind = 'to'; ev.from = loser; ev.thief = thief; ev.t = `${thief.name} picks off ${short(loser.name)}`; return ev }
+  const sh = wpick(off, x => x.c.o * SHOOTW[x.r] * (fit(x.c, x.r) ? 1.25 : 1) * (M.boost === x.c.id ? 1.35 : 1));
+  const three = Math.random() < (isShooter(sh.c) ? .38 : .18);
+  let p = .47 + (sh.c.o - 3) * .055 - (defAvg - 3) * .045 + (fit(sh.c, sh.r) ? .04 : 0) + (M.hot ? .04 : 0) - (DM.lock === sh.c.id ? .12 : 0) - (three ? .11 : 0);
+  p = Math.max(.18, Math.min(.72, p));
+  const made = Math.random() < p, passer = sh.c !== pp && Math.random() < .62 ? (Math.random() < .6 ? pp : wpick(off.filter(x => x.c !== sh.c), x => x.c.p).c) : null;
+  ev.kind = made ? 'make' : 'miss'; ev.sh = sh.c; ev.passer = passer; ev.pts = made ? (three ? 3 : 2) : 0;
+  if (made) { bx(sh.c).pts += ev.pts; if (passer) bx(passer).ast++;
+    ev.t = `${sh.c.name} ${three ? 'drains a three' : ['scores inside', 'hits the pull-up', 'finishes at the rim', 'knocks down the jumper'][rnd(4)]}${passer ? `, assist ${short(passer.name)}` : ''}`; }
+  else { const blk = !three && Math.random() < .12 ? wpick(def, x => x.c.d).c : null; if (blk) bx(blk).stk++;
+    ev.t = blk ? `${blk.name} blocks ${short(sh.c.name)}` : `${sh.c.name} misses ${three ? 'from three' : 'the jumper'}`; ev.blk = blk;
+    if (Math.random() < .26) { const reb = wpick(off, x => x.c.d + (x.r === 'GG' || x.r === 'PD' ? 2 : 0)).c; ev.t += `. ${short(reb.name)} with the offensive board`; ev.again = true } }
+  return ev;
 }
-function afterLock() {
-  if (S.mode === 'cpu') { cpuCoach(S.T[1]); return scoreQuarter() }
-  if (S.cur === 0) { S.cur = 1; S.after = 'coach'; S.screen = 'handoff' } else scoreQuarter();
+const bx = c => S.box[c.id] || (S.box[c.id] = {pts:0, ast:0, stk:0});
+
+// ---------- animation
+let timer = null;
+const $ = id => document.getElementById(id);
+function spot(i, r, attackingRight, onD) {
+  const [x, y] = POS[ROLEORD.indexOf(r)]; const xx = onD ? x + 5 : x;
+  return attackingRight ? [xx, y] : [100 - xx, y];
 }
+function setTokens(o) {
+  ROLES.forEach(r => { [0, 1].forEach(i => { const el = $(`tk-${i}-${r.k}`); if (!el) return; const right = o === 0;
+    const [x, y] = spot(i, r.k, right, i !== o); el.style.left = x + '%'; el.style.top = y + '%' }) });
+}
+function ballTo(x, y) { const b = $('ball'); if (b) { b.style.left = x + '%'; b.style.top = y + '%' } }
+function tokPos(i, c) { const r = Object.keys(S.lineup[i]).find(k => S.lineup[i][k] === c); const el = $(`tk-${i}-${r}`); return el ? [parseFloat(el.style.left), parseFloat(el.style.top)] : [50, 50] }
+function pop(txt, x, y, col) { const p = $('pop'); if (!p) return; p.textContent = txt; p.style.left = x + '%'; p.style.top = y + '%'; p.style.background = col; p.classList.remove('on'); void p.offsetWidth; p.classList.add('on') }
+function feed(t, c) { S.feed.unshift({t, c}); const f = $('feed'); if (f) { const d = document.createElement('div'); d.className = 'fl ' + (c || ''); d.textContent = t; f.prepend(d); while (f.children.length > 40) f.lastChild.remove() } }
+function mountGame() { setTokens(S.poss % 2); const h = S.poss % 2 === 0 ? [94, 50] : [6, 50]; ballTo(50, 50); if (S.running) loop() }
+const QPOSS = 40;
+function step() {
+  const o = S.poss % 2, ev = possession(o), dt = S.speed === 1 ? 1 : .25, hoop = o === 0 ? [95, 50] : [5, 50];
+  setTokens(o);
+  const seq = [];
+  if (ev.kind === 'to') { seq.push(() => ballTo(...tokPos(o, ev.from))); seq.push(() => { ballTo(...tokPos(1 - o, ev.thief)); pop('Steal', ...tokPos(1 - o, ev.thief), TC[1 - o]); feed(ev.t, 'd' + (1 - o)) }) }
+  else {
+    seq.push(() => ballTo(...tokPos(o, ev.passer || ev.sh)));
+    if (ev.passer) seq.push(() => ballTo(...tokPos(o, ev.sh)));
+    seq.push(() => { ballTo(...hoop); if (ev.kind === 'make') { S.score[o] += ev.pts; $('s' + o).textContent = S.score[o]; pop('+' + ev.pts, hoop[0] + (o ? 4 : -4), 38, TC[o]); feed(`${ev.t}. ${S.score[0]}–${S.score[1]}`, 'o' + o) }
+      else { if (ev.blk) pop('Block', ...hoop, TC[1 - o]); feed(ev.t, '') } });
+  }
+  let k = 0; const run = () => { if (!S.running) return; if (k < seq.length) { seq[k++](); timer = setTimeout(run, 380 * dt) } else { if (!ev.again) S.poss++; S.qposs++; timer = setTimeout(tick, 260 * dt) } };
+  run();
+}
+function tick() {
+  if (!S.running) return;
+  if (S.qposs >= QPOSS) return endQuarter();
+  step();
+}
+function loop() { clearTimeout(timer); tick() }
+function endQuarter() {
+  S.running = false; S.mods = [{}, {}];
+  const last = S.q >= 4 && S.score[0] !== S.score[1];
+  feed(`End of ${S.q > 4 ? 'overtime' : 'Q' + S.q}: ${nm(0)} ${S.score[0]}, ${nm(1)} ${S.score[1]}`, 'qe');
+  if (last) { S.screen = 'final'; return setTimeout(render, 900) }
+  if (S.q >= 4) S.ot = true;
+  S.calling = 0; S.callOpts = calls(0); S.sheet = callSheet; S.keep = true; setTimeout(render, 700);
+}
+function calls(i) {
+  const L = S.lineup[i], O = S.lineup[1 - i];
+  const star = players(i).slice().sort((a, b) => b.o - a.o)[0], theirs = players(1 - i).slice().sort((a, b) => b.o - a.o)[0];
+  return [{t:`Feed ${star.name}`, d:'He gets more shots and hits more of them next quarter.', ic:'↑', col:COL.red, f:m => m.boost = star.id},
+    {t:`Lock down ${theirs.name}`, d:'Your defense sticks to their best scorer next quarter.', ic:'■', col:COL.blue, f:(m, mo) => mo.lock = theirs.id},
+    {t:'Run your offense', d:'Better looks for the whole team next quarter.', ic:'●', col:COL.green, f:m => m.hot = 1}];
+}
+function nextQuarter() { S.q += 1; S.qposs = 0; S.sheet = null; S.running = true; S.screen = 'game'; feed(S.q > 4 ? 'Overtime' : `Quarter ${S.q}`, 'qe'); render() }
 
 // ---------- input
 app.addEventListener('click', e => {
-  const mode = e.target.closest('[data-mode]'), go = e.target.closest('[data-go]'), act = e.target.closest('[data-act]');
-  if (mode) { S = fresh(mode.dataset.mode); S.screen = 'draft'; return render() }
-  if (go) { S.screen = go.dataset.go; return render() }
+  const t = s => e.target.closest(s);
+  const mode = t('[data-mode]'), go = t('[data-go]'), act = t('[data-act]');
+  if (mode) { S = fresh(mode.dataset.mode); S.rerolls = [2, 2]; S.screen = 'packs'; openPack(); return render() }
+  if (go) { S.running = false; clearTimeout(timer); S.screen = go.dataset.go; S.sheet = null; return render() }
   if (act) return action(act.dataset.act);
-  const cd = e.target.closest('.card'), sl = e.target.closest('.slot'), qc = e.target.closest('.qc');
-  if (S.screen === 'draft' && cd && !cd.disabled) { take(S.pool.find(c => c.id === cd.dataset.id)); return render() }
-  if (S.screen === 'lineup') { const T = me();
-    if (cd) { S.sel = S.sel === cd.dataset.id ? null : cd.dataset.id; return render() }
-    if (sl) { const r = sl.dataset.role;
-      if (S.sel) { Object.keys(T.roles).forEach(k => { if (T.roles[k] === S.sel) delete T.roles[k] }); T.roles[r] = S.sel; S.sel = null } else delete T.roles[r];
-      return render() } }
-  if (S.screen === 'coach') { const T = me();
-    if (qc && !qc.disabled) { const i = +qc.dataset.i, q = T.hand[i];
-      if (q.target === 'any') { S.pending = S.pending && S.pending.i === i ? null : {i}; return render() }
-      applyCard(T, q, null); T.hand.splice(i, 1); S.pending = null; return render() }
-    if (cd && S.pending) { const q = T.hand[S.pending.i]; applyCard(T, q, cd.dataset.id); T.hand.splice(S.pending.i, 1); S.pending = null; return render() } }
+  const pk = t('[data-pick]'); if (pk) { S.pick = pk.dataset.pick; S.sheet = roleSheet; S.keep = true; return render() }
+  const ro = t('[data-role]'); if (ro) { place(S.pack.find(x => x.id === S.pick), ro.dataset.role); return render() }
+  const cl = t('[data-call]'); if (cl) { const o = S.callOpts[+cl.dataset.call], i = S.calling; o.f(S.mods[i], S.mods[1 - i]); feed(`${nm(i)}: ${o.t}`, 'c' + i);
+    if (S.mode === 'pp' && i === 0) { S.calling = 1; S.callOpts = calls(1); S.keep = true; return render() }
+    if (S.mode === 'cpu') { const c = calls(1)[rnd(3)]; c.f(S.mods[1], S.mods[0]); feed(`${nm(1)}: ${c.t}`, 'c1') }
+    return nextQuarter() }
 });
 function action(a) {
-  if (a === 'draftdone') { S.T.forEach(T => T.team.forEach(c => T.energy[c.id] = 3)); S.scen = SCEN[rnd(SCEN.length)]; S.screen = 'scenario' }
-  else if (a === 'startq') { S.q = 1; beginQuarter() }
-  else if (a === 'ready') S.screen = S.after;
-  else if (a === 'auto') { bestLineup(me()); S.sel = null }
-  else if (a === 'lineupdone') { S.sel = null; if (S.fromCoach) { S.fromCoach = false; S.screen = 'coach' } else afterLineup() }
-  else if (a === 'back') { S.pending = null; S.fromCoach = true; S.screen = 'lineup' }
-  else if (a === 'lock') { S.pending = null; afterLock() }
-  else if (a === 'next') { if (S.q >= 4 && S.score[0] !== S.score[1]) S.screen = 'end'; else { S.q += 1; beginQuarter() } }
-  else if (a === 'again') { const m = S.mode; S = fresh(m); S.screen = 'draft' }
+  if (a === 'close') { if (S.screen === 'game') return; S.sheet = null; S.keep = true }
+  else if (a === 'reroll') { if (S.rerolls[S.cur] > 0) { S.rerolls[S.cur]--; openPack() } S.keep = true }
+  else if (a === 'builtnext') {
+    if (S.mode === 'cpu') { cpuBuild(); S.screen = 'matchup' }
+    else if (S.cur === 0) { S.cur = 1; S.packN = 0; openPack(); S.screen = 'packs' } else S.screen = 'matchup' }
+  else if (a === 'tip') { S.screen = 'game'; S.q = 1; S.poss = 0; S.qposs = 0; S.running = true; feed('Tip-off. Quarter 1', 'qe') }
+  else if (a === 'speed') { S.speed = S.speed === 1 ? 4 : 1; const b = e => 0; document.querySelector('[data-act=speed]').textContent = S.speed === 1 ? 'Speed 1x' : 'Speed 4x'; return }
+  else if (a === 'skip') { clearTimeout(timer); while (S.qposs < QPOSS) { const o = S.poss % 2, ev = possession(o); if (ev.kind === 'make') S.score[o] += ev.pts; feed(ev.kind === 'make' ? `${ev.t}. ${S.score[0]}–${S.score[1]}` : ev.t, ev.kind === 'make' ? 'o' + o : ''); if (!ev.again) S.poss++; S.qposs++ }
+    ['s0', 's1'].forEach((id, i) => { const el = $(id); if (el) el.textContent = S.score[i] }); S.running = true; return endQuarter() }
+  else if (a === 'again') { const m = S.mode; S = fresh(m); S.rerolls = [2, 2]; S.screen = 'packs'; openPack() }
   render();
 }
 render();
