@@ -1,7 +1,8 @@
 // HOTG Legends Fantasy Game, digital prototype. Open five packs, build your five, then watch the game play out against a friend or the computer.
 // Built on Baron's Legends Fantasy Game. Player ratings and the game engine are demo values until Baron's card list and rulebook arrive.
 (() => {
-const app = document.querySelector('#app');
+const app = document.querySelector('#game') || document.querySelector('#app');
+const xp = (n, why) => window.dispatchEvent(new CustomEvent('hotg-xp', {detail:{n, why}}));
 const COL = {red:'#D7263D', blue:'#2E3FB0', green:'#17963F', yel:'#F5C400', ink:'#1B1714', cream:'#F8F2EC', ball:'#B04B1C'};
 const bloom = (pet = COL.red, ball = COL.ball, seam = COL.cream, size = 40, cls = '') =>
   `<svg class="bl ${cls}" width="${size}" height="${size}" style="--pet:${pet};--ball:${ball};--seam:${seam}" aria-hidden="true"><use href="#bloom"/></svg>`;
@@ -180,7 +181,7 @@ function final() {
   return `<div class="stage-h" style="--t:${TC[w]}"><span>Final</span><b>${nm(w)} ${S.mode === 'cpu' && w === 0 ? 'win' : 'wins'} ${S.score[w]}–${S.score[1 - w]}</b><em>${S.ot ? 'After overtime' : 'Four quarters'}</em></div>
    <div class="mvp">${face(mvp.c, 64, TC[mvp.i])}<div><span>Player of the game</span><b>${mvp.c.name}</b><em>${mvp.pts} points, ${mvp.ast} assists</em></div></div>
    <div class="rs">${bx(0)}${bx(1)}</div>
-   <div class="xp"><svg class="xpb" viewBox="0 0 640 640" aria-hidden="true">${xpPetals(8)}</svg><div><b>+500 XP</b><p>In the full HOTG app, every game fills your bloom toward real rewards.</p></div></div>
+   <div class="xp"><svg class="xpb" viewBox="0 0 640 640" aria-hidden="true">${xpPetals(8)}</svg><div><b>XP added to your bloom</b><p>Every game, story and question fills your bloom toward real rewards. Tap the bloom at the top to see yours.</p></div></div>
    <div class="row"><button class="btn" data-act="again">Rematch</button><button class="btn ghost" data-go="title">Home</button></div>`;
 }
 function callSheet() {
@@ -248,7 +249,7 @@ function mountPack() {
   $('stack').addEventListener('click', revealNext);
 }
 function openIt() {
-  if (S.opened) return; S.opened = true;
+  if (S.opened) return; S.opened = true; xp(5, 'Pack opened');
   const pack = $('pack'), stage = $('pstage');
   noise(.35, 3000, 500, .22); buzz([18, 30, 24]);
   pack.classList.add('torn'); $('tapopen').style.visibility = 'hidden';
@@ -359,7 +360,8 @@ function endQuarter() {
   S.running = false; S.mods = [{}, {}];
   const last = S.q >= 4 && S.score[0] !== S.score[1];
   feed(`End of ${S.q > 4 ? 'overtime' : 'Q' + S.q}: ${nm(0)} ${S.score[0]}, ${nm(1)} ${S.score[1]}`, 'qe');
-  if (last) { S.screen = 'final'; return setTimeout(render, 900) }
+  if (last) { S.screen = 'final'; const me = S.mode === 'online' ? S.me : 0, won = S.score[me] > S.score[1 - me];
+    xp(S.mode === 'pp' ? 100 : won ? 150 : 75, S.mode === 'pp' ? 'Game played' : won ? 'Game won' : 'Game played'); return setTimeout(render, 900) }
   if (S.q >= 4) S.ot = true;
   S.calling = S.mode === 'online' ? S.me : 0; S.callOpts = calls(S.calling); S.sheet = callSheet; S.keep = true; setTimeout(render, 700);
 }
@@ -486,4 +488,5 @@ const jc = new URLSearchParams(location.search).get('join');
 if (jc && /^[A-Za-z]{4}$/.test(jc)) { S = fresh('online'); S.joinCode = jc.toUpperCase(); S.screen = 'online' }
 render();
 window.__hotg = {get S() { return S }, action, render};
+window.HOTG_ALL = ALL;
 })();
