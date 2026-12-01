@@ -70,7 +70,8 @@ let S;
 const fresh = (mode = 'pp') => ({mode, screen:'title', cur:0, used:new Set(), pack:[], packN:0, lineup:[{}, {}], pick:null,
   score:[0, 0], q:1, box:{}, feed:[], mods:[{}, {}], speed:1, running:false});
 S = fresh();
-const nm = i => S.mode === 'cpu' ? ['You', 'CPU'][i] : ['Player 1', 'Player 2'][i];
+const nm = i => S.mode === 'cpu' ? ['You', 'CPU'][i] : S.mode === 'online' ? (S.names && S.names[i]) || (i === S.me ? 'You' : 'Friend') : ['Player 1', 'Player 2'][i];
+const cleanName = n => String(n || '').replace(/[^\p{L}\p{N} .'-]/gu, '').trim().slice(0, 16);
 const players = i => ROLES.map(r => S.lineup[i][r.k]).filter(Boolean);
 
 // ---------- helpers
@@ -90,7 +91,7 @@ function rating(i) {
 // ---------- screens
 function render() {
   const keep = S.keep; S.keep = false;
-  app.innerHTML = ({title, how, packs, built, matchup, game, final})[S.screen]() + (S.sheet ? `<div class="sheet-bg" data-act="close"></div><div class="sheet">${S.sheet()}</div>` : '');
+  app.innerHTML = ({title, how, packs, built, matchup, game, final, online, lobby, waiting})[S.screen]() + (S.sheet ? `<div class="sheet-bg" data-act="close"></div><div class="sheet">${S.sheet()}</div>` : '');
   if (!keep) window.scrollTo(0, 0);
   if (S.screen === 'game') mountGame();
 }
@@ -100,7 +101,7 @@ function title() {
    <div class="ti-cuts">${pick.map((c, k) => `<img class="ti-c c${k}" src="${c.cut}" alt="${c.name}">`).join('')}</div>
    <div class="ti-top"><img src="img/lockup-ondark.png" alt="History of the Game"><span>Legends only.</span></div>
    <div class="ti-copy"><h1><em>Legends</em>Fantasy<br>Game</h1><p>Open five packs. Build your five from 58 legends. Watch them play it out.</p>
-    <div class="row"><button class="btn cream" data-mode="pp">Play a friend</button><button class="btn ghost-c" data-mode="cpu">Play the computer</button></div>
+    <div class="row"><button class="btn cream" data-mode="online">Play a friend online</button><button class="btn ghost-c" data-mode="pp">Same phone</button><button class="btn ghost-c" data-mode="cpu">Computer</button></div>
     <button class="link-c" data-go="how">How it works</button></div></section>`;
 }
 function how() {
@@ -108,7 +109,7 @@ function how() {
     ['Five packs, five starters', 'Then your friend builds theirs.'], ['Tip off', 'Watch the game play out. Between quarters, each coach makes one call.']];
   return `<header class="top"><h1>How it works</h1></header><ol class="steps">${st.map((s, i) => `<li><span class="bul b${i % 4}">${i + 1}</span><div><b>${s[0]}</b><p>${s[1]}</p></div></li>`).join('')}</ol>
    <h3 class="sub">The five roles</h3><div class="roles">${ROLES.map(r => `<div>${chip(r.k)}<span><b>${r.name}</b>${r.how}.</span></div>`).join('')}</div>
-   <div class="row"><button class="btn" data-mode="pp">Play a friend</button><button class="btn ghost" data-mode="cpu">Play the computer</button></div>`;
+   <div class="row"><button class="btn" data-mode="online">Play a friend online</button><button class="btn ghost" data-mode="pp">Same phone</button><button class="btn ghost" data-mode="cpu">Computer</button></div>`;
 }
 function board(i, highlight) {
   const L = S.lineup[i];
@@ -116,7 +117,7 @@ function board(i, highlight) {
     return `<div class="lb-s ${c ? 'full' : ''} ${highlight && !c ? 'open' : ''}">${chip(r.k, true)}${c ? `${face(c, 40)}<span class="lb-n"><b>${c.name}</b><em>${roleVal(c, r.k)} pts${fit(c, r.k) ? ' · best role' : ''}</em></span>` : `<span class="lb-n"><b>${r.name}</b><em>Open</em></span>`}</div>` }).join('')}</div>`;
 }
 function poster(c, extra = '') {
-  const parts = c.name.split(' '), first = parts.length > 1 ? parts.slice(0, -1).join(' ') : '', last = parts[parts.length - 1];
+  const parts = c.name.replace(' Jr.', '\u00a0Jr.').split(' '), first = parts.length > 1 ? parts.slice(0, -1).join(' ') : '', last = parts[parts.length - 1];
   const bar = (k, v) => `<span class="ps-r"><i>${k}</i><span class="ps-b"><span style="width:${v * 20}%"></span></span><b>${v}</b></span>`;
   return `<span class="po" style="--a:${c.a};--b:${c.b}"><span class="po-g"></span><span class="po-burst">${bloom(COL.cream, COL.cream, '#0D0B0A', 300)}</span>
    ${c.cut ? `<img class="po-cut" src="${c.cut}" alt="${c.name}">` : `<span class="po-mono">${ini(c)}</span>`}
@@ -141,7 +142,7 @@ function roleSheet() {
 }
 function built() {
   const i = S.cur, R = rating(i), other = 1 - i;
-  const next = S.mode === 'cpu' ? 'See the matchup' : i === 0 ? `Pass to ${nm(1)}` : 'See the matchup';
+  const next = S.mode === 'online' ? 'Lock in my five' : S.mode === 'cpu' ? 'See the matchup' : i === 0 ? `Pass to ${nm(1)}` : 'See the matchup';
   return `<div class="stage-h" style="--t:${TC[i]}"><span>${nm(i)}</span><b>Your five is set</b><em>Team rating ${R.ovr}</em></div>${board(i)}
    <div class="bar"><span></span><button class="btn" data-act="builtnext">${next}</button></div>`;
 }
@@ -196,7 +197,7 @@ const short = n => n.replace(' Jr.', '').split(' ').slice(-1)[0];
 
 // ---------- packs
 function openPack() {
-  const free = ALL.filter(c => !S.used.has(c.id));
+  const free = ALL.filter(c => !S.used.has(c.id) && (!S.mine || S.mine.has(c.id)));
   const baron = shuffle(free.filter(c => ALL.indexOf(c) < 9)), rest = shuffle(free.filter(c => ALL.indexOf(c) >= 9));
   S.pack = shuffle([...(Math.random() < .6 && baron.length ? [baron[0]] : []), ...rest]).slice(0, 4);
 }
@@ -210,7 +211,7 @@ function cpuBuild() {
 }
 
 // ---------- the sim
-const wpick = (arr, w) => { const t = arr.reduce((a, x) => a + w(x), 0); let r = Math.random() * t; for (const x of arr) { r -= w(x); if (r <= 0) return x } return arr[arr.length - 1] };
+const wpick = (arr, w) => { const t = arr.reduce((a, x) => a + w(x), 0); let r = R() * t; for (const x of arr) { r -= w(x); if (r <= 0) return x } return arr[arr.length - 1] };
 const SHOOTW = {PS:2, SS:1.6, PP:1.2, GG:1, PD:.7};
 const isShooter = c => /Shooter|Sixth|Scorer|Slasher|Combo|Wing/.test(c.type);
 function possession(o) {
@@ -219,19 +220,19 @@ function possession(o) {
   const defAvg = def.reduce((a, x) => a + x.c.d, 0) / 5 + (fit(D.PD, 'PD') ? .3 : 0);
   const ev = {o, steps:[]};
   const pp = L.PP;
-  if (Math.random() < .09 + (defAvg - 3) * .03) { const thief = wpick(def, x => x.c.d * (x.r === 'PD' ? 2 : 1)).c, loser = wpick(off, x => 6 - x.c.p).c;
+  if (R() < .09 + (defAvg - 3) * .03) { const thief = wpick(def, x => x.c.d * (x.r === 'PD' ? 2 : 1)).c, loser = wpick(off, x => 6 - x.c.p).c;
     bx(thief).stk++; ev.kind = 'to'; ev.from = loser; ev.thief = thief; ev.t = `${thief.name} picks off ${short(loser.name)}`; return ev }
   const sh = wpick(off, x => x.c.o * SHOOTW[x.r] * (fit(x.c, x.r) ? 1.25 : 1) * (M.boost === x.c.id ? 1.35 : 1));
-  const three = Math.random() < (isShooter(sh.c) ? .38 : .18);
+  const three = R() < (isShooter(sh.c) ? .38 : .18);
   let p = .47 + (sh.c.o - 3) * .055 - (defAvg - 3) * .045 + (fit(sh.c, sh.r) ? .04 : 0) + (M.hot ? .04 : 0) - (DM.lock === sh.c.id ? .12 : 0) - (three ? .11 : 0);
   p = Math.max(.18, Math.min(.72, p));
-  const made = Math.random() < p, passer = sh.c !== pp && Math.random() < .62 ? (Math.random() < .6 ? pp : wpick(off.filter(x => x.c !== sh.c), x => x.c.p).c) : null;
+  const made = R() < p, passer = sh.c !== pp && R() < .62 ? (R() < .6 ? pp : wpick(off.filter(x => x.c !== sh.c), x => x.c.p).c) : null;
   ev.kind = made ? 'make' : 'miss'; ev.sh = sh.c; ev.passer = passer; ev.pts = made ? (three ? 3 : 2) : 0;
   if (made) { bx(sh.c).pts += ev.pts; if (passer) bx(passer).ast++;
-    ev.t = `${sh.c.name} ${three ? 'drains a three' : ['scores inside', 'hits the pull-up', 'finishes at the rim', 'knocks down the jumper'][rnd(4)]}${passer ? `, assist ${short(passer.name)}` : ''}`; }
-  else { const blk = !three && Math.random() < .12 ? wpick(def, x => x.c.d).c : null; if (blk) bx(blk).stk++;
+    ev.t = `${sh.c.name} ${three ? 'drains a three' : ['scores inside', 'hits the pull-up', 'finishes at the rim', 'knocks down the jumper'][Math.floor(R() * 4)]}${passer ? `, assist ${short(passer.name)}` : ''}`; }
+  else { const blk = !three && R() < .12 ? wpick(def, x => x.c.d).c : null; if (blk) bx(blk).stk++;
     ev.t = blk ? `${blk.name} blocks ${short(sh.c.name)}` : `${sh.c.name} misses ${three ? 'from three' : 'the jumper'}`; ev.blk = blk;
-    if (Math.random() < .26) { const reb = wpick(off, x => x.c.d + (x.r === 'GG' || x.r === 'PD' ? 2 : 0)).c; ev.t += `. ${short(reb.name)} with the offensive board`; ev.again = true } }
+    if (R() < .26) { const reb = wpick(off, x => x.c.d + (x.r === 'GG' || x.r === 'PD' ? 2 : 0)).c; ev.t += `. ${short(reb.name)} with the offensive board`; ev.again = true } }
   return ev;
 }
 const bx = c => S.box[c.id] || (S.box[c.id] = {pts:0, ast:0, stk:0});
@@ -255,16 +256,18 @@ function mountGame() { setTokens(S.poss % 2); const h = S.poss % 2 === 0 ? [94, 
 const QPOSS = 40;
 function step() {
   const o = S.poss % 2, ev = possession(o), dt = S.speed === 1 ? 1 : .25, hoop = o === 0 ? [95, 50] : [5, 50];
+  if (ev.kind === 'make') S.score[o] += ev.pts; if (!ev.again) S.poss++; S.qposs++;
+  const sc = S.score.slice();
   setTokens(o);
   const seq = [];
   if (ev.kind === 'to') { seq.push(() => ballTo(...tokPos(o, ev.from))); seq.push(() => { ballTo(...tokPos(1 - o, ev.thief)); pop('Steal', ...tokPos(1 - o, ev.thief), TC[1 - o]); feed(ev.t, 'd' + (1 - o)) }) }
   else {
     seq.push(() => ballTo(...tokPos(o, ev.passer || ev.sh)));
     if (ev.passer) seq.push(() => ballTo(...tokPos(o, ev.sh)));
-    seq.push(() => { ballTo(...hoop); if (ev.kind === 'make') { S.score[o] += ev.pts; $('s' + o).textContent = S.score[o]; pop('+' + ev.pts, hoop[0] + (o ? 4 : -4), 38, TC[o]); feed(`${ev.t}. ${S.score[0]}–${S.score[1]}`, 'o' + o) }
+    seq.push(() => { ballTo(...hoop); if (ev.kind === 'make') { $('s' + o).textContent = sc[o]; pop('+' + ev.pts, hoop[0] + (o ? 4 : -4), 38, TC[o]); feed(`${ev.t}. ${sc[0]}–${sc[1]}`, 'o' + o) }
       else { if (ev.blk) pop('Block', ...hoop, TC[1 - o]); feed(ev.t, '') } });
   }
-  let k = 0; const run = () => { if (!S.running) return; if (k < seq.length) { seq[k++](); timer = setTimeout(run, 380 * dt) } else { if (!ev.again) S.poss++; S.qposs++; timer = setTimeout(tick, 260 * dt) } };
+  let k = 0; const run = () => { if (!S.running) return; if (k < seq.length) { seq[k++](); timer = setTimeout(run, 380 * dt) } else timer = setTimeout(tick, 260 * dt) };
   run();
 }
 function tick() {
@@ -279,7 +282,7 @@ function endQuarter() {
   feed(`End of ${S.q > 4 ? 'overtime' : 'Q' + S.q}: ${nm(0)} ${S.score[0]}, ${nm(1)} ${S.score[1]}`, 'qe');
   if (last) { S.screen = 'final'; return setTimeout(render, 900) }
   if (S.q >= 4) S.ot = true;
-  S.calling = 0; S.callOpts = calls(0); S.sheet = callSheet; S.keep = true; setTimeout(render, 700);
+  S.calling = S.mode === 'online' ? S.me : 0; S.callOpts = calls(S.calling); S.sheet = callSheet; S.keep = true; setTimeout(render, 700);
 }
 function calls(i) {
   const L = S.lineup[i], O = S.lineup[1 - i];
@@ -290,33 +293,118 @@ function calls(i) {
 }
 function nextQuarter() { S.q += 1; S.qposs = 0; S.sheet = null; S.running = true; S.screen = 'game'; feed(S.q > 4 ? 'Overtime' : `Quarter ${S.q}`, 'qe'); render() }
 
+// ---------- online: two phones, one game. The server only stores names, lineups and calls; both phones run the same seeded game.
+const API = '/api/hotg-room';
+const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 };
+function R() { return S.rng ? S.rng() : Math.random() }
+let poller = null;
+const stopPoll = () => { clearInterval(poller); poller = null };
+const startPoll = fn => { stopPoll(); fn(); poller = setInterval(fn, 1500) };
+const saved = () => { try { return localStorage.getItem('hotg-name') || '' } catch (e) { return '' } };
+const save = n => { try { localStorage.setItem('hotg-name', n) } catch (e) {} };
+async function api(body) {
+  const r = await fetch(API, {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(body)});
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.error || 'error'), {data:j}); return j;
+}
+const room = async () => { const r = await fetch(`${API}?code=${S.code}`, {cache:'no-store'}); if (!r.ok) throw new Error('lost'); return r.json() };
+function setMeta(meta) {
+  S.seed = meta.seed; S.names = meta.names.map(n => n ? cleanName(n) : null);
+  const order = shuffleSeeded(ALL.map(c => c.id), mulberry(meta.seed + 7));
+  S.mine = new Set(order.filter((_, k) => k % 2 === S.me));
+}
+function shuffleSeeded(a, r) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a }
+function online() {
+  const join = S.joinCode || '';
+  return `<header class="top"><h1>Play a friend online</h1><p>Each of you plays on your own phone.</p></header>
+   <label class="fld"><span>Your name</span><input id="nm" maxlength="16" placeholder="Jack" value="${saved()}" autocomplete="nickname"></label>
+   ${S.err ? `<p class="err">${S.err}</p>` : ''}
+   ${join ? `<div class="row"><button class="btn" data-act="join">Join game ${join}</button></div>` :
+   `<div class="row"><button class="btn" data-act="create">Start a game</button></div>
+    <p class="fine">You’ll get a link to text your friend.</p>
+    <div class="or"><span>or join with a code</span></div>
+    <label class="fld"><span>Game code</span><input id="cd" maxlength="4" placeholder="ABCD" autocapitalize="characters" style="text-transform:uppercase"></label>
+    <div class="row"><button class="btn ghost" data-act="join">Join game</button></div>`}`;
+}
+function lobby() {
+  const link = location.origin + location.pathname + '?join=' + S.code;
+  return `<div class="stage-h" style="--t:${TC[0]}"><span>Game ${S.code}</span><b>Send this to your friend</b><em>The game starts when they join.</em></div>
+   <div class="code">${S.code}</div><div class="linkbox">${link}</div>
+   <div class="row"><button class="btn" data-act="share">Text the link</button><button class="btn ghost" data-act="copy">Copy link</button></div>
+   <p class="wait"><i></i>Waiting for your friend to join</p>`;
+}
+function waiting() { return `<div class="stage-h" style="--t:${TC[S.me]}"><span>Game ${S.code}</span><b>${S.waitTitle}</b><em>${S.waitSub || ''}</em></div><p class="wait"><i></i>${S.waitLine}</p>` }
+async function createGame() {
+  const name = cleanName(document.getElementById('nm').value); if (!name) { S.err = 'Add your name first.'; return render() } save(name);
+  try { const j = await api({op:'create', name}); S.code = j.code; S.me = 0; S.cur = 0; setMeta(j.meta); S.err = null; S.screen = 'lobby'; render();
+    startPoll(async () => { const r = await room(); if (r.meta.names[1]) { stopPoll(); setMeta(r.meta); startDraft() } });
+  } catch (e) { S.err = 'Couldn’t start a game. Check your connection and try again.'; render() }
+}
+async function joinGame() {
+  const name = cleanName(document.getElementById('nm').value), cd = (S.joinCode || (document.getElementById('cd') || {}).value || '').toUpperCase().trim();
+  if (!name) { S.err = 'Add your name first.'; return render() } if (!/^[A-Z]{4}$/.test(cd)) { S.err = 'Game codes are four letters.'; return render() } save(name);
+  try { const j = await api({op:'join', code:cd, name}); S.code = cd; S.me = 1; S.cur = 1; setMeta(j.meta); S.err = null; history.replaceState(null, '', location.pathname); startDraft() }
+  catch (e) { S.err = e.message === 'full' ? 'That game already has two coaches.' : e.message === 'no such game' ? 'No game with that code.' : 'Couldn’t join. Check your connection.'; render() }
+}
+function startDraft() { S.rerolls = [2, 2]; S.packN = 0; S.screen = 'packs'; openPack(); S.flash = `You’re playing ${nm(1 - S.me)}. Build your five.`; render() }
+async function sendLineup() {
+  const L = S.lineup[S.me], ids = Object.fromEntries(ROLES.map(r => [r.k, L[r.k].id]));
+  S.screen = 'waiting'; S.waitTitle = 'Your five is in'; S.waitSub = `Game ${S.code}`; S.waitLine = `Waiting for ${nm(1 - S.me)} to finish drafting`; render();
+  try { await api({op:'lineup', code:S.code, p:S.me, lineup:ids}) } catch (e) { S.waitLine = 'Couldn’t send your five. Retrying…' }
+  startPoll(async () => { const r = await room(); const o = r['l' + (1 - S.me)]; if (!r['l' + S.me]) api({op:'lineup', code:S.code, p:S.me, lineup:ids}).catch(() => {});
+    if (o) { stopPoll(); const L2 = {}; ROLES.forEach(x => L2[x.k] = ALL.find(c => c.id === o[x.k])); if (ROLES.some(x => !L2[x.k])) return; S.lineup[1 - S.me] = L2; S.screen = 'matchup'; render() } });
+}
+async function onlineCall(k) {
+  const q = S.q, me = S.me;
+  S.sheet = () => `<div class="sh-h">Call made</div><p class="wait"><i></i>Waiting for ${nm(1 - me)}’s call</p>`; S.keep = true; render();
+  api({op:'call', code:S.code, p:me, q, k}).catch(() => {});
+  startPoll(async () => { const r = await room(); const a = r.calls[`${q}-0`], b = r.calls[`${q}-1`];
+    if (r.calls[`${q}-${me}`] === undefined) api({op:'call', code:S.code, p:me, q, k}).catch(() => {});
+    if (a === undefined || b === undefined) return; stopPoll();
+    [a, b].forEach((kk, i) => { const o = calls(i)[kk]; o.f(S.mods[i], S.mods[1 - i]); feed(`${nm(i)}: ${o.t}`, 'c' + i) });
+    nextQuarter() });
+}
+async function share() {
+  const link = location.origin + location.pathname + '?join=' + S.code, text = `Play me in the HOTG Legends Fantasy Game. Code ${S.code}: ${link}`;
+  if (navigator.share) { try { await navigator.share({title:'HOTG Legends Fantasy Game', text, url:link}); return } catch (e) {} }
+  copy(link);
+}
+function copy(t) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { S.flash = 'Link copied.'; }).catch(() => { S.flash = 'Copy the link above.' }).finally(() => { const f = document.createElement('div'); f.className = 'flash'; f.textContent = S.flash; app.prepend(f); setTimeout(() => f.remove(), 2200); S.flash = null }) }
+
 // ---------- input
 app.addEventListener('click', e => {
   const t = s => e.target.closest(s);
   const mode = t('[data-mode]'), go = t('[data-go]'), act = t('[data-act]');
-  if (mode) { S = fresh(mode.dataset.mode); S.rerolls = [2, 2]; S.screen = 'packs'; openPack(); return render() }
+  if (mode) { if (mode.dataset.mode === 'online') { stopPoll(); S = fresh('online'); S.screen = 'online'; return render() } S = fresh(mode.dataset.mode); S.rerolls = [2, 2]; S.screen = 'packs'; openPack(); return render() }
   if (go) { S.running = false; clearTimeout(timer); S.screen = go.dataset.go; S.sheet = null; return render() }
   if (act) return action(act.dataset.act);
   const pk = t('[data-pick]'); if (pk) { S.pick = pk.dataset.pick; S.sheet = roleSheet; S.keep = true; return render() }
   const ro = t('[data-role]'); if (ro) { place(S.pack.find(x => x.id === S.pick), ro.dataset.role); return render() }
-  const cl = t('[data-call]'); if (cl) { const o = S.callOpts[+cl.dataset.call], i = S.calling; o.f(S.mods[i], S.mods[1 - i]); feed(`${nm(i)}: ${o.t}`, 'c' + i);
+  const cl = t('[data-call]'); if (cl && S.mode === 'online') return onlineCall(+cl.dataset.call);
+  if (cl) { const o = S.callOpts[+cl.dataset.call], i = S.calling; o.f(S.mods[i], S.mods[1 - i]); feed(`${nm(i)}: ${o.t}`, 'c' + i);
     if (S.mode === 'pp' && i === 0) { S.calling = 1; S.callOpts = calls(1); S.keep = true; return render() }
     if (S.mode === 'cpu') { const c = calls(1)[rnd(3)]; c.f(S.mods[1], S.mods[0]); feed(`${nm(1)}: ${c.t}`, 'c1') }
     return nextQuarter() }
 });
 function action(a) {
+  if (a === 'create') return createGame();
+  if (a === 'join') return joinGame();
+  if (a === 'share') return share();
+  if (a === 'copy') return copy(location.origin + location.pathname + '?join=' + S.code);
   if (a === 'close') { if (S.screen === 'game') return; S.sheet = null; S.keep = true }
   else if (a === 'reroll') { if (S.rerolls[S.cur] > 0) { S.rerolls[S.cur]--; openPack() } S.keep = true }
   else if (a === 'builtnext') {
+    if (S.mode === 'online') return sendLineup();
     if (S.mode === 'cpu') { cpuBuild(); S.screen = 'matchup' }
     else if (S.cur === 0) { S.cur = 1; S.packN = 0; openPack(); S.screen = 'packs' } else S.screen = 'matchup' }
-  else if (a === 'tip') { S.screen = 'game'; S.q = 1; S.poss = 0; S.qposs = 0; S.running = true; feed('Tip-off. Quarter 1', 'qe') }
+  else if (a === 'tip') { if (S.mode === 'online') S.rng = mulberry(S.seed); S.screen = 'game'; S.q = 1; S.poss = 0; S.qposs = 0; S.running = true; feed('Tip-off. Quarter 1', 'qe') }
   else if (a === 'speed') { S.speed = S.speed === 1 ? 4 : 1; const b = e => 0; document.querySelector('[data-act=speed]').textContent = S.speed === 1 ? 'Speed 1x' : 'Speed 4x'; return }
   else if (a === 'skip') { clearTimeout(timer); while (S.qposs < QPOSS) { const o = S.poss % 2, ev = possession(o); if (ev.kind === 'make') S.score[o] += ev.pts; feed(ev.kind === 'make' ? `${ev.t}. ${S.score[0]}–${S.score[1]}` : ev.t, ev.kind === 'make' ? 'o' + o : ''); if (!ev.again) S.poss++; S.qposs++ }
     ['s0', 's1'].forEach((id, i) => { const el = $(id); if (el) el.textContent = S.score[i] }); S.running = true; return endQuarter() }
-  else if (a === 'again') { const m = S.mode; S = fresh(m); S.rerolls = [2, 2]; S.screen = 'packs'; openPack() }
+  else if (a === 'again') { if (S.mode === 'online') { stopPoll(); S = fresh('online'); S.screen = 'online'; return render() } const m = S.mode; S = fresh(m); S.rerolls = [2, 2]; S.screen = 'packs'; openPack() }
   render();
 }
+const jc = new URLSearchParams(location.search).get('join');
+if (jc && /^[A-Za-z]{4}$/.test(jc)) { S = fresh('online'); S.joinCode = jc.toUpperCase(); S.screen = 'online' }
 render();
 window.__hotg = {get S() { return S }, action, render};
 })();
