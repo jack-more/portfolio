@@ -69,7 +69,7 @@ const TC = ['#D7263D', '#2E3FB0'];
 let S;
 const fresh = (mode = 'pp') => ({mode, screen:'title', cur:0, used:new Set(), pack:[], packN:0, lineup:[{}, {}], pick:null,
   score:[0, 0], q:1, box:{}, feed:[], mods:[{}, {}], speed:1, running:false});
-S = fresh();
+S = fresh(); let MUTE = false; try { MUTE = !!localStorage.getItem('hotg-mute') } catch (e) {}
 const nm = i => S.mode === 'cpu' ? ['You', 'CPU'][i] : S.mode === 'online' ? (S.names && S.names[i]) || (i === S.me ? 'You' : 'Friend') : ['Player 1', 'Player 2'][i];
 const cleanName = n => String(n || '').replace(/[^\p{L}\p{N} .'-]/gu, '').trim().slice(0, 16);
 const players = i => ROLES.map(r => S.lineup[i][r.k]).filter(Boolean);
@@ -94,6 +94,8 @@ function render() {
   app.innerHTML = ({title, how, packs, built, matchup, game, final, online, lobby, waiting})[S.screen]() + (S.sheet ? `<div class="sheet-bg" data-act="close"></div><div class="sheet">${S.sheet()}</div>` : '');
   if (!keep) window.scrollTo(0, 0);
   if (S.screen === 'game') mountGame();
+  if (S.screen === 'packs' && S.opening !== 'done') mountPack();
+  document.querySelectorAll('.pk').forEach(tilt);
 }
 function title() {
   const pick = ['BaronDavis', 'DwyaneWade', 'KevinGarnett'].map(id => ALL.find(c => c.id === id));
@@ -126,12 +128,12 @@ function poster(c, extra = '') {
    <span class="po-st">${bar('OFF', c.o)}${bar('DEF', c.d)}${bar('PLAY', c.p)}</span>
    <span class="po-ft"><span>${c.type}</span>${chip(c.best, true)}</span>${extra}</span>`;
 }
-function bigCard(c) { return `<button class="pk" data-pick="${c.id}">${poster(c)}</button>` }
+function bigCard(c) { const [t, l] = tierOf(c); return `<button class="pk t-${t}" data-pick="${c.id}">${poster(c)}<span class="tier">${l}</span><span class="glare"></span></button>` }
 function packs() {
   const i = S.cur;
   const fl = S.flash ? `<div class="flash">${S.flash}</div>` : ''; S.flash = null;
   return fl + `<div class="stage-h" style="--t:${TC[i]}"><span>${nm(i)} · build your five</span><b>Pack ${S.packN + 1} of 5</b><em>Pick one legend, then choose his role.</em></div>
-   ${board(i, true)}<div class="packs">${S.pack.map(bigCard).join('')}</div>
+   ${board(i, true)}${S.opening !== 'done' ? packStage() : `<div class="packs">${S.pack.map(bigCard).join('')}</div>`}
    <div class="row"><button class="link" data-act="reroll">Don’t like this pack? Open a new one (${S.rerolls[i]} left)</button></div>`;
 }
 function roleSheet() {
@@ -195,11 +197,88 @@ function xpPetals(n) {
 }
 const short = n => n.replace(' Jr.', '').split(' ').slice(-1)[0];
 
+// ---------- the pack opening: tear the foil, flip each card
+const tierOf = c => ALL.indexOf(c) < 9 ? ['rose', 'HOTG honoree'] : c.o + c.d + c.p >= 12 ? ['gold', 'Hall of Famer'] : c.o + c.d + c.p >= 10 ? ['silver', 'All-Star'] : ['base', 'Legend'];
+function cardBack() {
+  return `<span class="cb"><span class="cb-pat"></span><span class="cb-m">${bloom('#E2B85A', '#E2B85A', '#16120F', 120)}</span><span class="cb-l">History of the Game</span></span>`;
+}
+function packStage() {
+  return `<div class="pstage" id="pstage">
+   <button class="mute" id="mute" aria-label="Sound">${MUTE ? 'Sound off' : 'Sound on'}</button>
+   <div class="pack tilt" id="pack">
+    <div class="pack-top" id="ptop"><span class="crimp"></span><span class="tl"><span id="tearfill"></span></span><span class="tear-tip">Swipe across to tear</span></div>
+    <div class="pack-body"><span class="foil"></span><span class="pk-burst">${bloom(COL.cream, COL.cream, '#0D0B0A', 420)}</span><span class="pk-shade"></span>
+     <img class="pk-lock" src="img/lockup-ondark.png" alt="History of the Game"><span class="pk-t">Legends pack</span><span class="pk-s">4 legends inside</span></div>
+    <span class="crimp bot"></span></div>
+   <div class="stack" id="stack">${S.pack.map((c, i) => { const [t, l] = tierOf(c);
+     return `<div class="fcard t-${t}" data-i="${i}" style="--i:${i};--a:${c.a};--b:${c.b}"><div class="fin"><div class="fface fback">${cardBack()}</div><div class="fface ffront">${poster(c)}</div></div><span class="tier">${l}</span></div>` }).join('')}</div>
+   <div class="burst" id="burst"></div></div>
+   <p class="hint" id="hint">Swipe across the top of the pack to tear it open</p>
+   <div class="row center"><button class="btn ghost sm" id="tapopen">Tap to open</button></div>`;
+}
+// sound: made on the fly with Web Audio, nothing to download
+let AC = null;
+const ac = () => { if (MUTE) return null; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume() } catch (e) { AC = null } return AC };
+function noise(dur, f0, f1, vol) { const a = ac(); if (!a) return; const n = a.createBufferSource(), buf = a.createBuffer(1, a.sampleRate * dur, a.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length); n.buffer = buf;
+  const f = a.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.2; f.frequency.setValueAtTime(f0, a.currentTime); f.frequency.exponentialRampToValueAtTime(f1, a.currentTime + dur);
+  const g = a.createGain(); g.gain.value = vol; n.connect(f).connect(g).connect(a.destination); n.start() }
+function chime(notes, vol = .08) { const a = ac(); if (!a) return; notes.forEach((hz, k) => { const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + k * .07;
+  o.type = 'triangle'; o.frequency.value = hz; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .7); o.connect(g).connect(a.destination); o.start(t); o.stop(t + .75) }) }
+const buzz = p => { try { navigator.vibrate && navigator.vibrate(p) } catch (e) {} };
+// tilt and foil glare that follow the finger or the mouse
+function tilt(el) {
+  const mv = e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    el.style.setProperty('--rx', ((.5 - y) * 16).toFixed(1) + 'deg'); el.style.setProperty('--ry', ((x - .5) * 18).toFixed(1) + 'deg');
+    el.style.setProperty('--mx', (x * 100).toFixed(0) + '%'); el.style.setProperty('--my', (y * 100).toFixed(0) + '%') };
+  el.addEventListener('pointermove', mv); el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg') });
+}
+function mountPack() {
+  const pack = $('pack'), top = $('ptop'); if (!pack) return;
+  tilt(pack);
+  let down = false, x0 = 0, prog = 0, last = 0;
+  top.addEventListener('pointerdown', e => { down = true; x0 = e.clientX; top.setPointerCapture(e.pointerId); ac() });
+  top.addEventListener('pointermove', e => { if (!down) return; const w = top.getBoundingClientRect().width;
+    const p = Math.min(1, Math.abs(e.clientX - x0) / (w * .7)); if (p > prog) { prog = p; $('tearfill').style.width = (prog * 100) + '%'; pack.style.setProperty('--tear', prog);
+      if (prog - last > .08) { last = prog; noise(.09, 2400, 900, .12); buzz(6) } }
+    if (prog >= 1) { down = false; openIt() } });
+  top.addEventListener('pointerup', () => { down = false });
+  $('tapopen').onclick = openIt;
+  $('mute').onclick = () => { MUTE = !MUTE; try { localStorage.setItem('hotg-mute', MUTE ? '1' : '') } catch (e) {} $('mute').textContent = MUTE ? 'Sound off' : 'Sound on' };
+  $('stack').addEventListener('click', revealNext);
+}
+function openIt() {
+  if (S.opened) return; S.opened = true;
+  const pack = $('pack'), stage = $('pstage');
+  noise(.35, 3000, 500, .22); buzz([18, 30, 24]);
+  pack.classList.add('torn'); $('tapopen').style.visibility = 'hidden';
+  setTimeout(() => { stage.classList.add('dealt'); $('hint').textContent = 'Tap the stack to flip each card'; noise(.25, 600, 300, .08) }, 620);
+}
+function revealNext() {
+  if (!S.opened || S.revealing) return;
+  const k = S.revealed || 0, cards = [...document.querySelectorAll('.fcard')], el = cards[3 - k]; if (!el) return;
+  S.revealing = true;
+  const c = S.pack[+el.dataset.i], [t] = tierOf(c);
+  el.classList.add('flip'); noise(.16, 900, 2600, .07); buzz(t === 'base' ? 10 : t === 'silver' ? [12, 40, 12] : [20, 40, 20, 40, 40]);
+  setTimeout(() => { petals(t); chime(t === 'gold' ? [523, 659, 784, 1047] : t === 'rose' ? [587, 740, 880, 1175] : t === 'silver' ? [523, 659, 784] : [440, 554], t === 'base' ? .05 : .09) }, 260);
+  setTimeout(() => { el.classList.add('laid'); el.style.setProperty('--slot', k); S.revealed = k + 1; S.revealing = false;
+    if (S.revealed >= 4) { $('hint').textContent = 'All four are out'; setTimeout(() => { S.opening = 'done'; S.keep = true; render() }, 1100) } }, 1250);
+}
+function petals(t) {
+  const b = $('burst'); if (!b) return; const col = t === 'gold' ? ['#F5C400', '#FFE7A8', '#D9AE4E'] : t === 'rose' ? ['#D7263D', '#F05A6C', '#F8F2EC'] : t === 'silver' ? ['#E8ECF2', '#AEB6C2', '#F8F2EC'] : ['#F8F2EC', '#D7263D'];
+  const n = t === 'base' ? 10 : 22;
+  for (let k = 0; k < n; k++) { const p = document.createElement('span'); p.className = 'pt'; const ang = Math.random() * Math.PI * 2, d = 120 + Math.random() * (t === 'base' ? 120 : 260);
+    p.style.setProperty('--dx', (Math.cos(ang) * d).toFixed(0) + 'px'); p.style.setProperty('--dy', (Math.sin(ang) * d).toFixed(0) + 'px'); p.style.setProperty('--r', (Math.random() * 540 - 270).toFixed(0) + 'deg');
+    p.innerHTML = bloom(col[k % col.length], col[(k + 1) % col.length], 'transparent', 10 + Math.random() * 18); b.appendChild(p); setTimeout(() => p.remove(), 1300) }
+  b.classList.remove('glow', 'g-gold', 'g-rose', 'g-silver'); void b.offsetWidth; b.classList.add('glow', 'g-' + t);
+}
+
 // ---------- packs
 function openPack() {
   const free = ALL.filter(c => !S.used.has(c.id) && (!S.mine || S.mine.has(c.id)));
   const baron = shuffle(free.filter(c => ALL.indexOf(c) < 9)), rest = shuffle(free.filter(c => ALL.indexOf(c) >= 9));
   S.pack = shuffle([...(Math.random() < .6 && baron.length ? [baron[0]] : []), ...rest]).slice(0, 4);
+  S.opening = 'sealed'; S.opened = false; S.revealed = 0; S.revealing = false;
 }
 function place(c, r) { S.lineup[S.cur][r] = c; S.used.add(c.id); S.packN += 1; S.pick = null; S.sheet = null;
   if (S.packN >= 5) { S.screen = 'built'; return } openPack(); S.flash = `${c.name} is your ${ROLE[r].name.toLowerCase()}.` }
