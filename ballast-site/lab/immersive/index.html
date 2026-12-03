@@ -9,7 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
 <style>
-@font-face{font-family:"Ballast Grotesk";src:url(BallastGrotesk-BlackItalic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Ballast Tech";src:url(BallastTech-Bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Ballast Tech";src:url(BallastTech-BoldItalic.woff2) format("woff2");font-weight:700;font-style:italic;font-display:swap}
 :root{--ink:#07080D;--txt:#0A0D18;--B:64px;--M:26px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--ink);scroll-snap-type:y mandatory;-webkit-text-size-adjust:100%}
@@ -21,7 +22,7 @@ body{background:var(--ink);color:#fff;font:400 16px/1.45 Geist,system-ui,sans-se
 #panes,#ui{position:absolute;inset:0}
 #ui{pointer-events:none}
 .pu{overflow:visible!important}
-#fronds{position:absolute;left:-12%;top:-12%;width:124%;height:124%;mix-blend-mode:multiply;pointer-events:none;will-change:transform}
+#fronds,#fronds2{position:absolute;left:-12%;top:-12%;width:124%;height:124%;mix-blend-mode:multiply;pointer-events:none;will-change:transform}
 #frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* a pane: media + glass below the frame, words above it */
 .pm,.pu{position:absolute;overflow:hidden}
@@ -30,7 +31,7 @@ body{background:var(--ink);color:#fff;font:400 16px/1.45 Geist,system-ui,sans-se
 .pm .po{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);object-fit:cover;filter:blur(9px) saturate(1.1);opacity:.62;mix-blend-mode:luminosity;transition:filter .45s,opacity .45s}
 .pm.hov .po{filter:blur(2px);opacity:.9}
 .pm .gl{position:absolute;inset:0;pointer-events:none;
-  background:var(--grain),linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 45%),radial-gradient(ellipse 48% 44% at var(--px) var(--py),rgba(0,0,0,.2),rgba(0,0,0,0));
+  background:var(--grain),linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 45%),radial-gradient(ellipse 48% 44% at var(--px) var(--py),var(--pool,rgba(0,0,0,.2)),rgba(0,0,0,0));
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.62),inset 0 0 3px 1px rgba(255,255,255,.4),inset 0 0 30px 4px rgba(255,255,255,.3);transition:background-color .3s}
 .pm .gl{transition:box-shadow .35s,background-color .35s}
 .pm.hov .gl{background-color:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),inset 0 0 4px 2px rgba(255,255,255,.7),inset 0 0 46px 10px rgba(255,255,255,.45)}
@@ -55,7 +56,7 @@ body{background:var(--ink);color:#fff;font:400 16px/1.45 Geist,system-ui,sans-se
 .pm .scr img.contain{object-fit:contain;padding:10%}
 .pm .scr .tint{position:absolute;inset:0;background:var(--tint,#888);mix-blend-mode:soft-light;opacity:.22;pointer-events:none}
 .pm.on .gl{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 35%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),inset 0 0 22px rgba(255,255,255,.16)}
-#fronds{transition:opacity .5s}.playing #fronds{opacity:.45}
+#fronds,#fronds2{transition:opacity .8s}.playing .fr.live{opacity:.45!important}
 .pm .scr .lit{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 40%);pointer-events:none}
 .pu .hit{position:absolute;inset:0;border:0;background:none;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;font:inherit;color:inherit;text-align:left}
 .pu .cue{position:absolute;left:12px;right:10px;bottom:11px;display:flex;align-items:center;gap:8px;font:500 12px "Geist Mono",monospace;color:var(--txt);transition:opacity .3s}
@@ -66,13 +67,13 @@ body{background:var(--ink);color:#fff;font:400 16px/1.45 Geist,system-ui,sans-se
 .ty{position:absolute;inset:0;padding:clamp(14px,1.8vw,24px);display:flex;flex-direction:column;justify-content:flex-end;gap:8px;color:var(--txt)}
 .ty.top{justify-content:flex-start}
 .ty .k{font:500 12px "Geist Mono",monospace;letter-spacing:.02em;color:rgba(10,13,24,.74)}
-.ty h2{font:400 clamp(38px,5vw,88px)/.9 "Ballast Grotesk","Bricolage Grotesque",Geist,sans-serif;letter-spacing:0}
+.ty h2{font:italic 700 clamp(36px,4.6vw,82px)/.92 "Ballast Tech",Geist,sans-serif;letter-spacing:-.015em}
 .ty h2.logo{color:#fff;-webkit-text-stroke:.085em #0076B6;paint-order:stroke fill;text-shadow:.03em .05em 0 #0076B6;padding:.04em .1em .08em .02em}
 .ty .s{font:400 15px/1.4 Geist,sans-serif;color:rgba(10,13,24,.8);max-width:40ch}
-.ty .r{font:700 clamp(18px,1.7vw,24px)/1.15 Geist,sans-serif;letter-spacing:-.02em;max-width:24ch}
+.ty .r{font:700 clamp(17px,1.6vw,23px)/1.18 "Ballast Tech",Geist,sans-serif;letter-spacing:-.01em;max-width:26ch}
 .ty .d{font:500 13px "Geist Mono",monospace;color:rgba(10,13,24,.74)}
-.ty .v{font:700 clamp(17px,1.7vw,24px)/1.12 Geist,sans-serif;letter-spacing:-.02em}
-.ty .go{pointer-events:auto;align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:linear-gradient(90deg,#F76A08,#F6900D);color:#fff;font:500 14px Geist,sans-serif;text-decoration:none;box-shadow:0 6px 24px rgba(247,106,8,.35)}
+.ty .v{font:700 clamp(16px,1.6vw,23px)/1.16 "Ballast Tech",Geist,sans-serif;letter-spacing:-.01em}
+.ty .go{pointer-events:auto;align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:linear-gradient(90deg,#F76A08,#F6900D);color:#fff;font:700 14px "Ballast Tech",Geist,sans-serif;text-decoration:none;box-shadow:0 6px 24px rgba(247,106,8,.35)}
 .ty.rest,.ty.play{transition:opacity .35s,transform .35s}
 .ty.play{opacity:0;transform:translateY(8px)}
 .playing .ty.rest{opacity:0;transform:translateY(-6px)}
@@ -90,7 +91,7 @@ nav{display:flex;gap:2px;margin-left:auto}
 nav a{font:500 12px "Geist Mono",monospace;color:rgba(255,255,255,.55);text-decoration:none;padding:8px 11px;border-radius:999px;display:flex;align-items:center;gap:7px;transition:color .3s,background .3s}
 nav a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c,#fff);opacity:.5}
 nav a.on{color:#fff;background:rgba(255,255,255,.08)}nav a.on::before{opacity:1}
-.book{white-space:nowrap;flex:none;font:500 13px Geist,sans-serif;color:#fff;text-decoration:none;padding:10px 16px;border-radius:999px;background:linear-gradient(90deg,#F76A08,#F6900D)}
+.book{white-space:nowrap;flex:none;font:700 13px "Ballast Tech",Geist,sans-serif;color:#fff;text-decoration:none;padding:10px 16px;border-radius:999px;background:linear-gradient(90deg,#F76A08,#F6900D)}
 .where{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;display:none;font:500 12px "Geist Mono",monospace;color:rgba(255,255,255,.7);margin-left:auto}
 #halo{position:absolute;pointer-events:none;border-radius:10px}
 #bar{position:absolute;left:var(--M);right:var(--M);top:calc(var(--B) - 10px);height:2px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
@@ -103,7 +104,7 @@ nav a.on{color:#fff;background:rgba(255,255,255,.08)}nav a.on::before{opacity:1}
 <div id="stage">
   <div id="light"></div>
   <div id="panes"></div>
-  <canvas id="fronds"></canvas>
+  <canvas id="fronds" class="fr"></canvas><canvas id="fronds2" class="fr" style="opacity:0"></canvas>
   <canvas id="frame"></canvas>
   <div id="halo"></div>
   <div id="ui"></div>
@@ -125,11 +126,11 @@ const ADS = '/work/health/ads/';
 
 // ---------- the walls: one per category, each with its own light ----------
 const CATS = [
-  { id:'intro', nav:'Ballast', base:'#2F7FBF', light:['#0076B6','#F76A08','#3FA0E0','#F6900D','#0A5C8F','#FFB347'],
+  { id:'intro', deep:'#0A4F86', nav:'Ballast', base:'#2F7FBF', light:['#3FA0E0','#0076B6','#7FC4F0','#0A5C8F','#9FD4F5','#5FB0E8'],
     k:'Ballast · Los Angeles', title:'Proof of work', s:'Every wall is a brand we ran. Scroll and the light changes. Tap a window to play it.',
     tease:[{img:ADS+'sko-apocalypse.webp',go:1,t:'DTC wellness'},{img:'/work/brands/toyota-4runner.webp',go:2,t:'Toyota'},{img:'/work/yt/oqxAJKy0ii4.webp',go:3,t:'Studios'},
            {img:'/work/sports/hotg-live-poster.webp',go:4,t:'HOTG'},{img:ADS+'sko-gameshow.webp',go:1,t:'DTC wellness'},{img:'/work/sports/hotg-seal.webp?v=3',go:4,t:'HOTG'}] },
-  { id:'sko', nav:'DTC wellness', base:'#5FB4F2', light:['#9FE3FF','#2E7DF0','#D6F4FF','#1A56C9','#6CCBFF','#EAF9FF'],
+  { id:'sko', deep:'#1A56C9', nav:'DTC wellness', base:'#5FB4F2', light:['#9FE3FF','#2E7DF0','#D6F4FF','#1A56C9','#6CCBFF','#EAF9FF'],
     k:'Creative + paid social', title:'DTC wellness', s:'Name under NDA.', r:'$10K to $1.2M+ a month in sales',
     info:[['Result','$10K to $1.2M+ a month in sales'],['What we did','Creative, creators and paid social on TikTok + Meta']],
     ads:[{src:ADS+'sko-hero.mp4',poster:ADS+'sko-hero.webp',t:'Hero film',d:'Launch spot'},
@@ -138,23 +139,23 @@ const CATS = [
          {src:ADS+'sko-sophie-35k.mp4',poster:ADS+'sko-sophie-35k.webp',t:'35,000 orders',d:'Creator · social proof'},
          {src:ADS+'sko-founder-1.mp4',poster:ADS+'sko-founder-1.webp',t:'Founder-led',d:'TikTok winner'},
          {src:ADS+'sko-ai-spot.mp4',poster:ADS+'sko-ai-spot.webp',t:'AI spot',d:'TikTok winner'}] },
-  { id:'toyota', nav:'Toyota', base:'#FF8F4A', light:['#FF7B2E','#FFC296','#E0450A','#FFDDBF','#FF9A55','#C23A05'],
+  { id:'toyota', deep:'#B83A06', nav:'Toyota', base:'#FF8F4A', light:['#FF7B2E','#FFC296','#E0450A','#FFDDBF','#FF9A55','#C23A05'],
     k:'Paid media · National', title:'Toyota', s:'Asian American and African American drivers, nationwide.', r:'4× ROAS, held at scale',
     info:[['Result','4× ROAS, held at scale'],['Who it reached','Asian American + African American segments']],
     ads:[{yt:'Y_IuBEtfzGM',poster:'/work/brands/toyota-4runner.webp',t:'4Runner'},{yt:'GHA2DH2kEb0',poster:'/work/brands/toyota-tacoma.webp',t:'Tacoma'},
          {yt:'YwdFISPk86E',poster:'/work/brands/toyota-imagine.webp',t:'Camry · Corolla'},{yt:'WotAnYua7-k',poster:'/work/brands/toyota-helping.webp',t:'Tundra · Tacoma'}] },
-  { id:'studios', nav:'Studios', base:'#7C83F2', light:['#8A6BFF','#3BB8F0','#CBBEFF','#3D2FB0','#62D0FF','#B49BFF'],
+  { id:'studios', deep:'#3D2FB0', nav:'Studios', base:'#7C83F2', light:['#8A6BFF','#3BB8F0','#CBBEFF','#3D2FB0','#62D0FF','#B49BFF'],
     k:'Distribution', title:'Studios + streamers', s:'Trailers and promos for Netflix, Disney, Universal and Peacock.',
     info:[['What we did','Trailer and promo distribution on paid social and video'],['For','Netflix, Disney, Universal, Peacock, NBC, STARZPLAY']],
     ads:[{yt:'oqxAJKy0ii4',t:'Squid Game',c:'Netflix'},{yt:'TcMBFSGVi1c',t:'Avengers: Endgame',c:'Disney'},{yt:'HZ7PAyCDwEg',t:'Hobbs & Shaw',c:'Universal'},{yt:'WUydwrPAY-M',t:'Dr. Death',c:'Peacock'}] },
-  { id:'hotg', nav:'HOTG', base:'#E9A24E', light:['#EDBE4A','#F0566A','#6577E6','#3FBC66','#F5C400','#D7263D'],
+  { id:'hotg', deep:'#A3172B', nav:'HOTG', base:'#E9A24E', light:['#F5C400','#F0566A','#EDBE4A','#D7263D','#FFD86B','#FF8A3D'],
     k:'Brand · show · merch', title:'History of the Game', short:'HOTG', s:'A basketball media company: the look, the live show, the shop and the app.',
     info:[['What we did','Brand identity, live show graphics, merch and the app'],['Where it lives','On air, in the shop, on your phone']],
     ads:[{src:'/work/sports/hotg-live.mp4',poster:'/work/sports/hotg-live-poster.webp',silent:1,t:'Live show graphics',d:'On-air lower thirds'},
          {img:['/work/sports/hotg-live.webp'],fit:'contain',t:'The app',d:'Fan cards, levels, XP'},
          {img:['hotg-tees','hotg-ringer','hotg-jacket','hotg-cap','hotg-pin'].map(n=>'/work/sports/'+n+'.webp?v=3'),t:'Merch',d:'Tees, ringers, jackets, caps, pins'},
          {img:['/work/sports/hotg-seal.webp?v=3','/work/sports/hotg-mark.webp'],t:'Game seals',d:'Knicks vs Pacers, East Finals 2025'}] },
-  { id:'book', nav:'Book', base:'#F8902F', light:['#F76A08','#F6900D','#FFC069','#E04E00','#FFB347','#0076B6'],
+  { id:'book', deep:'#C24400', nav:'Book', base:'#F8902F', light:['#F76A08','#F6900D','#FFC069','#E04E00','#FFB347','#0076B6'],
     k:'Your brand, next', title:'Light up your wall', s:'Paid media, creative and creators, measured against real orders.', cta:1, always:1,
     info:[['Worked with','Toyota, Starbucks, Netflix, Disney, Universal, Peacock, STARZPLAY'],['Based in','Los Angeles, working everywhere']] }
 ];
@@ -250,12 +251,14 @@ function leaf(ctx,x,y,ang,len,wid){const c=Math.cos(ang),s=Math.sin(ang),tx=x+c*
   ctx.moveTo(x,y);ctx.quadraticCurveTo(x+c*len*.45+px,y+s*len*.45+py,tx,ty);ctx.quadraticCurveTo(x+c*len*.45-px,y+s*len*.45-py,x,y);}
 function palm(ctx,W,H,R,x0,y0,x2,y2){const S=Math.max(W,H),x1=(x0+x2)/2+W*(R()*.25),y1=(y0+y2)/2-H*.15;ctx.lineWidth=S*.005;ctx.beginPath();ctx.moveTo(x0,y0);ctx.quadraticCurveTo(x1,y1,x2,y2);ctx.stroke();
   ctx.beginPath();for(let t=.04;t<.98;t+=.022){const u=1-t,px=u*u*x0+2*u*t*x1+t*t*x2,py=u*u*y0+2*u*t*y1+t*t*y2,dx=2*u*(x1-x0)+2*t*(x2-x1),dy=2*u*(y1-y0)+2*t*(y2-y1),a=Math.atan2(dy,dx);
-  const L=S*(.045+.17*Math.sin(Math.PI*Math.min(1,t*1.15))),w=L*.07;leaf(ctx,px,py,a-1.05+(R()-.5)*.25+.25,L,w);leaf(ctx,px,py,a+1.05+(R()-.5)*.25+.25,L,w);}ctx.fill();}
-function drawFronds(){
-  const W=Math.round(innerWidth*.5), H=Math.round(innerHeight*.5); frondC.width=W; frondC.height=H;
-  const ctx=frondC.getContext('2d'), S=Math.max(W,H), off=W*3;
-  [[S*.03,'rgba(6,10,26,.3)'],[S*.009,'rgba(6,10,26,.13)']].forEach(([blur,col])=>{const R=rng(7);ctx.save();ctx.shadowColor=col;ctx.shadowBlur=blur;ctx.shadowOffsetX=off;ctx.translate(-off,0);ctx.fillStyle='#000';ctx.strokeStyle='#000';
-    palm(ctx,W,H,R,W*1.08,-H*.12,W*.38,H*.78); palm(ctx,W,H,R,W*.95,-H*.2,W*.62,H*1.05); palm(ctx,W,H,R,-W*.1,H*1.1,W*.3,H*.25); ctx.restore();});
+  const L=S*(.035+.12*Math.sin(Math.PI*Math.min(1,t*1.15))),w=L*.085;leaf(ctx,px,py,a-1.05+(R()-.5)*.25+.25,L,w);leaf(ctx,px,py,a+1.05+(R()-.5)*.25+.25,L,w);}ctx.fill();}
+const frs=[$('#fronds'),$('#fronds2')]; let frI=0;
+function drawFronds(k){
+  const cv=frs[frI], D=hex(CATS[k==null?Math.max(0,cat):k].deep), dc=`rgba(${D.join(',')},`;
+  const W=Math.round(innerWidth*.5), H=Math.round(innerHeight*.5); cv.width=W; cv.height=H;
+  const ctx=cv.getContext('2d'), S=Math.max(W,H), off=W*3;
+  [[S*.016,dc+'.34)'],[S*.005,dc+'.2)']].forEach(([blur,col])=>{const R=rng(7);ctx.save();ctx.shadowColor=col;ctx.shadowBlur=blur;ctx.shadowOffsetX=off;ctx.translate(-off,0);ctx.fillStyle='#000';ctx.strokeStyle='#000';
+    palm(ctx,W,H,R,W*1.06,-H*.1,W*.5,H*.7); palm(ctx,W,H,R,-W*.06,H*1.08,W*.24,H*.3); ctx.restore();});
 }
 
 function fit(root){ (root||ui).querySelectorAll('.ty h2').forEach(h=>{ h.style.fontSize=''; let fs=parseFloat(getComputedStyle(h).fontSize), box=h.parentElement;
@@ -307,7 +310,8 @@ function setCat(k, instant){
   if(k===cat) return; const first=cat<0; cat=k; stop();
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',+a.dataset.k===k));
   $('#where').textContent = k ? `${k}/${N-1} · ${CATS[k].nav}` : '';
-  if(first||instant){ fill(k); layout(k,true); return; }
+  if(first||instant){ drawFronds(k); frs[frI].style.opacity=1; frs[frI^1].style.opacity=0; frs[frI].classList.add('live'); fill(k); layout(k,true); return; }
+  frI^=1; drawFronds(k); frs[frI].style.opacity=1; frs[frI^1].style.opacity=0; frs[frI].classList.add('live'); frs[frI^1].classList.remove('live');
   panesEl.classList.add('swap'); ui.classList.add('swap'); clearTimeout(swapT);
   layout(k,false);
   swapT=setTimeout(()=>{ fill(k); requestAnimationFrame(()=>{panesEl.classList.remove('swap');ui.classList.remove('swap');}); },320);
@@ -356,17 +360,18 @@ function frame(now){
     $('#bar i').style.transform=`scaleX(${ps/(N-1)})`;
     const hot=mix(hex(CATS[a].light[0]),hex(CATS[b].light[0]),t), rs=document.documentElement.style;
     rs.setProperty('--hot',rgb(mix(hot,[255,255,255],.1),.8)); rs.setProperty('--hotA',rgb(mix(hot,[255,255,255],.4),.55)); rs.setProperty('--hotB',rgb(hot,.3));
+    rs.setProperty('--pool',rgb(mix(hex(CATS[a].deep),hex(CATS[b].deep),t),.3));
     $('#halo').style.boxShadow=`0 0 90px 10px ${rgb(curBase,.32)}, 0 0 240px 40px ${rgb(curBase,.16)}`; lastPs=ps; }
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   blobEls.forEach((el,i)=>{ const [bx,by,sp]=BLOBS[i];
     let y=by - ps*62 + (still?0:Math.cos(time*sp+i)*5); y=((y+40)%180+180)%180-40;
     const x=bx + (still?0:Math.sin(time*sp*1.3+i*2)*9);
     el.style.transform=`translate(${x}vw,${y}vh) translate(-50%,-50%)`; });
-  frondC.style.transform=`translate(${(-ps*1.6).toFixed(3)}%,${(ps*.8).toFixed(3)}%) rotate(${still?0:(Math.sin(time*.5)*.35).toFixed(3)}deg)`;
+  frs[0].style.transform=frs[1].style.transform=`translate(${(-ps*1.6).toFixed(3)}%,${(ps*.8).toFixed(3)}%) rotate(${still?0:(Math.sin(time*.5)*.35).toFixed(3)}deg)`;
   requestAnimationFrame(frame);
 }
 
-function resize(){ geo(); drawFronds(); const k=cat; cat=-1; setCat(Math.max(0,k)); }
+function resize(){ geo(); const k=cat; cat=-1; setCat(Math.max(0,k)); }
 let rt, lw=innerWidth, lh=innerHeight;
 addEventListener('resize',()=>{ if(Math.abs(innerWidth-lw)<2&&Math.abs(innerHeight-lh)<120) return; lw=innerWidth; lh=innerHeight; clearTimeout(rt); rt=setTimeout(resize,150); });
 addEventListener('keydown',e=>{ if(e.key==='Escape') stop(); });
@@ -376,7 +381,7 @@ addEventListener('pointermove',e=>{ if(e.pointerType==='touch') return;
   P.forEach(p=>{ if(!p.m.classList.contains('hov')) return; const R=p.cur; p.m.style.setProperty('--mx',(e.clientX-R.x)+'px'); p.m.style.setProperty('--my',(e.clientY-R.y)+'px'); }); },{passive:true});
 addEventListener('pointerleave',()=>spot.classList.remove('near','on'));
 
-geo(); drawFronds(); setCat(Math.max(0,Math.min(N-1,Math.round(scrollY/innerHeight))), true);
+geo(); setCat(Math.max(0,Math.min(N-1,Math.round(scrollY/innerHeight))), true);
 const h=location.hash.slice(1), hk=CATS.findIndex(c=>c.id===h); if(hk>0) requestAnimationFrame(()=>scrollTo(0,hk*innerHeight));
 requestAnimationFrame(frame);
 })();
