@@ -125,10 +125,8 @@ button{font:inherit;color:inherit}
 .pu.open .svc .dt{display:block;animation:fin .35s ease}
 @keyframes fin{from{opacity:0;transform:translateY(6px)}}
 
-.pu .x,.pu .snd{position:absolute;top:10px;height:36px;border-radius:999px;border:0;background:rgba(255,255,255,.78);color:var(--txt);cursor:pointer;pointer-events:auto;font:500 12px "Geist Mono",monospace}
+.pu .x{position:absolute;top:10px;height:36px;border-radius:999px;border:0;background:rgba(255,255,255,.78);color:var(--txt);cursor:pointer;pointer-events:auto;font:500 12px "Geist Mono",monospace}
 .pu .x{right:10px;width:36px;font:500 18px Geist}
-.pu .snd{right:52px;padding:0 13px;white-space:nowrap}
-.pu.narrow .snd{right:10px;top:52px}
 
 /* the band across the top of the room */
 header{position:fixed;left:0;right:0;top:0;height:var(--B,64px);display:flex;align-items:center;gap:18px;padding:0 calc(var(--M,26px) + 6px);background:var(--ink)}
@@ -219,7 +217,7 @@ const ZONES = [
          {img:['hotg-tees','hotg-ringer','hotg-jacket','hotg-cap','hotg-pin'].map(n=>'/work/sports/'+n+'.webp?v=3'),t:'Merch',d:'Tees, ringers, jackets, caps, pins'},
          {img:['/work/sports/hotg-seal.webp?v=3','/work/sports/hotg-mark.webp'],t:'Game seals',d:'Knicks vs Pacers, East Finals 2025'}] },
   { id:'book', kind:'book', deep:'#C24400', nav:'Book', base:'#F8902F', light:['#F76A08','#F6900D','#FFC069','#E04E00','#FFB347','#FF6A3D'],
-    title:'Book a call', s:'30 minutes with Jack, Pacific time. Bring your numbers and leave knowing what we’d buy first.',
+    title:'Book', s:'30 minutes with Jack · Pacific time',
     info:[['Worked with','Toyota, Starbucks, Netflix, Disney, Universal, Peacock, STARZPLAY'],['Based in','Los Angeles, working everywhere']] }
 ];
 ZONES.forEach(z => { if (z.id==='studios') z.ads.forEach(a => a.poster='/work/yt/'+a.yt+'.webp'); });
@@ -344,17 +342,17 @@ function pane(z,zi,e,g,u){
   m.style.setProperty('--px',(25+Math.random()*50)+'%'); m.style.setProperty('--py',(30+Math.random()*50)+'%');
   let media='', words='';
   if(e.h){ m.classList.add('clear');
-    words=`<div class="ty top hero"><span class="k">Ballast · Los Angeles</span><h1>Your partner in performance marketing + growth.</h1>${mode==='m'?'<a class="go hot" href="/#book">Book a call →</a>':''}</div>`; }
-  else if(e.fld){ m.classList.add('clear'); words=`<span class="tap">Tap the field</span>`; }
+    words=`<div class="ty top hero"><h1>Your partner in performance marketing + growth.</h1>${mode==='m'?'<a class="go hot" href="/#book">Book a call →</a>':''}</div>`; }
+  else if(e.fld){ m.classList.add('clear');  }
   else if(e.st!=null){ m.classList.add('frost'); const s=STATS[e.st]; words=`<div class="ty stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`; }
-  else if(e.hc){ m.classList.add('frost'); words=`<div class="ty"><a class="go" href="/#book">Book a call →</a><a class="lk" href="#services">See what you can buy ↓</a></div>`; }
-  else if(e.bt){ words=`<div class="ty top"><span class="k">Services</span><h2>What you can buy</h2><p class="s">Eleven services in three groups. Tap one to see what you get.</p></div>`; }
-  else if(e.bc){ words=`<div class="ty cta"><p class="s big">Not sure where to start? On a call we’ll tell you what we’d buy first.</p><a class="go" href="/#book">Book a call →</a></div>`; }
+  else if(e.hc){ m.classList.add('frost'); words=`<div class="ty"><a class="go" href="/#book">Book a call →</a><a class="lk" href="#sko">Work ↓</a></div>`; }
+  else if(e.bt){ words=`<div class="ty top"><h2>Services</h2><p class="s">Here’s what you’re paying for</p></div>`; }
+  else if(e.bc){ words=`<div class="ty cta"><p class="s big">Book 30 minutes with Jack · Pacific time</p><a class="go" href="/#book">Book a call →</a></div>`; }
   else if(e.g!=null){ const G=GRP[e.g]; words=`<div class="ty top grp"><span class="k">${esc(G.k)}</span><h2>${esc(G.t)}</h2><p class="s">${esc(G.s)}</p></div>`; }
   else if(e.v!=null){ const v=SVC[e.v]; words=`<button class="hit svc" type="button" aria-expanded="false"><span class="n">${v[0]}</span><span class="pl" aria-hidden="true">+</span><span class="nm">${esc(v[1])}</span><span class="ln">${esc(v[2])}</span><span class="dt">${esc(v[3])}</span></button>`; }
   else if(e.t){
     const title = mode==='m'&&z.short ? z.short : z.title;
-    words=`<div class="ty rest ${mode==='d'?'top':''} ${z.kind==='book'?'cta':''}">${z.k?`<span class="k">${esc(z.k)}</span>`:''}<h2>${esc(title)}</h2>${z.r&&mode==='d'?`<span class="r">${esc(z.r)}</span>`:''}${mode==='d'||z.kind==='book'?`<p class="s">${esc(z.s)}</p>`:''}${z.kind==='book'?'<a class="go" href="/#book">Pick a time →</a>':''}</div>${z.ads?'<div class="ty play top" data-f="title"></div>':''}`; }
+    words=`<div class="ty rest ${mode==='d'?'top':''} ${z.kind==='book'?'cta':''}">${z.k?`<span class="k">${esc(z.k)}</span>`:''}<h2>${esc(title)}</h2>${z.r&&mode==='d'?`<span class="r">${esc(z.r)}</span>`:''}${mode==='d'||z.kind==='book'?`<p class="s">${esc(z.s)}</p>`:''}${z.kind==='book'?'<a class="go" href="/#book">Book a call →</a>':''}</div>${z.ads?'<div class="ty play top" data-f="title"></div>':''}`; }
   else if(e.ad!=null && z.ads && z.ads[e.ad]){ const a=z.ads[e.ad];
     words=`<button class="hit" type="button" aria-label="Play ${esc((a.c?a.c+' ':'')+a.t)}"><span class="cue"><i>▶</i><b>${esc(a.t)}</b></span></button>`; }
   else if(e.i!=null && z.info && z.info[e.i]){ const f=z.info[e.i]; words=`<div class="ty"><span class="k">${esc(f[0])}</span><span class="v">${esc(f[1])}</span></div>`; }
@@ -404,7 +402,7 @@ function stop(){
   if(!playing) return; const p=playing; playing=null; io.unobserve(p.u);
   gG[p.zi]&&gG[p.zi].classList.remove('playing'); gU[p.zi]&&gU[p.zi].classList.remove('playing'); frE[p.zi]&&frE[p.zi].classList.remove('dim');
   p.m.classList.remove('on'); p.u.classList.remove('on'); clearInterval(p.tm);
-  p.u.querySelectorAll('.x,.snd').forEach(b=>b.remove());
+  p.u.querySelectorAll('.x').forEach(b=>b.remove());
   const s=p.m.querySelector('.scr'); setTimeout(()=>{ if(!p.m.classList.contains('on')&&s) s.innerHTML=''; },500);
 }
 function play(p){
@@ -413,15 +411,13 @@ function play(p){
   gG[p.zi].classList.add('playing'); gU[p.zi].classList.add('playing'); frE[p.zi].classList.add('dim');
   p.m.classList.add('on'); p.u.classList.add('on'); p.u.classList.toggle('narrow',W0<170);
   p.m.style.setProperty('--tint',z.base);
-  const scr=p.m.querySelector('.scr'); let sound=false;
-  if(a.src){ scr.innerHTML=`<video src="${a.src}" poster="${a.poster}" autoplay muted loop playsinline></video><div class="tint"></div><div class="lit"></div>`; sound=!a.silent; }
+  const scr=p.m.querySelector('.scr');
+  if(a.src){ scr.innerHTML=`<video src="${a.src}" poster="${a.poster}" autoplay muted loop playsinline></video><div class="tint"></div><div class="lit"></div>`; const v=scr.querySelector('video'); if(!a.silent){ v.muted=false; v.play().catch(()=>{ v.muted=true; v.play().catch(()=>{}); }); } }
   else if(a.img){ scr.innerHTML=a.img.map((u,i)=>`<img src="${u}" alt="" class="${i?'':'cur'}${a.fit?' '+a.fit:''}">`).join('')+'<div class="tint"></div><div class="lit"></div>';
     const ims=scr.querySelectorAll('img'); let n=0; if(ims.length>1) p.tm=setInterval(()=>{ims[n].classList.remove('cur');n=(n+1)%ims.length;ims[n].classList.add('cur');},2400); }
   else { const k=Math.max(W0/16,H0/9)*1.02;
-    scr.innerHTML=`<iframe width="${Math.ceil(16*k)}" height="${Math.ceil(9*k)}" src="https://www.youtube-nocookie.com/embed/${a.yt}?autoplay=1&mute=1&controls=0&loop=1&playlist=${a.yt}&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media" title="${esc(a.t)}"></iframe><div class="tint"></div><div class="lit"></div>`; }
+    scr.innerHTML=`<iframe width="${Math.ceil(16*k)}" height="${Math.ceil(9*k)}" src="https://www.youtube-nocookie.com/embed/${a.yt}?autoplay=1&mute=0&controls=0&loop=1&playlist=${a.yt}&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media" title="${esc(a.t)}"></iframe><div class="tint"></div><div class="lit"></div>`; }
   const x=document.createElement('button'); x.className='x'; x.type='button'; x.setAttribute('aria-label','Close'); x.textContent='×'; x.onclick=e=>{e.stopPropagation();stop();}; p.u.appendChild(x);
-  if(sound){ const s=document.createElement('button'); s.className='snd'; s.type='button'; s.textContent='Sound on';
-    s.onclick=e=>{e.stopPropagation();const v=scr.querySelector('video');if(!v)return;v.muted=!v.muted;s.textContent=v.muted?'Sound on':'Sound off';}; p.u.appendChild(s); }
   const tt=gU[p.zi].querySelector('[data-f="title"]');
   if(tt){ tt.innerHTML=`<span class="k">${esc(a.c||z.title)}</span><h2>${esc(a.t)}</h2>${a.d?`<span class="d">${esc(a.d)}</span>`:''}`; fit(); }
 }
