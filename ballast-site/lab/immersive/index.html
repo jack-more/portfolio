@@ -30,6 +30,9 @@ body{background:var(--ink);color:#fff;font:400 16px/1.45 Geist,system-ui,sans-se
 .swap .c{opacity:0!important}
 .pm .po{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);object-fit:cover;filter:blur(9px) saturate(1.1);opacity:.62;mix-blend-mode:luminosity;transition:filter .45s,opacity .45s}
 .pm.hov .po{filter:blur(2px);opacity:.9}
+.pm .hv{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);object-fit:cover;object-position:70% 50%;filter:blur(1.2px) brightness(1.2) saturate(1.1);opacity:.96}
+.pm .hvw{position:absolute;inset:0;background:linear-gradient(100deg,rgba(6,30,60,.55),rgba(6,30,60,.15) 55%,rgba(6,30,60,0));pointer-events:none}
+.ty.hero .k,.ty.hero .s{color:rgba(255,255,255,.88)}
 .pm .gl{position:absolute;inset:0;pointer-events:none;
   background:var(--grain),linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 45%),radial-gradient(ellipse 48% 44% at var(--px) var(--py),var(--pool,rgba(0,0,0,.2)),rgba(0,0,0,0));
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.62),inset 0 0 3px 1px rgba(255,255,255,.4),inset 0 0 30px 4px rgba(255,255,255,.3);transition:background-color .3s}
@@ -64,16 +67,24 @@ body{background:var(--ink);color:#fff;font:400 16px/1.45 Geist,system-ui,sans-se
 .pu .cue b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 4px);font-weight:500;opacity:.0;transform:translateX(-4px);transition:.25s;background:rgba(255,255,255,.55);padding:3px 8px;border-radius:999px}
 .pu.hov .cue b,.touch .pu .cue b{opacity:1;transform:none}
 .pu.on .cue{opacity:0}
-.ty{position:absolute;inset:0;padding:clamp(14px,1.8vw,24px);display:flex;flex-direction:column;justify-content:flex-end;gap:8px;color:var(--txt)}
+.ty{position:absolute;inset:0;padding:clamp(16px,2.2vw,34px);display:flex;flex-direction:column;justify-content:flex-end;gap:8px;color:var(--txt)}
+.ty.rest{gap:0}
+.ty.rest .k{margin-bottom:clamp(10px,1vw,16px)}
+.ty.rest h2{padding-bottom:.08em}
+.ty.rest .r{margin-top:clamp(10px,1vw,16px)}
+.ty.rest .s{margin-top:clamp(12px,1.2vw,20px)}
+.ty.rest .r+.s{margin-top:clamp(8px,.8vw,12px)}
+.ty.cta h2{margin-top:auto}
 .ty.top{justify-content:flex-start}
 .ty .k{font:500 12px "Geist Mono",monospace;letter-spacing:.02em;color:rgba(10,13,24,.74)}
-.ty h2{font:italic 700 clamp(36px,4.6vw,82px)/.92 "Ballast Tech",Geist,sans-serif;letter-spacing:-.015em}
+.ty h2{font:italic 700 clamp(36px,4.6vw,82px)/1 "Ballast Tech",Geist,sans-serif;letter-spacing:-.015em}
 .ty h2.logo{color:#fff;-webkit-text-stroke:.085em #0076B6;paint-order:stroke fill;text-shadow:.03em .05em 0 #0076B6;padding:.04em .1em .08em .02em}
-.ty .s{font:400 15px/1.4 Geist,sans-serif;color:rgba(10,13,24,.8);max-width:40ch}
+.ty .s{font:400 clamp(15px,1.1vw,18px)/1.45 Geist,sans-serif;color:rgba(10,13,24,.8);max-width:42ch;text-wrap:pretty}
 .ty .r{font:700 clamp(17px,1.6vw,23px)/1.18 "Ballast Tech",Geist,sans-serif;letter-spacing:-.01em;max-width:26ch}
 .ty .d{font:500 13px "Geist Mono",monospace;color:rgba(10,13,24,.74)}
 .ty .v{font:700 clamp(16px,1.6vw,23px)/1.16 "Ballast Tech",Geist,sans-serif;letter-spacing:-.01em}
-.ty .go{pointer-events:auto;align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:linear-gradient(90deg,#F76A08,#F6900D);color:#fff;font:700 14px "Ballast Tech",Geist,sans-serif;text-decoration:none;box-shadow:0 6px 24px rgba(247,106,8,.35)}
+.ty .go{pointer-events:auto;align-self:flex-start;margin-top:clamp(20px,2vw,30px);display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;background:#0A0D18;color:#fff;font:700 15px "Ballast Tech",Geist,sans-serif;text-decoration:none;box-shadow:0 10px 30px rgba(10,13,24,.28);transition:transform .2s,box-shadow .2s}
+.ty .go:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(10,13,24,.36)}
 .ty.rest,.ty.play{transition:opacity .35s,transform .35s}
 .ty.play{opacity:0;transform:translateY(8px)}
 .playing .ty.rest{opacity:0;transform:translateY(-6px)}
@@ -127,9 +138,9 @@ const ADS = '/work/health/ads/';
 // ---------- the walls: one per category, each with its own light ----------
 const CATS = [
   { id:'intro', deep:'#0A4F86', nav:'Ballast', base:'#2F7FBF', light:['#3FA0E0','#0076B6','#7FC4F0','#0A5C8F','#9FD4F5','#5FB0E8'],
-    k:'Ballast · Los Angeles', title:'Proof of work', s:'Every wall is a brand we ran. Scroll and the light changes. Tap a window to play it.',
+    k:'Ballast · Los Angeles', title:'Proof of work', s:'Paid media, creative and creators for brands that need to sell. Every wall below is one we ran. Tap a window to play it.', hero:ADS+'sko-hero.mp4', heroPo:ADS+'sko-hero.webp',
     tease:[{img:ADS+'sko-apocalypse.webp',go:1,t:'DTC wellness'},{img:'/work/brands/toyota-4runner.webp',go:2,t:'Toyota'},{img:'/work/yt/oqxAJKy0ii4.webp',go:3,t:'Studios'},
-           {img:'/work/sports/hotg-live-poster.webp',go:4,t:'HOTG'},{img:ADS+'sko-gameshow.webp',go:1,t:'DTC wellness'},{img:'/work/sports/hotg-seal.webp?v=3',go:4,t:'HOTG'},{img:ADS+'sko-hero.webp',go:5,t:'Book a call'}] },
+           {img:'/work/sports/hotg-live-poster.webp',go:4,t:'HOTG'},{img:ADS+'sko-gameshow.webp',go:1,t:'DTC wellness'},{img:'/work/sports/hotg-seal.webp?v=3',go:4,t:'HOTG'},{img:ADS+'sko-hero.webp',go:5,t:'Book'}] },
   { id:'sko', deep:'#1A56C9', nav:'DTC wellness', base:'#5FB4F2', light:['#9FE3FF','#2E7DF0','#D6F4FF','#1A56C9','#6CCBFF','#EAF9FF'],
     k:'Creative + paid social', title:'DTC wellness', s:'Name under NDA.', r:'$10K to $1.2M+ a month in sales',
     info:[['Result','$10K to $1.2M+ a month in sales'],['What we did','Creative, creators and paid social on TikTok + Meta']],
@@ -156,7 +167,7 @@ const CATS = [
          {img:['hotg-tees','hotg-ringer','hotg-jacket','hotg-cap','hotg-pin'].map(n=>'/work/sports/'+n+'.webp?v=3'),t:'Merch',d:'Tees, ringers, jackets, caps, pins'},
          {img:['/work/sports/hotg-seal.webp?v=3','/work/sports/hotg-mark.webp'],t:'Game seals',d:'Knicks vs Pacers, East Finals 2025'}] },
   { id:'book', deep:'#C24400', nav:'Book', base:'#F8902F', light:['#F76A08','#F6900D','#FFC069','#E04E00','#FFB347','#0076B6'],
-    k:'Your brand, next', title:'Light up your wall', s:'Paid media, creative and creators, measured against real orders.', cta:1, always:1,
+    k:'', title:'Light up your wall', s:'Paid media, creative and creators, measured against real orders.', cta:1, always:1,
     info:[['Worked with','Toyota, Starbucks, Netflix, Disney, Universal, Peacock, STARZPLAY'],['Based in','Los Angeles, working everywhere']] }
 ];
 CATS.forEach(c => { if (c.id==='studios') c.ads.forEach(a => a.poster='/work/yt/'+a.yt+'.webp'); });
@@ -274,8 +285,9 @@ function fill(k){
     if(!e){p.m.innerHTML='';p.u.innerHTML='';return;}
     let media='', words='';
     if(e.t){
+      if(C.hero) media=`<video class="hv" src="${C.hero}" poster="${C.heroPo}" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video><div class="hvw"></div>`;
       const title = mode==='m'&&C.short ? C.short : C.title;
-      words=`<div class="ty rest c ${mode==='d'?'top':''}"><span class="k">${esc(C.k)}</span><h2${C.id==='intro'?' class="logo"':''}>${esc(title)}</h2>${C.r&&mode==='d'?`<span class="r">${esc(C.r)}</span>`:''}${mode==='d'||C.id==='intro'||C.cta?`<p class="s">${esc(C.s)}</p>`:''}${C.cta?'<a class="go" href="/#book">Book a call →</a>':''}</div><div class="ty play c top" data-f="title"></div>`;
+      words=`<div class="ty rest c ${mode==='d'?'top':''} ${C.cta?'cta':''} ${C.hero?'hero':''}">${C.k?`<span class="k">${esc(C.k)}</span>`:''}<h2${C.id==='intro'?' class="logo"':''}>${esc(title)}</h2>${C.r&&mode==='d'?`<span class="r">${esc(C.r)}</span>`:''}${mode==='d'||C.id==='intro'||C.cta?`<p class="s">${esc(C.s)}</p>`:''}${C.cta?'<a class="go" href="/#book">Book a call →</a>':''}</div><div class="ty play c top" data-f="title"></div>`;
     } else if(e.ad!=null && C.ads && C.ads[e.ad]){
       const a=C.ads[e.ad];
       words=`<button class="hit c" type="button" aria-label="Play ${esc((a.c?a.c+' ':'')+a.t)}"><span class="cue"><i>▶</i><b>${esc(a.t)}</b></span></button>`;
