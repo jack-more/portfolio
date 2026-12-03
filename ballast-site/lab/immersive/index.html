@@ -46,6 +46,10 @@ button{font:inherit;color:inherit}
   background:var(--grain),linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 45%),radial-gradient(ellipse 48% 44% at var(--px) var(--py),var(--pool,rgba(0,0,0,.2)),rgba(0,0,0,0));
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.62),inset 0 0 3px 1px rgba(255,255,255,.4),inset 0 0 30px 4px rgba(255,255,255,.3);transition:box-shadow .35s,background-color .35s}
 .pm.clear .gl{background:var(--grain),linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 40%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 3px 1px rgba(255,255,255,.35),inset 0 0 26px 3px rgba(255,255,255,.22)}
+.pm.frostw{-webkit-backdrop-filter:blur(22px) saturate(1.15);backdrop-filter:blur(22px) saturate(1.15);background:rgba(255,251,244,.5)}
+.pm.frostw .gl{background:var(--grain),linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.08) 60%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 0 4px 1px rgba(255,255,255,.5),inset 0 0 40px 8px rgba(255,255,255,.4)}
+.ty.hero h1{color:var(--txt);text-shadow:none}
+.ty.stat span{min-height:2.7em}
 .pm.shade::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(0,52,110,.56),rgba(0,52,110,.26) 45%,rgba(0,52,110,0) 78%);pointer-events:none}
 .pm.hov .gl{background-color:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),inset 0 0 4px 2px rgba(255,255,255,.7),inset 0 0 46px 10px rgba(255,255,255,.45)}
 .pm.open .gl{background-color:rgba(255,255,255,.36);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),inset 0 0 4px 2px rgba(255,255,255,.7),inset 0 0 60px 14px rgba(255,255,255,.5)}
@@ -84,6 +88,7 @@ button{font:inherit;color:inherit}
 .pu .cue i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.55);font-size:9px;padding-left:2px;flex:none}
 .pu .cue b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;opacity:0;transform:translateX(-4px);transition:.25s;background:rgba(255,255,255,.55);padding:3px 8px;border-radius:999px}
 .pu.hov .cue b,.touch .pu .cue b{opacity:1;transform:none}
+.touch .pu .cue b{white-space:normal;overflow:visible;font-size:11px;line-height:1.2;padding:3px 7px;border-radius:9px}
 .pu.on .cue{opacity:0}
 .ty{position:absolute;inset:0;padding:clamp(16px,2.2vw,34px);display:flex;flex-direction:column;justify-content:flex-end;color:var(--txt)}
 .ty.top{justify-content:flex-start}
@@ -112,30 +117,52 @@ button{font:inherit;color:inherit}
 .zg.playing .ty.rest{opacity:0;transform:translateY(-6px)}
 .zg.playing .ty.play{opacity:1;transform:none}
 
-/* Services: one open sheet of paper for the words; glass in blocks around it, bars only between glass */
-.pm.paper{background:var(--paper)}
-.pm.paper::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.7;pointer-events:none}
-.pm.paper .gl,.pm.paper .lamp,.pm.paper .scr{display:none}
-/* coloured glass: its own light, a slow dark smudge inside, glowing edges */
-.pm.lg{background:radial-gradient(ellipse 95% 85% at 50% 42%,var(--g1),var(--g2) 78%)}
-.pm.lg::before{content:"";position:absolute;inset:-25%;background:radial-gradient(ellipse 34% 30% at var(--px) var(--py),var(--gd),rgba(0,0,0,0) 100%);animation:smudge var(--d,19s) ease-in-out infinite alternate;pointer-events:none}
-@keyframes smudge{from{transform:translate(-6%,-4%)}to{transform:translate(6%,5%)}}
-.pm.lg .gl{background:var(--grain),linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 40%);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 0 10px 3px rgba(255,255,255,.55),inset 0 0 40px 8px rgba(255,255,255,.22)}
-.ty.paper,.ty.paper h2{color:var(--pin)}
-.ty.paper h2.big{font-size:clamp(64px,7.4vw,138px);line-height:.92}
-.ty.paper .lead{margin-top:clamp(12px,1.2vw,20px);font:400 clamp(20px,1.6vw,28px)/1.3 Geist,sans-serif;color:var(--pin);max-width:30ch}
-.ty.paper .go{background:var(--pin);box-shadow:0 8px 24px rgba(34,28,23,.22)}
-.ty.paper .note{margin-top:12px;font-size:clamp(14px,1vw,16px);color:rgba(34,28,23,.62)}
-/* words set on the lightbox: names on the bars, the rest on the glass */
-.pm.bar{background:linear-gradient(180deg,#5E301A,#43200F 55%,#552915)}
-.pm.bar .gl,.pm.bar .lamp,.pm.bar .scr{display:none}
-.bn{position:absolute;inset:0;display:flex;align-items:center;padding:0 clamp(18px,1.6vw,30px);font:700 clamp(18px,1.3vw,24px)/1 "Ballast Tech",Geist,sans-serif;color:#FBEBD0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gt{position:absolute;inset:0;padding:clamp(16px,1.4vw,26px) clamp(18px,1.6vw,30px) clamp(18px,1.6vw,28px);color:#3A200E}
-.gt h3{font:italic 700 clamp(42px,3.6vw,68px)/1 "Ballast Tech",Geist,sans-serif;letter-spacing:-.015em}
-.gt .gs{margin-top:10px;font:500 clamp(15px,1.05vw,18px)/1.4 Geist,sans-serif;color:rgba(58,32,14,.82);max-width:34ch}
-.gt .l{display:block;font:600 clamp(16px,1.12vw,19px)/1.35 Geist,sans-serif}
-.gt .d{display:block;margin-top:8px;font:400 clamp(14.5px,.98vw,16px)/1.5 Geist,sans-serif;color:rgba(58,32,14,.84);max-width:52ch;text-wrap:pretty}
+/* Services: the title on paper, a brown bar per group, then a stalk of coloured glass per service that opens to its copy,
+   each with its own plant shadow behind the glass */
+.svcb{position:absolute;pointer-events:auto;display:flex;flex-direction:column;background:var(--fr)}
+.svcb .hd{position:relative;flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;background:var(--paper);padding:clamp(22px,2.4vw,40px) clamp(24px,2.6vw,44px) clamp(24px,2.6vw,38px)}
+.svcb .hd::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.7;pointer-events:none}
+.svcb h2{font:italic 700 clamp(64px,7.4vw,138px)/.92 "Ballast Tech",Geist,sans-serif;color:var(--pin);letter-spacing:-.015em;padding-bottom:.04em}
+.svcb .go{position:relative;z-index:1;flex:none;display:inline-flex;align-items:center;padding:15px 24px;border-radius:999px;background:var(--pin);color:#fff;font:700 15px "Ballast Tech",Geist,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 8px 24px rgba(34,28,23,.22);transition:transform .2s}
+.svcb .go:hover{transform:translateY(-2px)}
+.svcb .bars{display:flex;flex:none;height:34px}
+.svcb .bars div,.svcb .gp{background:linear-gradient(180deg,#5E301A,#43200F 55%,#552915);color:#FBEBD0;font:italic 700 20px/34px "Ballast Tech",Geist,sans-serif;padding-left:18px;white-space:nowrap;overflow:hidden}
+.svcb .bars div{flex:1 1 0}
+.svcb .gp,.svcb .fill{display:none}
+.svcb .row{display:flex;flex:1;min-height:0}
+.st{position:relative;flex:1 1 0;min-width:0;border:0;padding:0;margin:0;cursor:pointer;text-align:left;overflow:hidden;color:var(--ink2);font:inherit;
+  background:var(--grain),radial-gradient(ellipse 120% 70% at 50% 45%,var(--a),var(--b) 85%);
+  box-shadow:inset 0 0 14px 3px rgba(255,255,255,.5),inset 0 0 46px 10px rgba(255,255,255,.2);
+  transition:flex .55s cubic-bezier(.3,.7,.2,1),height .5s cubic-bezier(.3,.7,.2,1),box-shadow .3s}
+.st:hover,.st:focus-visible{box-shadow:inset 0 0 18px 5px rgba(255,255,255,.75),inset 0 0 70px 16px rgba(255,255,255,.38);outline:0}
+.st .v,.st .o{z-index:1}
+.st .v{position:absolute;left:50%;bottom:22px;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;font:700 clamp(20px,1.5vw,27px)/1 "Ballast Tech",Geist,sans-serif;white-space:nowrap;transition:opacity .3s}
+.st .o{position:absolute;left:0;top:0;bottom:0;width:var(--ow);padding:26px 30px;display:flex;flex-direction:column;justify-content:flex-end;opacity:0;transition:opacity .25s}
+.st .o b{font:700 clamp(28px,2.3vw,40px)/1.04 "Ballast Tech",Geist,sans-serif;letter-spacing:-.01em}
+.st .o span{margin-top:10px;font:600 clamp(16px,1.15vw,19px)/1.35 Geist,sans-serif}
+.st .o i{margin-top:10px;font:normal 400 clamp(15px,1vw,16.5px)/1.5 Geist,sans-serif;opacity:.86;max-width:46ch;text-wrap:pretty}
+.st.on{flex:0 0 var(--ow);cursor:default}
+.st.on .v{opacity:0}.st.on .o{opacity:1;transition-delay:.25s}
+.st canvas.sh{position:absolute;left:50%;top:0;height:100%;width:var(--ow);pointer-events:none;filter:blur(var(--bl,6px));opacity:.42;mix-blend-mode:multiply;transition:opacity .6s,filter .6s;
+  transform-origin:50% 0;animation:stsway 9s ease-in-out infinite alternate}
+@keyframes stsway{from{transform:translateX(-50%) rotate(-.8deg)}to{transform:translateX(-50%) rotate(.8deg)}}
+.st:hover canvas.sh{opacity:.5}
+.st.on canvas.sh{opacity:.3;filter:blur(calc(var(--bl,6px) + 3px))}
+.st.s0{--a:#FFD9AE;--b:#F78A2E;--ink2:#3A1606}
+.st.s1{--a:#D2F5AE;--b:#4DB443;--ink2:#0E2A0A}
+.st.s2{--a:#E6E0FF;--b:#9C8AFF;--ink2:#1E1450}
+/* on a phone: one column of rows, the group bars between them, the open row grows downward */
+.svcb.m .hd{flex-direction:column;align-items:flex-start;gap:16px;padding:20px 18px 22px}
+.svcb.m h2{font-size:clamp(52px,15vw,68px)}
+.svcb.m .bars{display:none}.svcb.m .gp{display:block;font-size:18px;line-height:30px}
+.svcb.m .row{flex-direction:column;flex:none}
+.svcb.m .st{flex:none;height:66px}
+.svcb.m .st .v{writing-mode:horizontal-tb;left:18px;bottom:auto;top:50%;transform:translateY(-50%);font-size:21px}
+.svcb.m .st .o{width:auto;right:0;padding:18px;justify-content:flex-start}
+.svcb.m .st.on{height:var(--h,260px)}
+.svcb.m .st canvas.sh{left:0;top:50%;width:100%;height:var(--oh,280px);transform:translateY(-50%);animation:none}
+.svcb.m .fill{display:block;flex:1;background:var(--grain),radial-gradient(ellipse 120% 90% at 50% 40%,#FFF0B0,#FFC93C 85%);box-shadow:inset 0 0 14px 3px rgba(255,255,255,.5)}
+@media (prefers-reduced-motion:reduce){.st canvas.sh{animation:none}}
 
 .pu .x{position:absolute;top:10px;height:36px;border-radius:999px;border:0;background:rgba(255,255,255,.78);color:var(--txt);cursor:pointer;pointer-events:auto;font:500 12px "Geist Mono",monospace}
 .pu .x{right:10px;width:36px;font:500 18px Geist}
@@ -155,6 +182,7 @@ button{font:inherit;color:inherit}
 @media (max-width:900px){
   .ty h2{font-size:clamp(28px,8.4vw,42px)}.ty h1{font-size:clamp(32px,9.2vw,50px)}.ty.grp h2{font-size:clamp(28px,8.4vw,40px)}
   .ty .s{font-size:14px}.ty .v{font-size:15px}.ty .r{font-size:16px}.ty.stat b{font-size:clamp(26px,8vw,38px)}.ty.hero{padding-top:62px}.lockup{width:112px;margin-bottom:12px}.ty{padding:14px 16px}.ty.stat span{margin-top:6px}.ty .k{margin-bottom:8px}.ty .v{font-size:14.5px}.gt{padding:16px 16px 18px}.gt h3{font-size:40px}.bn{font-size:18px;padding:0 16px}.ty.paper .lead{font-size:19px}.ty.paper h2.big{font-size:clamp(52px,15vw,68px)}}
+@media (max-width:760px){.pm.frostw{-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 88%);mask-image:linear-gradient(180deg,#000 60%,transparent 88%)}.ty.stat span{max-width:none;min-height:0}}
 @media (prefers-reduced-motion:reduce){.zl i,.Lf canvas{animation:none}.ty{transition:none!important}}
 </style>
 </head>
@@ -213,11 +241,11 @@ const ZONES = [
          {src:ADS+'sko-sophie-35k.mp4',poster:ADS+'sko-sophie-35k.webp',t:'35,000 orders',d:'Creator · social proof'},
          {src:ADS+'sko-founder-1.mp4',poster:ADS+'sko-founder-1.webp',t:'Founder-led',d:'TikTok winner'},
          {src:ADS+'sko-ai-spot.mp4',poster:ADS+'sko-ai-spot.webp',t:'AI spot',d:'TikTok winner'}] },
-  { id:'toyota', kind:'proof', deep:'#B83A06', nav:'Toyota', base:'#FF8F4A', light:['#FF8A45','#FFC296','#F57A3A','#FFDDBF','#FFA265','#F2864A'],
-    k:'Paid media · National', title:'Toyota', s:'Asian American and African American drivers, nationwide.', r:'4× ROAS, held at scale',
-    info:[['Result','4× ROAS, held at scale'],['Who it reached','Asian American + African American segments']],
-    ads:[{yt:'Y_IuBEtfzGM',poster:'/work/brands/toyota-4runner.webp',t:'4Runner'},{yt:'GHA2DH2kEb0',poster:'/work/brands/toyota-tacoma.webp',t:'Tacoma'},
-         {yt:'YwdFISPk86E',poster:'/work/brands/toyota-imagine.webp',t:'Camry · Corolla'},{yt:'WotAnYua7-k',poster:'/work/brands/toyota-helping.webp',t:'Tundra · Tacoma'}] },
+  { id:'toyota', kind:'proof', deep:'#B83A06', nav:'Toyota, Starbucks + STARZPLAY', base:'#FF8F4A', light:['#FF8A45','#FFC296','#F57A3A','#FFDDBF','#FFA265','#F2864A'],
+    k:'Paid media · One engagement', title:'Toyota, Starbucks + STARZPLAY', s:'African American and Asian American drivers for Toyota, the Pacific Northwest for Starbucks, international launches for STARZPLAY.', r:'4× blended ROAS at $2M+ a month',
+    info:[['Result','4× blended ROAS at $2M+ a month'],['Who it reached','Multicultural drivers, the Pacific Northwest, international markets']],
+    ads:[{yt:'Y_IuBEtfzGM',poster:'/work/brands/toyota-4runner.webp',t:'Toyota · 4Runner'},{yt:'jtJ_DbPYnrU',poster:'/work/yt/jtJ_DbPYnrU.webp',t:'Starbucks · Holidays'},
+         {yt:'JSpUNWjQk6c',poster:'/v2/img/yt/JSpUNWjQk6c.webp',t:'STARZPLAY · Raising Kanan'},{yt:'GHA2DH2kEb0',poster:'/work/brands/toyota-tacoma.webp',t:'Toyota · Tacoma'}] },
   { id:'studios', kind:'proof', deep:'#8A1460', nav:'Studios', base:'#F08CC4', light:['#FF8CCB','#F27AB8','#FFC6E6','#EC6FAE','#FFA3D6','#F78DC2'],
     k:'Distribution', title:'Studios + streamers', short:'Studios', s:'Trailers and promos for Netflix, Disney, Universal and Peacock.',
     info:[['What we did','Trailer and promo distribution on paid social and video'],['For','Netflix, Disney, Universal, Peacock, NBC, STARZPLAY']],
@@ -236,63 +264,72 @@ const ZONES = [
 ZONES.forEach(z => { if (z.id==='studios') z.ads.forEach(a => a.poster='/work/yt/'+a.yt+'.webp'); });
 
 // ---------- where the windows go: [x, y, w, h] as fractions of each stretch of wall ----------
-const TOY_M = [{t:1,r:[0,0,1,.17]},{ad:0,r:[0,.17,1,.27]},{ad:1,r:[0,.44,.5,.18]},{ad:2,r:[.5,.44,.5,.18]},{ad:3,r:[0,.62,1,.2]},{i:0,r:[0,.82,.5,.18]},{i:1,r:[.5,.82,.5,.18]}];
+const TOY_M = [{t:1,r:[0,0,1,.17]},{ad:0,r:[0,.17,1,.25]},{ad:1,r:[0,.42,.5,.18]},{ad:2,r:[.5,.42,.5,.18]},{ad:3,r:[0,.6,1,.16]},{i:0,r:[0,.76,1,.1]},{i:1,r:[0,.86,1,.14]}];
 const LAY = {
   d: {
-    hero:[{h:1,r:[0,0,.58,.72]},{fld:1,r:[.58,0,.42,.72]},{st:0,r:[0,.72,.2,.28]},{st:1,r:[.2,.72,.27,.28]},{st:2,r:[.47,.72,.2,.28]},{hc:1,r:[.67,.72,.33,.28]}],
+    hero:[{h:1,r:[0,0,.58,.72]},{fld:1,r:[.58,0,.42,.72]},{st:0,r:[0,.72,.19,.28]},{st:1,r:[.19,.72,.33,.28]},{st:2,r:[.52,.72,.19,.28]},{hc:1,r:[.71,.72,.29,.28]}],
     sko:[{t:1,r:[0,0,.28,.5]},{ad:0,r:[.28,0,.5,.6]},{ad:1,r:[.78,0,.22,1]},{i:0,r:[0,.5,.28,.25]},{i:1,r:[0,.75,.28,.25]},{ad:2,r:[.28,.6,.125,.4]},{ad:3,r:[.405,.6,.125,.4]},{ad:4,r:[.53,.6,.125,.4]},{ad:5,r:[.655,.6,.125,.4]}],
-    toyota:[{t:1,r:[0,0,.3,.5]},{ad:0,r:[.3,0,.4,.5]},{i:0,r:[.7,0,.3,.25]},{i:1,r:[.7,.25,.3,.25]},{ad:1,r:[0,.5,.4,.5]},{ad:2,r:[.4,.5,.3,.5]},{ad:3,r:[.7,.5,.3,.5]}],
+    toyota:[{t:1,r:[0,0,.42,.56]},{ad:0,r:[.42,0,.32,.56]},{i:0,r:[.74,0,.26,.26]},{i:1,r:[.74,.26,.26,.3]},{ad:1,r:[0,.56,.42,.44]},{ad:2,r:[.42,.56,.32,.44]},{ad:3,r:[.74,.56,.26,.44]}],
     studios:[{ad:0,r:[0,0,.4,.5]},{ad:1,r:[.4,0,.3,.5]},{t:1,r:[.7,0,.3,.5]},{ad:2,r:[0,.5,.3,.5]},{i:0,r:[.3,.5,.3,.25]},{i:1,r:[.3,.75,.3,.25]},{ad:3,r:[.6,.5,.4,.5]}],
     hotg:[{t:1,r:[0,0,.34,.5]},{ad:0,r:[.34,0,.46,.5]},{ad:1,r:[.8,0,.2,1]},{i:0,r:[0,.5,.2,.5]},{i:1,r:[.2,.5,.2,.5]},{ad:2,r:[.4,.5,.2,.5]},{ad:3,r:[.6,.5,.2,.5]}],
     book:[{t:1,r:[0,0,.6,.62]},{r:[.6,0,.4,.31]},{i:0,r:[.6,.31,.4,.31]},{r:[0,.62,.3,.38]},{i:1,r:[.3,.62,.3,.38]},{r:[.6,.62,.4,.38]}]
   },
   m: {
-    hero:[{h:1,r:[0,0,1,.68]},{st:1,r:[0,.68,1,.14]},{st:0,r:[0,.82,.5,.18]},{st:2,r:[.5,.82,.5,.18]}],
+    hero:[{h:1,r:[0,0,1,.66]},{st:1,r:[0,.66,1,.15]},{st:0,r:[0,.81,.5,.19]},{st:2,r:[.5,.81,.5,.19]}],
     sko:[{t:1,r:[0,0,1,.19]},{ad:0,r:[0,.19,1,.26]},{ad:1,r:[0,.45,.34,.35]},{ad:2,r:[.34,.45,.33,.35]},{ad:3,r:[.67,.45,.33,.35]},{i:0,r:[0,.8,.5,.2]},{i:1,r:[.5,.8,.5,.2]}],
     toyota:TOY_M, studios:[{t:1,r:[0,0,1,.15]},{ad:0,r:[0,.15,1,.25]},{ad:1,r:[0,.4,.5,.17]},{ad:2,r:[.5,.4,.5,.17]},{ad:3,r:[0,.57,1,.2]},{i:0,r:[0,.77,.5,.23]},{i:1,r:[.5,.77,.5,.23]}],
     hotg:[{t:1,r:[0,0,1,.16]},{ad:0,r:[0,.16,1,.26]},{ad:1,r:[0,.42,.5,.42]},{ad:2,r:[.5,.42,.5,.21]},{ad:3,r:[.5,.63,.5,.21]},{i:0,r:[0,.84,.5,.16]},{i:1,r:[.5,.84,.5,.16]}],
     book:[{t:1,r:[0,0,1,.52]},{i:0,r:[0,.52,1,.2]},{r:[0,.72,.5,.28]},{i:1,r:[.5,.72,.5,.28]}]
   }
 };
-// Services is laid out in pixels, after the Casa Loewe poster: the title on paper between two blocks of coloured glass,
-// then a band of glass, one colour per group, with brown bars, and under each block that group's services on paper
-const HUE=[{g1:'#FFC98A',g2:'#F5821F',gd:'rgba(150,52,0,.5)'},{g1:'#C8F29A',g2:'#46B03C',gd:'rgba(10,82,30,.5)'},{g1:'#FFF0B0',g2:'#FFC93C',gd:'rgba(170,104,0,.42)'},{g1:'#FFF3C4',g2:'#FFD25A',gd:'rgba(170,104,0,.2)'}];
 let need={};
-function buyLay(){
-  const d=mode==='d', it=[], bars=[], R=rng(11), TH=d?[22,9,15,26,11,18]:[12,5,9,14,7];
-  const g=(x,y,w,h,hu,o={})=>it.push({gw:1,hue:hu,...o,px:[x,y,w,h]});
-  const hh=d?Math.max(need.bt||0,Math.round(HB*.46)):(need.bt||260), BH=d?50:42;
-  if(d){ const sw=.075, bx=.66;
-    [0,1].forEach(c=>[[0,.3],[.3,.74],[.74,1]].forEach(([a,b])=>g(c*sw/2,a*hh,sw/2,(b-a)*hh,0)));
-    it.push({bt:1,key:'bt',px:[sw,0,bx-sw,hh]});
-    [[0,.42],[.42,.72],[.72,1]].forEach(([a,b],c)=>[[0,c===1?.38:.62],[c===1?.38:.62,1]].forEach(([u,v])=>g(bx+a*(1-bx),u*hh,(b-a)*(1-bx),(v-u)*hh,1)));
-  } else { const sw=.15;
-    [[0,.36],[.36,.72],[.72,1]].forEach(([a,b])=>g(0,a*hh,sw,(b-a)*hh,0));
-    it.push({bt:1,key:'bt',px:[sw,0,1-sw,hh]}); }
-  // the lightbox: a column per group (one column on a phone), each service a brown bar with its name over a pane of glass with the rest
-  const cols=d?[[[0,.35],[0]],[[.35,.65],[1]],[[.65,.87],[2]]]:[[[0,.87],[0,1,2]]], deco=d?[[.87,.94],[.94,1]]:[[.87,1]];
-  const y0=hh, colH=[];
-  cols.forEach(([[x0,x1],gs],ci)=>{ let y=y0; const w=x1-x0;
-    gs.forEach((gi,k)=>{ if(k){ it.push({bar:-1,px:[x0,y,w,Math.round(BH*.5)]}); y+=Math.round(BH*.5); }
-      const hk='h'+gi, h=need[hk]||140; g(x0,y,w,h,3,{gh:gi,key:hk}); y+=h;
-      SVC.forEach((v,vi)=>{ if(grpOf(vi)!==gi) return; const bh=Math.round(BH*[1,.84,1.18,.92,1.08,.88,1.14][(vi+ci*2)%7]); it.push({bar:vi,px:[x0,y,w,bh]}); y+=bh;
-        const sk='s'+vi, sh=need[sk]||120; g(x0,y,w,sh,3,{sv:vi,key:sk}); y+=sh; }); });
-    colH.push([x0,x1,y]); });
-  const yE=Math.max(...colH.map(c=>c[2]))+(d?Math.round(HB*.18):90);
-  colH.forEach(([x0,x1,y])=>{ if(yE-y<1) return; const t=TH[Math.floor(R()*TH.length)]; g(x0,y,x1-x0,yE-y,2); bars.push({x:x0,y:y-t/2+(y===y0?t/2:0),w:x1-x0,h:t}); });
-  // narrow glass columns: panes of their own height, bars where they meet
-  deco.forEach(([x0,x1])=>{ let y=y0; const t0=TH[Math.floor(R()*TH.length)]; bars.push({x:x0,y:y0,w:x1-x0,h:t0});
-    while(y<yE-10){ let h=Math.round((d?90:70)+R()*(d?260:200)); if(yE-y-h<(d?80:60)) h=yE-y; g(x0,y,x1-x0,h,2); y+=h;
-      if(y<yE-10&&R()<.6){ const t=TH[Math.floor(R()*TH.length)]; bars.push({x:x0,y:y-t/2,w:x1-x0,h:t}); } } });
-  const tot=yE;
-  it.forEach(o=>{ if(o.gw) o.px2=[R(),R()]; });
-  return { h:tot, bars, items:it.map(o=>({...o,r:[o.px[0],o.px[1]/tot,o.px[2],o.px[3]/tot]})) };
+// Services fills one screen on a desktop; on a phone it is as tall as its rows with the tallest one open
+const ROWH=66;
+function buyLay(){ return { h: mode==='d' ? HB : (need.svc||1500), bars:[], items:[] }; }
+function measureBuy(){ const b=Lu.querySelector('.svcb'); if(!b||mode==='d') return false;
+  const sts=[...b.querySelectorAll('.st')], gps=[...b.querySelectorAll('.gp')];
+  const open=Math.max(...sts.map(st=>st.querySelector('.o').scrollHeight));
+  const c=Math.ceil(b.querySelector('.hd').offsetHeight+gps.reduce((t,g)=>t+g.offsetHeight,0)+sts.length*ROWH+Math.max(0,open-ROWH)+30);
+  if(Math.abs(c-(need.svc||0))>3){ need.svc=c; return true; } return false; }
+let svcOpen=5;
+function svcBlock(z){
+  const b=document.createElement('div'); b.className='svcb'+(mode==='m'?' m':''); put(b,{x:X0,y:z.top,w:WI,h:z.h});
+  b.innerHTML=`<div class="hd"><h2>Services</h2><a class="go" href="/#book">Book a call →</a></div><div class="bars">${GRP.map((G,gi)=>`<div data-g="${gi}">${esc(G.t)}</div>`).join('')}</div><div class="row"></div><div class="fill"></div>`;
+  const row=b.querySelector('.row');
+  SVC.forEach((v,i)=>{ const gi=grpOf(i); if(i===0||grpOf(i-1)!==gi) row.insertAdjacentHTML('beforeend',`<div class="gp" aria-hidden="true">${esc(GRP[gi].t)}</div>`);
+    row.insertAdjacentHTML('beforeend',`<button class="st s${gi}" type="button" aria-expanded="false"><span class="v">${esc(v[1])}</span><span class="o"><b>${esc(v[1])}</b><span>${esc(v[2])}</span><i>${esc(v[3])}</i></span></button>`); });
+  const sts=[...row.querySelectorAll('.st')];
+  const sizeBars=()=>{ if(mode==='m') return; b.querySelectorAll('.bars div').forEach(d=>{ let w=0; sts.forEach((st,i)=>{ if(grpOf(i)===+d.dataset.g) w+=st.getBoundingClientRect().width; }); d.style.flex=`0 0 ${w}px`; }); };
+  const open=i=>{ svcOpen=i; sts.forEach((st,k)=>{ st.classList.toggle('on',k===i); st.setAttribute('aria-expanded',k===i);
+      if(mode==='m'&&k===i) st.style.setProperty('--h',st.querySelector('.o').scrollHeight+'px'); });
+    const t0=performance.now(); (function f(){ sizeBars(); if(performance.now()-t0<700) requestAnimationFrame(f); })(); };
+  sts.forEach((st,i)=>st.addEventListener('click',()=>open(i)));
+  b._init=()=>{ drawStalkShadows(b,sts); open(svcOpen); };
+  return b;
 }
-function measureBuy(){ const zi=ZONES.findIndex(z=>z.kind==='buy'); let ch=false;
-  panes.filter(p=>p.zi===zi&&p.e.key).forEach(p=>{ const el=p.u.firstElementChild; if(!el||!el.lastElementChild) return; const lc=el.lastElementChild;
-    const c=Math.ceil(lc.offsetTop+lc.offsetHeight+parseFloat(getComputedStyle(el).paddingBottom)+2);
-    if(Math.abs(c-(need[p.e.key]||0))>3){ need[p.e.key]=c; ch=true; } });
-  return ch; }
+// a plant behind each stalk: a bamboo culm, a palm frond or a spray of bamboo leaves, each at its own angle and reach
+const SHC=['#6A2400','#083E12','#24146C'];
+function sRnd(seed){ return ()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; }; }
+function sSpray(c,R,x,y,a,S){ const n=4+Math.floor(R()*4), tl=S*(.10+R()*.08); c.lineWidth=S*.006; c.beginPath(); c.moveTo(x,y); c.lineTo(x+Math.cos(a)*tl,y+Math.sin(a)*tl); c.stroke();
+  c.beginPath(); for(let k=0;k<n;k++){ const t=.25+k/n*.8, px=x+Math.cos(a)*tl*t, py=y+Math.sin(a)*tl*t, la=a+(k%2?1:-1)*(.5+R()*.6)+.35, L=S*(.13+R()*.09); leaf(c,px,py,la,L,L*.11); } c.fill(); }
+function sBamboo(c,R,w,h,S){ const x0=w*(.44+R()*.12), lean=(R()-.5)*.3, n=3+Math.floor(R()*2);
+  for(let q=0;q<(R()<.5?2:1);q++){ const xs=x0+q*S*(.06+R()*.05); c.lineWidth=S*(.022+R()*.012); c.lineCap='butt';
+    for(let k=0;k<6;k++){ const y1=-h*.05+k*h*.22, y2=y1+h*.21; c.beginPath(); c.moveTo(xs+lean*y1,y1); c.lineTo(xs+lean*y2,y2); c.stroke();
+      if(k<n&&R()<.8){ const side=R()<.5?-1:1; sSpray(c,R,xs+lean*y2,y2,Math.PI/2+side*(.7+R()*.5),S); } } } }
+function sPalm(c,R,w,h,S){ const fromL=R()<.5, x0=fromL?-w*.1:w*1.1, y0=h*(.05+R()*.3), x2=w*(.35+R()*.3)+(fromL?w*.25:-w*.25), y2=y0+h*(.25+R()*.25), x1=(x0+x2)/2, y1=Math.min(y0,y2)-h*.06;
+  c.lineWidth=S*.008; c.beginPath(); c.moveTo(x0,y0); c.quadraticCurveTo(x1,y1,x2,y2); c.stroke(); c.beginPath();
+  for(let t=.05;t<.98;t+=.03){ const u=1-t, px=u*u*x0+2*u*t*x1+t*t*x2, py=u*u*y0+2*u*t*y1+t*t*y2, a=Math.atan2(2*u*(y1-y0)+2*t*(y2-y1),2*u*(x1-x0)+2*t*(x2-x1)), L=S*(.06+.2*Math.sin(Math.PI*Math.min(1,t*1.1)));
+    leaf(c,px,py,a-1+(R()-.5)*.25+.3,L,L*.09); leaf(c,px,py,a+1+(R()-.5)*.25+.3,L,L*.09); } c.fill(); }
+function drawStalkShadows(b,sts){ const mob=mode==='m', ow=mob?b.clientWidth:Math.round(Math.min(WI*.36,620));
+  sts.forEach((st,i)=>{ const oh=mob?280:st.clientHeight; st.style.setProperty('--ow',ow+'px'); st.style.setProperty('--oh',oh+'px');
+    const cv=document.createElement('canvas'); cv.className='sh'; cv.setAttribute('aria-hidden','true'); st.prepend(cv);
+    const k=Math.min(2,devicePixelRatio||1); cv.width=Math.round(ow*k); cv.height=Math.round(oh*k); const c=cv.getContext('2d'); c.setTransform(k,0,0,k,0,0);
+    const R=sRnd(131+i*7919), S=Math.max(ow,oh), kind=[0,1,2,1,0,2,1,0,2,0,1][i%11]; c.fillStyle=c.strokeStyle=SHC[grpOf(i)];
+    if(mob){ if(kind===1) sPalm(c,R,ow,oh,ow*1.15); else for(let q=0;q<2;q++){ const fromL=(q+i)%2===0; sSpray(c,R,fromL?-ow*.04:ow*1.04,oh*(.36+R()*.28),(fromL?0:Math.PI)+(R()-.5)*.5,ow*(kind===0?1.2:1)); } }
+    else if(kind===0) sBamboo(c,R,ow,oh,S*.75);
+    else if(kind===1) sPalm(c,R,ow,oh,S*.9);
+    else for(let q=0,n=2+Math.floor(R()*2);q<n;q++) sSpray(c,R,ow*(.2+R()*.6),-oh*.02+R()*oh*.35,Math.PI/2+(R()-.5)*1.4,S*.95);
+    st.style.setProperty('--bl',(mob?3+R()*2:4+R()*5).toFixed(1)+'px'); cv.style.animationDelay=(-i*1.3)+'s'; }); }
 function layout(){ need={}; build(); for(let i=0;i<4&&measureBuy();i++) build(); }
 const grpOf = vi => vi<5?0:vi<9?1:2;
 
@@ -325,7 +362,7 @@ function heights(){
 const rectOf = (z,r) => { const x=Math.round(X0+r[0]*WI), y=Math.round(z.top+r[1]*z.h);
   return {x, y, w:Math.round(X0+(r[0]+r[2])*WI)-x, h:Math.round(z.top+(r[1]+r[3])*z.h)-y}; };
 const put = (el,R) => { el.style.left=R.x+'px'; el.style.top=R.y+'px'; el.style.width=R.w+'px'; el.style.height=R.h+'px'; };
-function placeScene(){ geo(); const h=Math.round(HB*(mode==='m'?.68:.72)); put(scene,{x:X0,y:B+F,w:WI,h}); scene.querySelector('.plate').style.top=h+'px'; }
+function placeScene(){ geo(); const h=Math.round(HB*(mode==='m'?.66:.72)); put(scene,{x:X0,y:B+F,w:WI,h}); scene.querySelector('.plate').style.top=h+'px'; }
 
 // ---------- palm shadows (after the ZUMA renderer), fixed to the wall ----------
 function leaf(ctx,x,y,ang,len,wid){const c=Math.cos(ang),s=Math.sin(ang),tx=x+c*len,ty=y+s*len,px=-s*wid,py=c*wid;
@@ -374,7 +411,7 @@ function build(){
     Lg.appendChild(g); Lu.appendChild(u); gG.push(g); gU.push(u);
     z.items.forEach(e => panes.push(pane(z,zi,e,g,u)));
     // shadows
-    if(z.kind==='buy'){ frE.push(null); return; }
+    if(z.kind==='buy'){ const sb=svcBlock(z); u.appendChild(sb); sb._init(); frE.push(null); return; }
     const cv=fronds(z,zi); Lf.appendChild(cv); frE.push(cv);
   });
   frame();
@@ -386,17 +423,11 @@ function pane(z,zi,e,g,u){
   m.className='pm'; w.className='pu'; put(m,R); put(w,R);
   m.style.setProperty('--px',(25+Math.random()*50)+'%'); m.style.setProperty('--py',(30+Math.random()*50)+'%');
   let media='', words='';
-  if(e.h){ m.classList.add('clear','shade');
+  if(e.h){ m.classList.add('frostw');
     words=`<div class="ty top hero"><img class="lockup" src="/lockup.png?v=5" width="1400" height="591" alt="Ballast"><h1>Your partner in performance marketing + growth.</h1>${mode==='m'?'<a class="go hot" href="/#book">Book a call →</a>':''}</div>`; }
   else if(e.fld){ m.classList.add('clear'); }
   else if(e.st!=null){ m.classList.add('frost'); const s=STATS[e.st]; words=`<div class="ty stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`; }
   else if(e.hc){ m.classList.add('frost'); words=`<div class="ty"><a class="go" href="/#book">Book a call →</a><a class="lk" href="#sko">Work ↓</a></div>`; }
-  else if(e.bt){ m.classList.add('paper'); words=`<div class="ty top paper"><h2 class="big">Services</h2><a class="go" href="/#book">Book a call →</a><p class="s note">30 minutes with Jack · Pacific time</p></div>`; }
-  else if(e.bar!=null){ m.classList.add('bar'); if(e.bar>=0) words=`<div class="bn">${esc(SVC[e.bar][1])}</div>`; }
-  else if(e.gw){ const H=HUE[e.hue]; m.classList.add('lg');
-    if(e.gh!=null){ const G=GRP[e.gh]; words=`<div class="gt"><h3>${esc(G.t)}</h3><p class="gs">${esc(G.s)}</p></div>`; }
-    if(e.sv!=null){ const v=SVC[e.sv]; words=`<div class="gt"><span class="l">${esc(v[2])}</span><span class="d">${esc(v[3])}</span></div>`; } m.style.setProperty('--g1',H.g1); m.style.setProperty('--g2',H.g2); m.style.setProperty('--gd',H.gd);
-    m.style.setProperty('--px',(25+e.px2[0]*50)+'%'); m.style.setProperty('--py',(30+e.px2[1]*40)+'%'); m.style.setProperty('--d',(15+e.px2[0]*10)+'s'); }
   else if(e.t){
     const title = mode==='m'&&z.short ? z.short : z.title;
     words=`<div class="ty rest ${mode==='d'?'top':''} ${z.kind==='book'?'cta':''}">${z.k?`<span class="k">${esc(z.k)}</span>`:''}<h2>${esc(title)}</h2>${z.r&&mode==='d'?`<span class="r">${esc(z.r)}</span>`:''}${mode==='d'||z.kind==='book'?`<p class="s">${esc(z.s)}</p>`:''}${z.kind==='book'?'<a class="go" href="/#book">Book a call →</a>':''}</div>${z.ads?'<div class="ty play top" data-f="title"></div>':''}`; }
@@ -432,7 +463,7 @@ function frame(){
   // transoms where one pane sits on another, hairline mullions side by side
   const th=mode==='m'?3:5;
   ZONES.forEach((z,zi)=>{ const rs=panes.filter(p=>p.zi===zi).map(p=>p.R);
-    if(z.kind==='buy'){ z.bars.forEach(b=>{ const x=Math.round(X0+b.x*WI); add('',{x,y:Math.round(z.top+b.y),w:Math.round(X0+(b.x+b.w)*WI)-x,h:Math.round(b.h)},'#4A2716'); }); return; }
+    if(z.kind==='buy') return;
     rs.forEach(a=>rs.forEach(b=>{ if(a===b) return;
       const y=a.y+a.h; if(Math.abs(y-b.y)<=2){ const x0=Math.max(a.x,b.x), x1=Math.min(a.x+a.w,b.x+b.w); if(x1-x0>4) add('',{x:x0,y:Math.round(y-th/2),w:x1-x0,h:th}); }
       const x=a.x+a.w; if(Math.abs(x-b.x)<=2){ const y0=Math.max(a.y,b.y), y1=Math.min(a.y+a.h,b.y+b.h); if(y1-y0>4) add('',{x:x-1,y:y0,w:2,h:y1-y0},'rgba(17,19,27,.6)'); } })); });
