@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Ballast Windows</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;800&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+@font-face{font-family:"Ballast Display";src:url(/notes/BallastDisplay-BlackItalic.woff2) format("woff2");font-display:swap}
+:root{--ground:#F5F0E8;--ink:#15161B;--soft:rgba(21,22,27,.62);--orange:#FF6B1A}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ground);color:var(--ink);font:400 16px/1.45 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+header img{height:34px;width:auto;display:block}
+header nav{display:flex;gap:6px;align-items:center}
+header nav a{font:500 13px "Geist Mono",monospace;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px}
+header nav a.cta{background:var(--orange);color:#fff}
+@media (max-width:640px){header nav a:not(.cta){display:none}}
+.intro{padding:28px 0 22px;display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.intro h1{font:400 clamp(44px,8vw,104px)/.86 "Ballast Display",Geist,sans-serif;letter-spacing:-.01em;text-transform:uppercase}
+.intro p{font:500 13px "Geist Mono",monospace;color:var(--soft);max-width:300px}
+.panels{display:grid;gap:14px;padding-bottom:40px}
+.pn{position:relative;border-radius:28px;overflow:hidden;isolation:isolate;background:var(--mid)}
+.pn canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.pn .base{z-index:0}.pn .glass{z-index:2;mix-blend-mode:multiply;opacity:.55}
+.w{position:absolute;border:0;background:none;color:inherit;font:inherit;text-align:left;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.w.ad{cursor:pointer}
+.w::after{content:"";position:absolute;inset:0;z-index:1;background:#fff;opacity:0;transition:opacity .25s}
+.w.ad:hover::after{opacity:.14}
+.w .cue{position:absolute;z-index:4;left:12px;bottom:11px;display:flex;align-items:center;gap:8px;font:500 12px "Geist Mono",monospace;color:var(--deep);opacity:.55;transition:opacity .25s}
+.w .cue i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.45);font-size:9px;padding-left:2px}
+.w .cue span{opacity:0;transform:translateX(-4px);transition:.25s}
+.w.ad:hover .cue{opacity:1}.w.ad:hover .cue span{opacity:1;transform:none}
+/* the playing window */
+.w .scr{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .5s ease .1s;background:var(--deep)}
+.w .scr video,.w .scr iframe{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;display:block}
+.w .scr video{width:100%;height:100%;object-fit:cover}
+.w .scr .tint{position:absolute;inset:0;background:var(--mid);mix-blend-mode:soft-light;opacity:.7;pointer-events:none}
+.w .scr .lit{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 45%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),inset 0 0 26px rgba(255,255,255,.25);pointer-events:none}
+.w.on .scr{opacity:1}.w.ad.on .cue{opacity:0}
+.w.on::after{opacity:0!important}
+/* type laid on the light */
+.ty{position:absolute;inset:0;z-index:3;padding:clamp(14px,2vw,22px);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;color:var(--ink);pointer-events:none;transition:opacity .35s,transform .35s}
+.ty.top{justify-content:flex-start}
+.ty .k{font:500 12px "Geist Mono",monospace;letter-spacing:.02em;color:rgba(21,22,27,.72)}
+.ty h2{font:400 clamp(30px,4.2vw,56px)/.9 "Ballast Display",Geist,sans-serif;text-transform:uppercase;letter-spacing:-.005em}
+.ty .v{font:800 clamp(17px,1.9vw,24px)/1.1 Geist,sans-serif;letter-spacing:-.02em}
+.ty .s{font:400 14px/1.35 Geist,sans-serif;color:rgba(21,22,27,.75);max-width:36ch}
+.pn[data-shape=tall] .ty h2{font-size:clamp(26px,3vw,40px)}
+.ty .d{font:500 13px "Geist Mono",monospace;color:var(--deep)}
+.ty.out{opacity:0;transform:translateY(6px)}
+.ty.info{opacity:0;transform:translateY(8px)}
+.pn.playing .ty.info.in{opacity:1;transform:none}
+.x{position:absolute;z-index:5;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.7);color:var(--ink);font:500 18px Geist;cursor:pointer;opacity:0;pointer-events:none;transition:.25s}
+.snd{position:absolute;z-index:5;top:12px;right:58px;height:38px;border-radius:999px;border:0;background:rgba(255,255,255,.7);color:var(--ink);font:500 12px "Geist Mono",monospace;padding:0 14px;cursor:pointer;opacity:0;pointer-events:none;transition:.25s}
+.pn.playing .x,.pn.playing .snd.has{opacity:1;pointer-events:auto}
+.note{font:500 12px "Geist Mono",monospace;color:var(--soft);padding:0 0 40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="/lockup.png" alt="Ballast"><nav><a href="/#work">Work</a><a href="/#sports">Sports</a><a href="/#services">Services</a><a class="cta" href="/#book">Book a call</a></nav></header>
+  <section class="intro"><h1>Proof of<br>work</h1><p>Mock-up, not live. Tap any window: it plays the ad, the panes around it tell you what ran.</p></section>
+  <div class="panels" id="panels"></div>
+  <p class="note">ballast.la/lab/windows · hidden from search · lightbox renderer borrowed from the ZUMA site</p>
+</div>
+<script>
+(() => {
+'use strict';
+const hex = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+const mix = (a,b,t) => [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t];
+const css = c => 'rgb(' + c.map(Math.round).join(',') + ')';
+const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Windows are laid out by hand so every ad pane keeps its ad's shape. [x, y, w, h] as fractions of the panel; t = title pane.
+const LAYOUT = {
+  wide: { d: { ar: 1180/640, r: [ {t:1, r:[0,0,.38,.5]}, {ad:0, r:[.38,0,.31,.34]}, {r:[.69,0,.31,.33]}, {r:[.38,.34,.31,.33]},
+            {ad:1, r:[.69,.33,.31,.34]}, {ad:2, r:[0,.5,.38,.5]}, {ad:3, r:[.38,.67,.31,.33]}, {r:[.69,.67,.31,.33]} ], bars:[[.38,.34,.62],[0,.5,.38]] },
+          m: { ar: 358/814, r: [ {t:1, r:[0,0,1,.11]}, {ad:0, r:[0,.11,1,.2475]}, {r:[0,.3575,.5,.1475]}, {r:[.5,.3575,.5,.1475]},
+            {ad:1, r:[0,.505,1,.2475]}, {ad:2, r:[0,.7525,1,.2475]} ], bars:[[0,.505,.62]] } },
+  tall: { d: { ar: 1180/620, r: [ {t:1, r:[0,0,.4,.2]}, {r:[.4,0,.2,.2]}, {r:[.6,0,.2,.2]}, {r:[.8,0,.2,.2]},
+            {ad:0, r:[0,.2,.2,.8]}, {ad:1, r:[.2,.2,.2,.8]}, {ad:2, r:[.4,.2,.2,.8]}, {ad:3, r:[.6,.2,.2,.8]}, {ad:4, r:[.8,.2,.2,.8]} ], bars:[[.4,.2,.6]] },
+          m: { ar: 358/776, r: [ {t:1, r:[0,0,.5,.18]}, {r:[.5,0,.5,.18]}, {ad:0, r:[0,.18,.5,.41]}, {ad:1, r:[.5,.18,.5,.41]}, {ad:2, r:[0,.59,.5,.41]}, {ad:3, r:[.5,.59,.5,.41]} ], bars:[[.5,.59,.5]] } }
+};
+
+const PANELS = [
+  { id:'toyota', pal:['#FFDCC6','#FF7B2E','#A23E05'], shape:'wide', behind:'palm', seed:11, bseed:4,
+    k:'Paid media · National', title:'Toyota', s:'Asian American and African American drivers, nationwide.',
+    info:[['Result','4× ROAS, held at scale'],['What we did','Paid media, national'],['Who it reached','Asian American + African American segments']],
+    ads:[{yt:'Y_IuBEtfzGM',t:'4Runner'},{yt:'GHA2DH2kEb0',t:'Tacoma'},{yt:'YwdFISPk86E',t:'Camry · Corolla'},{yt:'WotAnYua7-k',t:'Tundra · Tacoma'}] },
+  { id:'dtc', pal:['#D5F3BC','#6CC93A','#2F6E14'], shape:'tall', behind:'bamboo', seed:8, bseed:5,
+    k:'Creative + paid social', title:'DTC wellness', s:'Name under NDA.',
+    info:[['Result','$10K to $1.2M+ a month in sales'],['What we did','Creative, creators and paid social'],['Where','TikTok + Meta']],
+    ads:[{v:'sko-founder-1',t:'Founder-led',d:'TikTok winner'},{v:'sko-ai-spot',t:'AI spot',d:'TikTok winner'},{v:'sko-freevial',t:'Loyalty launch'},{v:'sko-laborday-1',t:'Labor Day',d:'Seasonal campaign'},{v:'sko-truck',t:'Shipping spot'}] },
+  { id:'studios', pal:['#BFE8FB','#36B3E8','#0E5A8C'], shape:'wide', behind:'palm', seed:21, bseed:8,
+    k:'Distribution', title:'Studios + streamers', s:'Trailers and promos for Netflix, Disney, Universal and Peacock.',
+    info:[['What we did','Trailer and promo distribution'],['Where','Paid social and video'],['For','Netflix, Disney, Universal, Peacock, NBC, STARZPLAY']],
+    ads:[{yt:'oqxAJKy0ii4',t:'Squid Game',c:'Netflix'},{yt:'TcMBFSGVi1c',t:'Avengers: Endgame',c:'Disney'},{yt:'HZ7PAyCDwEg',t:'Hobbs & Shaw',c:'Universal'},{yt:'WUydwrPAY-M',t:'Dr. Death',c:'Peacock'}] }
+];
+
+// ---------- the lightbox (after ZUMA's ombre.js): glowing panes, bright rims, soft pools, fronds behind the glass ----------
+function leaf(ctx,x,y,ang,len,wid){const c=Math.cos(ang),s=Math.sin(ang),tx=x+c*len,ty=y+s*len,px=-s*wid,py=c*wid;
+  ctx.moveTo(x,y);ctx.quadraticCurveTo(x+c*len*.45+px,y+s*len*.45+py,tx,ty);ctx.quadraticCurveTo(x+c*len*.45-px,y+s*len*.45-py,x,y);}
+function palm(ctx,W,H,R){for(let f=0;f<3;f++){const x0=W*(.75+R()*.4),y0=-H*(.1+R()*.1),x2=W*(.05+R()*.45),y2=H*(.55+R()*.5),
+  x1=(x0+x2)/2+W*(R()*.3),y1=(y0+y2)/2-H*.15,S=Math.max(W,H);ctx.lineWidth=S*.006;ctx.beginPath();ctx.moveTo(x0,y0);ctx.quadraticCurveTo(x1,y1,x2,y2);ctx.stroke();
+  ctx.beginPath();for(let t=.04;t<.98;t+=.022){const u=1-t,px=u*u*x0+2*u*t*x1+t*t*x2,py=u*u*y0+2*u*t*y1+t*t*y2,dx=2*u*(x1-x0)+2*t*(x2-x1),dy=2*u*(y1-y0)+2*t*(y2-y1),a=Math.atan2(dy,dx);
+  const L=S*(.05+.19*Math.sin(Math.PI*Math.min(1,t*1.15))),w=L*.07;leaf(ctx,px,py,a-1.05+(R()-.5)*.25+.25,L,w);leaf(ctx,px,py,a+1.05+(R()-.5)*.25+.25,L,w);}ctx.fill();}}
+function bamboo(ctx,W,H,R){const n=3+Math.floor(R()*2);for(let i=0;i<n;i++){const x=W*(.12+i/n*.8+(R()-.5)*.08),lean=(R()-.5)*W*.12,wd=W*(.012+R()*.01),seg=H*(.16+R()*.08);
+  for(let y=-R()*seg;y<H;y+=seg){const t0=y/H,t1=(y+seg*.94)/H;ctx.beginPath();ctx.moveTo(x+lean*t0-wd/2,y);ctx.lineTo(x+lean*t0+wd/2,y);ctx.lineTo(x+lean*t1+wd/2,y+seg*.94);ctx.lineTo(x+lean*t1-wd/2,y+seg*.94);ctx.fill();
+  if(R()<.55){const bx=x+lean*t1,by=y+seg*.94,dir=R()<.5?-1:1,S=Math.max(W,H);ctx.beginPath();for(let k=0;k<5+R()*4;k++){const a=(dir<0?Math.PI:0)+dir*(.25+R()*.9);leaf(ctx,bx+dir*k*S*.012,by+k*S*.006,a,S*(.07+R()*.06),S*.007);}ctx.fill();}}}}
+
+function fronds(ctx,W,H,P,D,alpha){
+  const Sz=Math.max(W,H),off=W*3,dc='rgba('+D.map(Math.round).join(',');
+  [[Sz*.028,dc+','+(.34*alpha)+')'],[Sz*.01,dc+','+(.16*alpha)+')']].forEach(pass=>{const r2=rng(P.bseed);ctx.save();ctx.globalCompositeOperation='multiply';
+    ctx.shadowColor=pass[1];ctx.shadowBlur=pass[0];ctx.shadowOffsetX=off;ctx.translate(-off,0);ctx.fillStyle='#000';ctx.strokeStyle='#000';
+    (P.behind==='bamboo'?bamboo:palm)(ctx,W,H,r2);ctx.restore();});
+}
+
+function paint(P, el, lay){
+  const [L,B,D]=P.pal.map(hex), base=mix(L,B,.5), deepPool=mix(B,D,.42), lightPool=mix(L,base,.35);
+  const dpr=Math.min(window.devicePixelRatio||1,2), sk=.5;
+  const W=Math.round(el.clientWidth*dpr*sk), H=Math.round(el.clientHeight*dpr*sk);
+  const cv=el.querySelector('.base'); cv.width=W; cv.height=H;
+  const ctx=cv.getContext('2d'), img=ctx.createImageData(W,H), px=img.data, R=rng(P.seed), G=rng(99), rim=5*dpr*sk*1.4;
+  lay.r.forEach(t=>{
+    const a=Math.round(t.r[0]*W), b=Math.round((t.r[0]+t.r[2])*W), y0=Math.round(t.r[1]*H), y1=Math.round((t.r[1]+t.r[3])*H);
+    const w=b-a,h=y1-y0; const cx=(a+b)/2+(R()-.5)*w*.3, cy=(y0+y1)/2+(R()-.5)*h*.3, rx=w*(.26+R()*.16), ry=h*(.26+R()*.16);
+    const pool=R()<.75?deepPool:lightPool, s=.55+R()*.35;
+    for(let y=y0;y<y1;y++){const vt=(y-y0)/h;for(let x=a;x<b;x++){const qx=(x-cx)/rx,qy=(y-cy)/ry;
+      let col=mix(base,pool,s*Math.exp(-(qx*qx*qx*qx+qy*qy*qy*qy)*.9)); col=mix(col,L,.22*(1-vt));
+      const e=Math.min(x-a,b-1-x,y-y0,y1-1-y); col=mix(col,L,.38*Math.exp(-e/rim));
+      const o=(y*W+x)*4,gr=(G()-.5)*8; px[o]=col[0]+gr;px[o+1]=col[1]+gr;px[o+2]=col[2]+gr;px[o+3]=255;}}
+  });
+  ctx.putImageData(img,0,0); fronds(ctx,W,H,P,D,1);
+  // glass: the same fronds again, laid over a playing ad so it still sits inside the lightbox; the ink bars in front of everything
+  const gv=el.querySelector('.glass'); gv.width=W; gv.height=H; const g=gv.getContext('2d'); fronds(g,W,H,P,D,.8);
+  g.globalCompositeOperation='source-over'; g.fillStyle='#15161B'; const th=Math.max(3,Math.round(H*.014));
+  lay.bars.forEach(([x,y,w])=>g.fillRect(Math.round(x*W),Math.round(y*H-th/2),Math.round(w*W),th));
+  el.style.setProperty('--mid',css(base)); el.style.setProperty('--deep',css(D));
+}
+
+// ---------- panels ----------
+const root=document.getElementById('panels'); let live=null;
+function build(){
+  const mode=innerWidth<760?'m':'d'; root.innerHTML=''; live=null;
+  PANELS.forEach(P=>{
+    const lay=LAYOUT[P.shape][mode], el=document.createElement('section');
+    el.className='pn'; el.dataset.id=P.id; el.dataset.shape=P.shape; el.style.aspectRatio=String(lay.ar);
+    el.innerHTML='<canvas class="base"></canvas><canvas class="glass"></canvas><button class="snd" type="button">Sound on</button><button class="x" type="button" aria-label="Close">×</button>';
+    const panes=[]; let slot=0;
+    lay.r.forEach((t,i)=>{
+      const b=document.createElement(t.ad!=null&&P.ads[t.ad]?'button':'div'); b.className='w'+(b.tagName==='BUTTON'?' ad':'');
+      if(b.tagName==='BUTTON'){b.type='button';b.setAttribute('aria-label','Play '+(P.ads[t.ad].c?P.ads[t.ad].c+' ':'')+P.ads[t.ad].t);}
+      Object.assign(b.style,{left:t.r[0]*100+'%',top:t.r[1]*100+'%',width:t.r[2]*100+'%',height:t.r[3]*100+'%'});
+      if(t.t) b.innerHTML=`<div class="ty rest ${mode==='m'?'':'top'}"><span class="k">${esc(P.k)}</span><h2>${esc(P.title)}</h2>${mode==='d'?`<p class="s">${esc(P.s)}</p>`:''}</div><div class="ty info top" data-f="title"></div>`;
+      else if(b.tagName==='BUTTON') b.innerHTML=`<div class="scr"></div><span class="cue"><i>▶</i><span>${esc(P.ads[t.ad].t)}</span></span>`;
+      else { const f=P.info[slot++]; if(f) b.innerHTML=`<div class="ty info" data-f="${slot-1}"><span class="k">${esc(f[0])}</span><span class="v">${esc(f[1])}</span></div>`; }
+      if(b.tagName==='BUTTON') b.addEventListener('click',()=>play(P,el,b,P.ads[t.ad]));
+      el.appendChild(b); panes.push(b);
+    });
+    // phones have fewer spare panes: the fields that did not fit ride in the title pane
+    el._extra=P.info.slice(slot);
+    el.querySelector('.x').addEventListener('click',()=>stop(el));
+    el.querySelector('.snd').addEventListener('click',e=>{const v=el.querySelector('video');if(!v)return;v.muted=!v.muted;e.currentTarget.textContent=v.muted?'Sound on':'Sound off';});
+    root.appendChild(el); paint(P,el,lay);
+  });
+}
+
+function stop(el){
+  el.classList.remove('playing'); el.querySelectorAll('.w.on').forEach(w=>{w.classList.remove('on');const s=w.querySelector('.scr');setTimeout(()=>{if(!w.classList.contains('on'))s.innerHTML='';},500);});
+  el.querySelectorAll('.ty.rest').forEach(t=>t.classList.remove('out')); el.querySelectorAll('.ty.info').forEach(t=>t.classList.remove('in'));
+  if(live===el) live=null;
+}
+
+function play(P,el,w,ad){
+  if(w.classList.contains('on')) return;
+  if(live&&live!==el) stop(live);
+  el.querySelectorAll('.w.on').forEach(o=>{o.classList.remove('on');o.querySelector('.scr').innerHTML='';});
+  live=el; el.classList.add('playing'); w.classList.add('on');
+  const scr=w.querySelector('.scr'), snd=el.querySelector('.snd');
+  if(ad.v){
+    scr.innerHTML=`<video src="/work/health/ads/${ad.v}.mp4" poster="/work/health/ads/${ad.v}.webp" autoplay muted loop playsinline></video><div class="tint"></div><div class="lit"></div>`;
+    snd.classList.add('has'); snd.textContent='Sound on';
+  } else {
+    // a 16:9 player sized to cover its pane, whatever the pane's shape
+    const W=w.clientWidth,H=w.clientHeight,k=Math.max(W/16,H/9)*1.02;
+    scr.innerHTML=`<iframe width="${Math.ceil(16*k)}" height="${Math.ceil(9*k)}" src="https://www.youtube-nocookie.com/embed/${ad.yt}?autoplay=1&mute=1&controls=0&loop=1&playlist=${ad.yt}&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media" title="${esc(ad.t)}"></iframe><div class="tint"></div><div class="lit"></div>`;
+    snd.classList.remove('has');
+  }
+  // the panes around it turn into the brief
+  el.querySelectorAll('.ty.rest').forEach(t=>t.classList.add('out'));
+  const tt=el.querySelector('[data-f="title"]');
+  tt.innerHTML=`<span class="k">${esc(ad.c||P.title)}${ad.c?' · '+esc(P.k):''}</span><h2>${esc(ad.t)}</h2>${ad.d?`<span class="d">${esc(ad.d)}</span>`:''}`;
+  [...el.querySelectorAll('.ty.info')].forEach((t,i)=>{t.classList.remove('in');void t.offsetWidth;setTimeout(()=>t.classList.add('in'),120+i*90);});
+}
+
+addEventListener('keydown',e=>{if(e.key==='Escape'&&live)stop(live);});
+let lastW=innerWidth,tm; addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)<40)return;lastW=innerWidth;clearTimeout(tm);tm=setTimeout(build,200);});
+build();
+})();
+</script>
+</body>
+</html>

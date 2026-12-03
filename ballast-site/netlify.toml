@@ -89,3 +89,9 @@
   from = "/desktop/*"
   to = "/"
   status = 301
+
+# design mock-ups: private share links, keep out of search
+[[headers]]
+  for = "/lab/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
