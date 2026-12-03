@@ -9,7 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
 <style>
-:root{--ink:#07080D;--txt:#0A0D18;--B:60px;--M:12px}
+@font-face{font-family:"Ballast Grotesk";src:url(BallastGrotesk-BlackItalic.woff2) format("woff2");font-display:swap}
+:root{--ink:#07080D;--txt:#0A0D18;--B:64px;--M:26px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--ink);scroll-snap-type:y mandatory;-webkit-text-size-adjust:100%}
 body{background:var(--ink);color:#fff;font:400 16px/1.45 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -19,17 +20,18 @@ body{background:var(--ink);color:#fff;font:400 16px/1.45 Geist,system-ui,sans-se
 #light i{position:absolute;left:0;top:0;width:78vmax;height:78vmax;border-radius:50%;will-change:transform;pointer-events:none}
 #panes,#ui{position:absolute;inset:0}
 #ui{pointer-events:none}
-#fronds{position:absolute;left:-4%;top:-4%;width:108%;height:108%;mix-blend-mode:multiply;pointer-events:none;will-change:transform}
+#fronds{position:absolute;left:-12%;top:-12%;width:124%;height:124%;mix-blend-mode:multiply;pointer-events:none;will-change:transform}
 #frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* a pane: media + glass below the frame, words above it */
-.pm,.pu{position:absolute;overflow:hidden;border-radius:4px}
+.pm,.pu{position:absolute;overflow:hidden}
 .pm .c,.pu .c{transition:opacity .28s ease}
 .swap .c{opacity:0!important}
 .pm .po{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);object-fit:cover;filter:blur(9px) saturate(1.1);opacity:.62;mix-blend-mode:luminosity;transition:filter .45s,opacity .45s}
 .pm.hov .po{filter:blur(2px);opacity:.9}
 .pm .gl{position:absolute;inset:0;pointer-events:none;
-  background:var(--grain),linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 42%),radial-gradient(ellipse at var(--px) var(--py),rgba(0,0,0,.2),rgba(0,0,0,0) 62%);
-  box-shadow:inset 0 0 0 2px rgba(255,255,255,.3),inset 0 0 34px rgba(255,255,255,.22)}
+  background:var(--grain),linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 45%),radial-gradient(ellipse 48% 44% at var(--px) var(--py),rgba(0,0,0,.2),rgba(0,0,0,0));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.62),inset 0 0 3px 1px rgba(255,255,255,.4),inset 0 0 30px 4px rgba(255,255,255,.3);transition:background-color .3s}
+.pm.hov .gl{background-color:rgba(255,255,255,.12)}
 .pm .scr{position:absolute;inset:0;opacity:0;transition:opacity .5s ease .1s;background:#000}
 .pm.on .scr{opacity:1}
 .pm .scr video,.pm .scr iframe{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;display:block}
@@ -50,7 +52,8 @@ body{background:var(--ink);color:#fff;font:400 16px/1.45 Geist,system-ui,sans-se
 .ty{position:absolute;inset:0;padding:clamp(14px,1.8vw,24px);display:flex;flex-direction:column;justify-content:flex-end;gap:8px;color:var(--txt)}
 .ty.top{justify-content:flex-start}
 .ty .k{font:500 12px "Geist Mono",monospace;letter-spacing:.02em;color:rgba(10,13,24,.74)}
-.ty h2{font:800 clamp(40px,5.6vw,96px)/.86 "Bricolage Grotesque",Geist,sans-serif;font-variation-settings:"wdth" 75,"opsz" 96;letter-spacing:-.035em}
+.ty h2{font:400 clamp(38px,5vw,88px)/.9 "Ballast Grotesk","Bricolage Grotesque",Geist,sans-serif;letter-spacing:0}
+.ty h2.logo{color:#fff;-webkit-text-stroke:.085em #0076B6;paint-order:stroke fill;text-shadow:.03em .05em 0 #0076B6;padding:.04em .1em .08em .02em}
 .ty .s{font:400 15px/1.4 Geist,sans-serif;color:rgba(10,13,24,.8);max-width:40ch}
 .ty .r{font:700 clamp(18px,1.7vw,24px)/1.15 Geist,sans-serif;letter-spacing:-.02em;max-width:24ch}
 .ty .d{font:500 13px "Geist Mono",monospace;color:rgba(10,13,24,.74)}
@@ -73,11 +76,12 @@ nav{display:flex;gap:2px;margin-left:auto}
 nav a{font:500 12px "Geist Mono",monospace;color:rgba(255,255,255,.55);text-decoration:none;padding:8px 11px;border-radius:999px;display:flex;align-items:center;gap:7px;transition:color .3s,background .3s}
 nav a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c,#fff);opacity:.5}
 nav a.on{color:#fff;background:rgba(255,255,255,.08)}nav a.on::before{opacity:1}
-.book{font:500 13px Geist,sans-serif;color:#fff;text-decoration:none;padding:10px 16px;border-radius:999px;background:linear-gradient(90deg,#F76A08,#F6900D)}
-.where{display:none;font:500 12px "Geist Mono",monospace;color:rgba(255,255,255,.7);margin-left:auto}
-#bar{position:absolute;left:var(--M);right:var(--M);top:calc(var(--B) - 6px);height:2px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.book{white-space:nowrap;flex:none;font:500 13px Geist,sans-serif;color:#fff;text-decoration:none;padding:10px 16px;border-radius:999px;background:linear-gradient(90deg,#F76A08,#F6900D)}
+.where{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;display:none;font:500 12px "Geist Mono",monospace;color:rgba(255,255,255,.7);margin-left:auto}
+#halo{position:absolute;pointer-events:none;border-radius:10px}
+#bar{position:absolute;left:var(--M);right:var(--M);top:calc(var(--B) - 10px);height:2px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
 #bar i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:rgba(255,255,255,.55)}
-@media (max-width:900px){nav{display:none}.where{display:block}header img{height:28px}:root{--B:54px;--M:8px}.ty h2{font-size:clamp(30px,9vw,44px)}.ty .s{font-size:14px}.ty .v{font-size:15px}.ty .r{font-size:16px}}
+@media (max-width:900px){nav{display:none}.where{display:block}header img{height:28px}:root{--B:56px;--M:10px}.ty h2{font-size:clamp(28px,8.4vw,42px)}.ty .s{font-size:14px}.ty .v{font-size:15px}.ty .r{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.pm .c,.ty{transition:none!important}}
 </style>
 </head>
@@ -87,6 +91,7 @@ nav a.on{color:#fff;background:rgba(255,255,255,.08)}nav a.on::before{opacity:1}
   <div id="panes"></div>
   <canvas id="fronds"></canvas>
   <canvas id="frame"></canvas>
+  <div id="halo"></div>
   <div id="ui"></div>
   <header><img src="/lockup.png" alt="Ballast"><nav id="nav"></nav><span class="where" id="where"></span><a class="book" href="/#book">Book a call</a></header>
   <div id="bar"><i></i></div>
@@ -193,7 +198,8 @@ let mode='d', G={};
 function geo(){
   const W=innerWidth,H=innerHeight; mode = W/H < 1 || W < 700 ? 'm' : 'd';
   const B=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--B')), M=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--M'));
-  G={x0:M,y0:B,W:W-2*M,H:H-B-M,g:mode==='m'?7:10};
+  const F=mode==='m'?5:8; G={box:{x:M,y:B,w:W-2*M,h:H-B-M},F,x0:M+F,y0:B+F,W:W-2*M-2*F,H:H-B-M-2*F,g:0};
+  Object.assign($('#halo').style,{left:M+'px',top:B+'px',width:(W-2*M)+'px',height:(H-B-M)+'px'});
 }
 const rectOf = r => ({x:G.x0+r[0]*G.W+G.g/2, y:G.y0+r[1]*G.H+G.g/2, w:r[2]*G.W-G.g, h:r[3]*G.H-G.g});
 function place(p,R){ p.cur=R; const v=R.w>1&&R.h>1;
@@ -201,16 +207,26 @@ function place(p,R){ p.cur=R; const v=R.w>1&&R.h>1;
 
 // the frame: ink everywhere except the panes, with a little of the room's light on it
 function drawFrame(){
-  const dpr=Math.min(devicePixelRatio||1,2), W=innerWidth, H=innerHeight;
+  const dpr=Math.min(devicePixelRatio||1,2), W=innerWidth, H=innerHeight, bx=G.box, F=G.F;
   if(frameC.width!==Math.round(W*dpr)||frameC.height!==Math.round(H*dpr)){frameC.width=Math.round(W*dpr);frameC.height=Math.round(H*dpr);}
   const c=frameC.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.globalCompositeOperation='source-over';
-  c.fillStyle='#07080D'; c.fillRect(0,0,W,H);
-  const sp=c.createRadialGradient(W/2,H*.55,0,W/2,H*.55,Math.max(W,H)*.7); sp.addColorStop(0,rgb(curBase,.10)); sp.addColorStop(1,rgb(curBase,0)); c.fillStyle=sp; c.fillRect(0,0,W,H);
-  c.globalCompositeOperation='destination-out'; c.fillStyle='#000';
-  P.forEach(p=>{const R=p.cur; if(R.w>1&&R.h>1){c.beginPath();c.roundRect?c.roundRect(R.x,R.y,R.w,R.h,4):c.rect(R.x,R.y,R.w,R.h);c.fill();}});
-  c.globalCompositeOperation='source-over'; c.strokeStyle='rgba(255,255,255,.07)'; c.lineWidth=1;
-  P.forEach(p=>{const R=p.cur; if(R.w>1&&R.h>1){c.beginPath();c.roundRect?c.roundRect(R.x-.5,R.y-.5,R.w+1,R.h+1,4.5):c.rect(R.x-.5,R.y-.5,R.w+1,R.h+1);c.stroke();}});
+  c.clearRect(0,0,W,H); c.fillStyle='#07080D'; c.fillRect(0,0,W,H);
+  // the box's own frame, a touch lighter than the room
+  c.fillStyle='#11131B'; rr(c,bx.x,bx.y,bx.w,bx.h,10); c.fill();
+  // the glass
+  c.globalCompositeOperation='destination-out'; rr(c,bx.x+F,bx.y+F,bx.w-2*F,bx.h-2*F,4); c.fill();
+  c.globalCompositeOperation='source-over';
+  // transoms: ink bars where one pane sits on another
+  const th=mode==='m'?3:5, rs=P.map(p=>p.cur).filter(R=>R.w>1&&R.h>1); c.fillStyle='#11131B';
+  rs.forEach(a=>rs.forEach(b=>{ if(a===b) return; const y=a.y+a.h; if(Math.abs(y-b.y)>2) return;
+    const x0=Math.max(a.x,b.x), x1=Math.min(a.x+a.w,b.x+b.w); if(x1-x0>4) c.fillRect(x0,y-th/2,x1-x0,th); }));
+  // mullions: a hairline where panes sit side by side
+  c.fillStyle='rgba(17,19,27,.55)';
+  rs.forEach(a=>rs.forEach(b=>{ if(a===b) return; const x=a.x+a.w; if(Math.abs(x-b.x)>2) return;
+    const y0=Math.max(a.y,b.y), y1=Math.min(a.y+a.h,b.y+b.h); if(y1-y0>4) c.fillRect(x-1,y0,2,y1-y0); }));
+  c.strokeStyle='rgba(255,255,255,.07)'; c.lineWidth=1; rr(c,bx.x+.5,bx.y+.5,bx.w-1,bx.h-1,10); c.stroke();
 }
+function rr(c,x,y,w,h,r){ c.beginPath(); if(c.roundRect) c.roundRect(x,y,w,h,r); else c.rect(x,y,w,h); }
 
 // palm fronds between the light and the glass (after the ZUMA renderer)
 function leaf(ctx,x,y,ang,len,wid){const c=Math.cos(ang),s=Math.sin(ang),tx=x+c*len,ty=y+s*len,px=-s*wid,py=c*wid;
@@ -221,10 +237,13 @@ function palm(ctx,W,H,R,x0,y0,x2,y2){const S=Math.max(W,H),x1=(x0+x2)/2+W*(R()*.
 function drawFronds(){
   const W=Math.round(innerWidth*.5), H=Math.round(innerHeight*.5); frondC.width=W; frondC.height=H;
   const ctx=frondC.getContext('2d'), S=Math.max(W,H), off=W*3;
-  [[S*.03,'rgba(6,10,26,.42)'],[S*.009,'rgba(6,10,26,.2)']].forEach(([blur,col])=>{const R=rng(7);ctx.save();ctx.shadowColor=col;ctx.shadowBlur=blur;ctx.shadowOffsetX=off;ctx.translate(-off,0);ctx.fillStyle='#000';ctx.strokeStyle='#000';
+  [[S*.03,'rgba(6,10,26,.3)'],[S*.009,'rgba(6,10,26,.13)']].forEach(([blur,col])=>{const R=rng(7);ctx.save();ctx.shadowColor=col;ctx.shadowBlur=blur;ctx.shadowOffsetX=off;ctx.translate(-off,0);ctx.fillStyle='#000';ctx.strokeStyle='#000';
     palm(ctx,W,H,R,W*1.08,-H*.12,W*.38,H*.78); palm(ctx,W,H,R,W*.95,-H*.2,W*.62,H*1.05); palm(ctx,W,H,R,-W*.1,H*1.1,W*.3,H*.25); ctx.restore();});
 }
 
+function fit(root){ (root||ui).querySelectorAll('.ty h2').forEach(h=>{ h.style.fontSize=''; let fs=parseFloat(getComputedStyle(h).fontSize), box=h.parentElement;
+  const room=box.clientWidth-parseFloat(getComputedStyle(box).paddingLeft)-parseFloat(getComputedStyle(box).paddingRight);
+  let n=0; while(n++<30 && (h.scrollWidth>room+1) && fs>18){ fs*=.93; h.style.fontSize=fs+'px'; } }); }
 // ---------- filling a wall ----------
 let cat=-1, playing=-1, curBase=hex(CATS[0].base);
 function fill(k){
@@ -236,12 +255,12 @@ function fill(k){
     let media='', words='';
     if(e.t){
       const title = mode==='m'&&C.short ? C.short : C.title;
-      words=`<div class="ty rest c ${mode==='d'?'top':''}"><span class="k">${esc(C.k)}</span><h2>${esc(title)}</h2>${C.r&&mode==='d'?`<span class="r">${esc(C.r)}</span>`:''}${mode==='d'||C.id==='intro'||C.cta?`<p class="s">${esc(C.s)}</p>`:''}${C.cta?'<a class="go" href="/#book">Book a call →</a>':''}</div><div class="ty play c top" data-f="title"></div>`;
+      words=`<div class="ty rest c ${mode==='d'?'top':''}"><span class="k">${esc(C.k)}</span><h2${C.id==='intro'?' class="logo"':''}>${esc(title)}</h2>${C.r&&mode==='d'?`<span class="r">${esc(C.r)}</span>`:''}${mode==='d'||C.id==='intro'||C.cta?`<p class="s">${esc(C.s)}</p>`:''}${C.cta?'<a class="go" href="/#book">Book a call →</a>':''}</div><div class="ty play c top" data-f="title"></div>`;
     } else if(e.ad!=null && C.ads && C.ads[e.ad]){
-      const a=C.ads[e.ad]; media=`<img class="po" src="${a.poster||a.img[0]}" alt="">`;
+      const a=C.ads[e.ad];
       words=`<button class="hit c" type="button" aria-label="Play ${esc((a.c?a.c+' ':'')+a.t)}"><span class="cue"><i>▶</i><b>${esc(a.t)}</b></span></button>`;
     } else if(e.tz!=null){
-      const z=C.tease[e.tz]; media=`<img class="po" src="${z.img}" alt="">`;
+      const z=C.tease[e.tz];
       words=`<button class="hit c" type="button" aria-label="Go to ${esc(z.t)}"><span class="cue"><i>↓</i><b>${esc(z.t)}</b></span></button>`;
     } else if(e.i!=null && C.info && C.info[e.i]){
       const f=C.info[e.i]; words=`<div class="ty info c"><span class="k">${esc(f[0])}</span><span class="v">${esc(f[1])}</span></div>`;
@@ -250,6 +269,7 @@ function fill(k){
     const hit=p.u.querySelector('.hit');
     if(hit) hit.addEventListener('click',()=> e.tz!=null ? go(C.tease[e.tz].go) : play(j));
   });
+  requestAnimationFrame(()=>fit());
 }
 
 let tw=null;
@@ -257,11 +277,11 @@ function layout(k, instant){
   const lay=LAY[mode][CATS[k].id];
   P.forEach((p,j)=>{ const e=lay[j]; p.from={...p.cur};
     p.to = e ? rectOf(e.r) : {x:p.cur.x+p.cur.w/2, y:p.cur.y+p.cur.h/2, w:0, h:0}; });
-  if(instant){ P.forEach(p=>place(p,p.to)); drawFrame(); return; }
+  if(instant){ P.forEach(p=>place(p,p.to)); drawFrame(); fit(); return; }
   const t0=performance.now(), D=900; cancelAnimationFrame(tw);
   const step=now=>{ let t=Math.min(1,(now-t0)/D); const e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
     P.forEach(p=>place(p,{x:p.from.x+(p.to.x-p.from.x)*e,y:p.from.y+(p.to.y-p.from.y)*e,w:p.from.w+(p.to.w-p.from.w)*e,h:p.from.h+(p.to.h-p.from.h)*e}));
-    drawFrame(); if(t<1) tw=requestAnimationFrame(step); };
+    drawFrame(); if(t<1) tw=requestAnimationFrame(step); else fit(); };
   tw=requestAnimationFrame(step);
 }
 
@@ -269,7 +289,7 @@ let swapT=null;
 function setCat(k, instant){
   if(k===cat) return; const first=cat<0; cat=k; stop();
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',+a.dataset.k===k));
-  $('#where').textContent = k ? `${String(k).padStart(2,'0')} / ${String(N-1).padStart(2,'0')} · ${CATS[k].nav}` : '';
+  $('#where').textContent = k ? `${k}/${N-1} · ${CATS[k].nav}` : '';
   if(first||instant){ fill(k); layout(k,true); return; }
   panesEl.classList.add('swap'); ui.classList.add('swap'); clearTimeout(swapT);
   layout(k,false);
@@ -299,7 +319,7 @@ function play(j){
   if(sound){ const s=document.createElement('button'); s.className='snd'; s.type='button'; s.textContent='Sound on';
     s.onclick=e=>{e.stopPropagation();const v=scr.querySelector('video');if(!v)return;v.muted=!v.muted;s.textContent=v.muted?'Sound on':'Sound off';}; p.u.appendChild(s); }
   const tt=ui.querySelector('[data-f="title"]');
-  if(tt) tt.innerHTML=`<span class="k">${esc(a.c||C.title)}${a.c?' · '+esc(C.k):''}</span><h2>${esc(a.t)}</h2>${a.d?`<span class="d">${esc(a.d)}</span>`:''}`;
+  if(tt){ tt.innerHTML=`<span class="k">${esc(a.c||C.title)}${a.c?' · '+esc(C.k):''}</span><h2>${esc(a.t)}</h2>${a.d?`<span class="d">${esc(a.d)}</span>`:''}`; fit(tt.parentElement); }
   [...ui.querySelectorAll('.ty.info')].forEach((t,i)=>{t.classList.remove('in');void t.offsetWidth;setTimeout(()=>t.classList.add('in'),140+i*110);});
 }
 
@@ -316,7 +336,8 @@ function frame(now){
   if(Math.abs(ps-lastPs)>.0004){ light.style.background=rgb(curBase);
     blobEls.forEach((el,i)=>{ const c=mix(hex(CATS[a].light[i]),hex(CATS[b].light[i]),t);
       el.style.background=`radial-gradient(closest-side,${rgb(c,.95)},${rgb(c,.55)} 45%,${rgb(c,0)})`; });
-    $('#bar i').style.transform=`scaleX(${ps/(N-1)})`; lastPs=ps; }
+    $('#bar i').style.transform=`scaleX(${ps/(N-1)})`;
+    $('#halo').style.boxShadow=`0 0 90px 10px ${rgb(curBase,.32)}, 0 0 240px 40px ${rgb(curBase,.16)}`; lastPs=ps; }
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   blobEls.forEach((el,i)=>{ const [bx,by,sp]=BLOBS[i];
     let y=by - ps*62 + (still?0:Math.cos(time*sp+i)*5); y=((y+40)%180+180)%180-40;
