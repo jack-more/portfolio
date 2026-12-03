@@ -127,22 +127,15 @@ button{font:inherit;color:inherit}
 .ty.paper .lead{margin-top:clamp(12px,1.2vw,20px);font:400 clamp(20px,1.6vw,28px)/1.3 Geist,sans-serif;color:var(--pin);max-width:30ch}
 .ty.paper .go{background:var(--pin);box-shadow:0 8px 24px rgba(34,28,23,.22)}
 .ty.paper .note{margin-top:12px;font-size:clamp(14px,1vw,16px);color:rgba(34,28,23,.62)}
-.svl{position:absolute;inset:0;padding:clamp(26px,2.6vw,48px) clamp(22px,2.6vw,48px) 24px;color:var(--pin)}
-.svl h3{font:italic 700 clamp(36px,3.2vw,58px)/1 "Ballast Tech",Geist,sans-serif;letter-spacing:-.015em}
-.svl .gs{margin-top:10px;font:400 clamp(15px,1.05vw,17px)/1.45 Geist,sans-serif;color:rgba(34,28,23,.66)}
-.svl ul{list-style:none;margin-top:clamp(18px,1.8vw,28px)}
-.svl li{border-top:1px solid rgba(34,28,23,.14)}
-.svl li:last-child{border-bottom:1px solid rgba(34,28,23,.14)}
-.svl .sv{display:block;width:100%;text-align:left;background:none;border:0;padding:clamp(13px,1.1vw,17px) 34px clamp(13px,1.1vw,17px) 0;position:relative;cursor:pointer;color:inherit;pointer-events:auto;-webkit-tap-highlight-color:transparent}
-.svl .sv b{display:block;font:700 clamp(21px,1.5vw,27px)/1.1 "Ballast Tech",Geist,sans-serif;letter-spacing:-.01em;transition:color .2s}
-.svl .sv span{display:block;margin-top:5px;font:400 clamp(15px,1.02vw,17px)/1.4 Geist,sans-serif;color:rgba(34,28,23,.72)}
-.svl .sv i{position:absolute;right:6px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .3s;opacity:.55}
-.svl li.open .sv i{transform:rotate(-135deg);margin-top:-2px}
-.svl .sv:hover b,.svl li.open .sv b{color:var(--hue,#B84A06)}
-.svl .dw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
-.svl li.open .dw{grid-template-rows:1fr}
-.svl .dw>div{overflow:hidden}
-.svl .d{display:block;padding:0 34px 16px 0;font:400 clamp(14.5px,.98vw,16px)/1.5 Geist,sans-serif;color:rgba(34,28,23,.8);text-wrap:pretty}
+/* words set on the lightbox: names on the bars, the rest on the glass */
+.pm.bar{background:linear-gradient(180deg,#5E301A,#43200F 55%,#552915)}
+.pm.bar .gl,.pm.bar .lamp,.pm.bar .scr{display:none}
+.bn{position:absolute;inset:0;display:flex;align-items:center;padding:0 clamp(18px,1.6vw,30px);font:700 clamp(18px,1.3vw,24px)/1 "Ballast Tech",Geist,sans-serif;color:#FBEBD0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gt{position:absolute;inset:0;padding:clamp(16px,1.4vw,26px) clamp(18px,1.6vw,30px) clamp(18px,1.6vw,28px);color:#3A200E}
+.gt h3{font:italic 700 clamp(42px,3.6vw,68px)/1 "Ballast Tech",Geist,sans-serif;letter-spacing:-.015em}
+.gt .gs{margin-top:10px;font:500 clamp(15px,1.05vw,18px)/1.4 Geist,sans-serif;color:rgba(58,32,14,.82);max-width:34ch}
+.gt .l{display:block;font:600 clamp(16px,1.12vw,19px)/1.35 Geist,sans-serif}
+.gt .d{display:block;margin-top:8px;font:400 clamp(14.5px,.98vw,16px)/1.5 Geist,sans-serif;color:rgba(58,32,14,.84);max-width:52ch;text-wrap:pretty}
 
 .pu .x{position:absolute;top:10px;height:36px;border-radius:999px;border:0;background:rgba(255,255,255,.78);color:var(--txt);cursor:pointer;pointer-events:auto;font:500 12px "Geist Mono",monospace}
 .pu .x{right:10px;width:36px;font:500 18px Geist}
@@ -161,7 +154,7 @@ button{font:inherit;color:inherit}
 .plate{position:absolute;left:0;right:0;bottom:0;pointer-events:none}
 @media (max-width:900px){
   .ty h2{font-size:clamp(28px,8.4vw,42px)}.ty h1{font-size:clamp(32px,9.2vw,50px)}.ty.grp h2{font-size:clamp(28px,8.4vw,40px)}
-  .ty .s{font-size:14px}.ty .v{font-size:15px}.ty .r{font-size:16px}.ty.stat b{font-size:clamp(26px,8vw,38px)}.ty.hero{padding-top:62px}.lockup{width:112px;margin-bottom:12px}.ty{padding:14px 16px}.ty.stat span{margin-top:6px}.ty .k{margin-bottom:8px}.ty .v{font-size:14.5px}.svl{padding:24px 18px 20px}.svl h3{font-size:36px}.ty.paper .lead{font-size:19px}.ty.paper h2.big{font-size:clamp(52px,15vw,68px)}}
+  .ty .s{font-size:14px}.ty .v{font-size:15px}.ty .r{font-size:16px}.ty.stat b{font-size:clamp(26px,8vw,38px)}.ty.hero{padding-top:62px}.lockup{width:112px;margin-bottom:12px}.ty{padding:14px 16px}.ty.stat span{margin-top:6px}.ty .k{margin-bottom:8px}.ty .v{font-size:14.5px}.gt{padding:16px 16px 18px}.gt h3{font-size:40px}.bn{font-size:18px;padding:0 16px}.ty.paper .lead{font-size:19px}.ty.paper h2.big{font-size:clamp(52px,15vw,68px)}}
 @media (prefers-reduced-motion:reduce){.zl i,.Lf canvas{animation:none}.ty{transition:none!important}}
 </style>
 </head>
@@ -263,42 +256,42 @@ const LAY = {
 };
 // Services is laid out in pixels, after the Casa Loewe poster: the title on paper between two blocks of coloured glass,
 // then a band of glass, one colour per group, with brown bars, and under each block that group's services on paper
-const HUE=[{g1:'#FFC98A',g2:'#F5821F',gd:'rgba(150,52,0,.5)',t:'#B84A06'},{g1:'#C8F29A',g2:'#46B03C',gd:'rgba(10,82,30,.5)',t:'#23802E'},{g1:'#E2DCFF',g2:'#9A88FF',gd:'rgba(52,32,170,.5)',t:'#4B36C9'}];
+const HUE=[{g1:'#FFC98A',g2:'#F5821F',gd:'rgba(150,52,0,.5)'},{g1:'#C8F29A',g2:'#46B03C',gd:'rgba(10,82,30,.5)'},{g1:'#FFF0B0',g2:'#FFC93C',gd:'rgba(170,104,0,.42)'},{g1:'#FFF3C4',g2:'#FFD25A',gd:'rgba(170,104,0,.2)'}];
 let need={};
 function buyLay(){
-  const d=mode==='d', it=[], bars=[], R=rng(11), TH=d?[22,9,15,26,11]:[12,5,9,14,7];
-  const g=(x,y,w,h,hu)=>it.push({gw:1,hue:hu,px:[x,y,w,h]});
-  const hh=d?Math.max(need.bt||0,Math.round(HB*.46)):(need.bt||260), gH=d?Math.round(Math.max(150,HB*.2)):104;
-  let y=0;
+  const d=mode==='d', it=[], bars=[], R=rng(11), TH=d?[22,9,15,26,11,18]:[12,5,9,14,7];
+  const g=(x,y,w,h,hu,o={})=>it.push({gw:1,hue:hu,...o,px:[x,y,w,h]});
+  const hh=d?Math.max(need.bt||0,Math.round(HB*.46)):(need.bt||260), BH=d?50:42;
   if(d){ const sw=.075, bx=.66;
     [0,1].forEach(c=>[[0,.3],[.3,.74],[.74,1]].forEach(([a,b])=>g(c*sw/2,a*hh,sw/2,(b-a)*hh,0)));
     it.push({bt:1,key:'bt',px:[sw,0,bx-sw,hh]});
     [[0,.42],[.42,.72],[.72,1]].forEach(([a,b],c)=>[[0,c===1?.38:.62],[c===1?.38:.62,1]].forEach(([u,v])=>g(bx+a*(1-bx),u*hh,(b-a)*(1-bx),(v-u)*hh,1)));
-    y=hh;
-    const lh=Math.max(need.g0||0,need.g1||0,need.g2||0,300), SPL=[[0,.58,1],[0,.28,.66,1],[0,.46,1]];
-    GRP.forEach((G,gi)=>{ const x0=gi/3, w=1/3, sp=SPL[gi];
-      for(let k=0;k<sp.length-1;k++){ const cx=x0+sp[k]*w, cw=(sp[k+1]-sp[k])*w;
-        if(gi===1&&k===1){ g(cx,y,cw,gH*.55,gi); g(cx,y+gH*.55,cw,gH*.45,gi); const t=TH[4]; bars.push({x:cx,y:y+gH*.55-t/2,w:cw,h:t}); }
-        else g(cx,y,cw,gH,gi);
-        const t=TH[(gi*2+k)%TH.length]; bars.push({x:cx,y,w:cw,h:t}); }
-      it.push({gl:gi,key:'g'+gi,px:[x0,y+gH,w,lh]}); });
-    y+=gH+lh;
   } else { const sw=.15;
     [[0,.36],[.36,.72],[.72,1]].forEach(([a,b])=>g(0,a*hh,sw,(b-a)*hh,0));
-    it.push({bt:1,key:'bt',px:[sw,0,1-sw,hh]}); y=hh;
-    const SPL=[[0,.62,1],[0,.34,1],[0,.5,.78,1]];
-    GRP.forEach((G,gi)=>{ const sp=SPL[gi];
-      for(let k=0;k<sp.length-1;k++){ g(sp[k],y,sp[k+1]-sp[k],gH,gi); const t=TH[(gi*2+k)%TH.length]; bars.push({x:sp[k],y,w:sp[k+1]-sp[k],h:t}); }
-      const lh=need['g'+gi]||500; it.push({gl:gi,key:'g'+gi,px:[0,y+gH,1,lh]}); y+=gH+lh; });
-  }
-  it.forEach(o=>{ if(o.gw){ o.px2=[R(),R()]; } });
-  return { h:y, bars, items:it.map(o=>({...o,r:[o.px[0],o.px[1]/y,o.px[2],o.px[3]/y]})) };
+    it.push({bt:1,key:'bt',px:[sw,0,1-sw,hh]}); }
+  // the lightbox: a column per group (one column on a phone), each service a brown bar with its name over a pane of glass with the rest
+  const cols=d?[[[0,.35],[0]],[[.35,.65],[1]],[[.65,.87],[2]]]:[[[0,.87],[0,1,2]]], deco=d?[[.87,.94],[.94,1]]:[[.87,1]];
+  const y0=hh, colH=[];
+  cols.forEach(([[x0,x1],gs],ci)=>{ let y=y0; const w=x1-x0;
+    gs.forEach((gi,k)=>{ if(k){ it.push({bar:-1,px:[x0,y,w,Math.round(BH*.5)]}); y+=Math.round(BH*.5); }
+      const hk='h'+gi, h=need[hk]||140; g(x0,y,w,h,3,{gh:gi,key:hk}); y+=h;
+      SVC.forEach((v,vi)=>{ if(grpOf(vi)!==gi) return; const bh=Math.round(BH*[1,.84,1.18,.92,1.08,.88,1.14][(vi+ci*2)%7]); it.push({bar:vi,px:[x0,y,w,bh]}); y+=bh;
+        const sk='s'+vi, sh=need[sk]||120; g(x0,y,w,sh,3,{sv:vi,key:sk}); y+=sh; }); });
+    colH.push([x0,x1,y]); });
+  const yE=Math.max(...colH.map(c=>c[2]))+(d?Math.round(HB*.18):90);
+  colH.forEach(([x0,x1,y])=>{ if(yE-y<1) return; const t=TH[Math.floor(R()*TH.length)]; g(x0,y,x1-x0,yE-y,2); bars.push({x:x0,y:y-t/2+(y===y0?t/2:0),w:x1-x0,h:t}); });
+  // narrow glass columns: panes of their own height, bars where they meet
+  deco.forEach(([x0,x1])=>{ let y=y0; const t0=TH[Math.floor(R()*TH.length)]; bars.push({x:x0,y:y0,w:x1-x0,h:t0});
+    while(y<yE-10){ let h=Math.round((d?90:70)+R()*(d?260:200)); if(yE-y-h<(d?80:60)) h=yE-y; g(x0,y,x1-x0,h,2); y+=h;
+      if(y<yE-10&&R()<.6){ const t=TH[Math.floor(R()*TH.length)]; bars.push({x:x0,y:y-t/2,w:x1-x0,h:t}); } } });
+  const tot=yE;
+  it.forEach(o=>{ if(o.gw) o.px2=[R(),R()]; });
+  return { h:tot, bars, items:it.map(o=>({...o,r:[o.px[0],o.px[1]/tot,o.px[2],o.px[3]/tot]})) };
 }
 function measureBuy(){ const zi=ZONES.findIndex(z=>z.kind==='buy'); let ch=false;
   panes.filter(p=>p.zi===zi&&p.e.key).forEach(p=>{ const el=p.u.firstElementChild; if(!el||!el.lastElementChild) return; const lc=el.lastElementChild;
-    let c=lc.offsetTop+lc.offsetHeight+parseFloat(getComputedStyle(el).paddingBottom)+4;
-    if(el.classList.contains('svl')){ const open=el.querySelector('li.open .dw>div'); c+=Math.max(0,...[...el.querySelectorAll('.dw>div')].map(x=>x.scrollHeight))-(open?open.offsetHeight:0); }
-    c=Math.ceil(c); if(Math.abs(c-(need[p.e.key]||0))>3){ need[p.e.key]=c; ch=true; } });
+    const c=Math.ceil(lc.offsetTop+lc.offsetHeight+parseFloat(getComputedStyle(el).paddingBottom)+2);
+    if(Math.abs(c-(need[p.e.key]||0))>3){ need[p.e.key]=c; ch=true; } });
   return ch; }
 function layout(){ need={}; build(); for(let i=0;i<4&&measureBuy();i++) build(); }
 const grpOf = vi => vi<5?0:vi<9?1:2;
@@ -399,9 +392,10 @@ function pane(z,zi,e,g,u){
   else if(e.st!=null){ m.classList.add('frost'); const s=STATS[e.st]; words=`<div class="ty stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`; }
   else if(e.hc){ m.classList.add('frost'); words=`<div class="ty"><a class="go" href="/#book">Book a call →</a><a class="lk" href="#sko">Work ↓</a></div>`; }
   else if(e.bt){ m.classList.add('paper'); words=`<div class="ty top paper"><h2 class="big">Services</h2><p class="lead">Here’s what you’re paying for</p><a class="go" href="/#book">Book a call →</a><p class="s note">30 minutes with Jack · Pacific time</p></div>`; }
-  else if(e.gl!=null){ m.classList.add('paper'); const G=GRP[e.gl];
-    words=`<div class="svl" style="--hue:${HUE[e.gl].t}"><h3>${esc(G.t)}</h3><p class="gs">${esc(G.s)}</p><ul>${SVC.filter((v,vi)=>grpOf(vi)===e.gl).map(v=>`<li><button class="sv" type="button" aria-expanded="false"><b>${esc(v[1])}</b><span>${esc(v[2])}</span><i aria-hidden="true"></i></button><div class="dw"><div><span class="d">${esc(v[3])}</span></div></div></li>`).join('')}</ul></div>`; }
-  else if(e.gw){ const H=HUE[e.hue]; m.classList.add('lg'); m.style.setProperty('--g1',H.g1); m.style.setProperty('--g2',H.g2); m.style.setProperty('--gd',H.gd);
+  else if(e.bar!=null){ m.classList.add('bar'); if(e.bar>=0) words=`<div class="bn">${esc(SVC[e.bar][1])}</div>`; }
+  else if(e.gw){ const H=HUE[e.hue]; m.classList.add('lg');
+    if(e.gh!=null){ const G=GRP[e.gh]; words=`<div class="gt"><h3>${esc(G.t)}</h3><p class="gs">${esc(G.s)}</p></div>`; }
+    if(e.sv!=null){ const v=SVC[e.sv]; words=`<div class="gt"><span class="l">${esc(v[2])}</span><span class="d">${esc(v[3])}</span></div>`; } m.style.setProperty('--g1',H.g1); m.style.setProperty('--g2',H.g2); m.style.setProperty('--gd',H.gd);
     m.style.setProperty('--px',(25+e.px2[0]*50)+'%'); m.style.setProperty('--py',(30+e.px2[1]*40)+'%'); m.style.setProperty('--d',(15+e.px2[0]*10)+'s'); }
   else if(e.t){
     const title = mode==='m'&&z.short ? z.short : z.title;
@@ -418,9 +412,6 @@ function pane(z,zi,e,g,u){
   w.addEventListener('pointerup',()=>m.classList.remove('down'));
   const hit=w.querySelector('.hit');
   if(hit) hit.addEventListener('click',()=>play(p));
-  w.querySelectorAll('.sv').forEach(b=>b.addEventListener('click',()=>{ const li=b.parentNode, o=!li.classList.contains('open');
-    li.parentNode.querySelectorAll('li.open').forEach(x=>{ x.classList.remove('open'); x.firstChild.setAttribute('aria-expanded','false'); });
-    li.classList.toggle('open',o); b.setAttribute('aria-expanded',o); }));
   return p;
 }
 
