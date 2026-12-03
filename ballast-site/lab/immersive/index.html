@@ -20,6 +20,7 @@ body{background:var(--ink);color:#fff;font:400 16px/1.45 Geist,system-ui,sans-se
 #light i{position:absolute;left:0;top:0;width:78vmax;height:78vmax;border-radius:50%;will-change:transform;pointer-events:none}
 #panes,#ui{position:absolute;inset:0}
 #ui{pointer-events:none}
+.pu{overflow:visible!important}
 #fronds{position:absolute;left:-12%;top:-12%;width:124%;height:124%;mix-blend-mode:multiply;pointer-events:none;will-change:transform}
 #frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* a pane: media + glass below the frame, words above it */
@@ -31,7 +32,20 @@ body{background:var(--ink);color:#fff;font:400 16px/1.45 Geist,system-ui,sans-se
 .pm .gl{position:absolute;inset:0;pointer-events:none;
   background:var(--grain),linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 45%),radial-gradient(ellipse 48% 44% at var(--px) var(--py),rgba(0,0,0,.2),rgba(0,0,0,0));
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.62),inset 0 0 3px 1px rgba(255,255,255,.4),inset 0 0 30px 4px rgba(255,255,255,.3);transition:background-color .3s}
-.pm.hov .gl{background-color:rgba(255,255,255,.12)}
+.pm .gl{transition:box-shadow .35s,background-color .35s}
+.pm.hov .gl{background-color:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),inset 0 0 4px 2px rgba(255,255,255,.7),inset 0 0 46px 10px rgba(255,255,255,.45)}
+/* the backlight: a lamp behind the hovered pane that follows the cursor, and a wider spill that lights the panes around it */
+.pm .lamp{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;mix-blend-mode:screen;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#fff,rgba(255,255,255,.85) 12%,var(--hot,rgba(255,255,255,.5)) 34%,rgba(255,255,255,.1) 62%,rgba(255,255,255,0) 85%)}
+.pm.hov .lamp{opacity:1}
+.pm.down .lamp{opacity:1;filter:brightness(1.5) saturate(1.2);transition:filter .08s}
+#spot{position:absolute;left:0;top:0;width:64vmax;height:64vmax;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .4s;mix-blend-mode:screen;will-change:transform;
+  background:radial-gradient(closest-side,rgba(255,255,255,.7),var(--hot,rgba(255,255,255,.3)) 34%,rgba(255,255,255,0))}
+#spot.near{opacity:.45}#spot.on{opacity:1}
+/* light leaking over the frame around the lit window */
+.pu{transition:box-shadow .35s}
+.pu.hov{box-shadow:0 0 0 1px rgba(255,255,255,.55),0 0 26px 4px var(--hotA,rgba(255,255,255,.35)),0 0 80px 10px var(--hotB,rgba(255,255,255,.18))}
+.pu.on.hov{box-shadow:0 0 0 1px rgba(255,255,255,.4),0 0 40px 6px var(--hotB,rgba(255,255,255,.18))}
 .pm .scr{position:absolute;inset:0;opacity:0;transition:opacity .5s ease .1s;background:#000}
 .pm.on .scr{opacity:1}
 .pm .scr video,.pm .scr iframe{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;display:block}
@@ -182,14 +196,17 @@ if (matchMedia('(hover:none)').matches) document.documentElement.classList.add('
 // blobs of light behind the glass
 const BLOBS = [[18,20,.21],[70,12,.17],[45,58,.13],[88,62,.19],[10,86,.15],[62,98,.23]];
 const blobEls = BLOBS.map(() => { const i=document.createElement('i'); light.appendChild(i); return i; });
+const spot=document.createElement('div'); spot.id='spot'; light.appendChild(spot);
 
 const P = [];
 for (let j=0;j<POOL;j++){
   const m=document.createElement('div'), u=document.createElement('div'); m.className='pm'; u.className='pu';
   m.style.setProperty('--px',(25+Math.random()*50)+'%'); m.style.setProperty('--py',(30+Math.random()*50)+'%');
   panesEl.appendChild(m); ui.appendChild(u);
-  u.addEventListener('pointerenter',()=>{m.classList.add('hov');u.classList.add('hov');});
-  u.addEventListener('pointerleave',()=>{m.classList.remove('hov');u.classList.remove('hov');});
+  u.addEventListener('pointerenter',()=>{m.classList.add('hov');u.classList.add('hov');spot.classList.add('on');});
+  u.addEventListener('pointerleave',()=>{m.classList.remove('hov','down');u.classList.remove('hov');spot.classList.remove('on');});
+  u.addEventListener('pointerdown',()=>m.classList.add('down'));
+  u.addEventListener('pointerup',()=>m.classList.remove('down'));
   P.push({m,u,cur:{x:innerWidth/2,y:innerHeight/2,w:0,h:0},from:null,to:null,e:null});
 }
 
@@ -265,7 +282,7 @@ function fill(k){
     } else if(e.i!=null && C.info && C.info[e.i]){
       const f=C.info[e.i]; words=`<div class="ty info c"><span class="k">${esc(f[0])}</span><span class="v">${esc(f[1])}</span></div>`;
     }
-    p.m.innerHTML=`<div class="c">${media}</div><div class="scr"></div><div class="gl"></div>`; p.u.innerHTML=words;
+    p.m.innerHTML=`<div class="c">${media}</div><div class="lamp"></div><div class="scr"></div><div class="gl"></div>`; p.u.innerHTML=words;
     const hit=p.u.querySelector('.hit');
     if(hit) hit.addEventListener('click',()=> e.tz!=null ? go(C.tease[e.tz].go) : play(j));
   });
@@ -337,6 +354,8 @@ function frame(now){
     blobEls.forEach((el,i)=>{ const c=mix(hex(CATS[a].light[i]),hex(CATS[b].light[i]),t);
       el.style.background=`radial-gradient(closest-side,${rgb(c,.95)},${rgb(c,.55)} 45%,${rgb(c,0)})`; });
     $('#bar i').style.transform=`scaleX(${ps/(N-1)})`;
+    const hot=mix(hex(CATS[a].light[0]),hex(CATS[b].light[0]),t), rs=document.documentElement.style;
+    rs.setProperty('--hot',rgb(mix(hot,[255,255,255],.1),.8)); rs.setProperty('--hotA',rgb(mix(hot,[255,255,255],.4),.55)); rs.setProperty('--hotB',rgb(hot,.3));
     $('#halo').style.boxShadow=`0 0 90px 10px ${rgb(curBase,.32)}, 0 0 240px 40px ${rgb(curBase,.16)}`; lastPs=ps; }
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   blobEls.forEach((el,i)=>{ const [bx,by,sp]=BLOBS[i];
@@ -351,6 +370,11 @@ function resize(){ geo(); drawFronds(); const k=cat; cat=-1; setCat(Math.max(0,k
 let rt, lw=innerWidth, lh=innerHeight;
 addEventListener('resize',()=>{ if(Math.abs(innerWidth-lw)<2&&Math.abs(innerHeight-lh)<120) return; lw=innerWidth; lh=innerHeight; clearTimeout(rt); rt=setTimeout(resize,150); });
 addEventListener('keydown',e=>{ if(e.key==='Escape') stop(); });
+addEventListener('pointermove',e=>{ if(e.pointerType==='touch') return;
+  spot.style.transform=`translate(${e.clientX}px,${e.clientY}px) translate(-50%,-50%)`;
+  const inBox=G.box&&e.clientX>G.box.x&&e.clientX<G.box.x+G.box.w&&e.clientY>G.box.y&&e.clientY<G.box.y+G.box.h; spot.classList.toggle('near',inBox);
+  P.forEach(p=>{ if(!p.m.classList.contains('hov')) return; const R=p.cur; p.m.style.setProperty('--mx',(e.clientX-R.x)+'px'); p.m.style.setProperty('--my',(e.clientY-R.y)+'px'); }); },{passive:true});
+addEventListener('pointerleave',()=>spot.classList.remove('near','on'));
 
 geo(); drawFronds(); setCat(Math.max(0,Math.min(N-1,Math.round(scrollY/innerHeight))), true);
 const h=location.hash.slice(1), hk=CATS.findIndex(c=>c.id===h); if(hk>0) requestAnimationFrame(()=>scrollTo(0,hk*innerHeight));
