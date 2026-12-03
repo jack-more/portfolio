@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Baron's table · HOTG Locker Room</title>
+<meta name="description" content="Baron Davis and his circle at one table, as bobbleheads. The stories they already tell, and one room you can ask.">
+<script type="importmap">{"imports":{"three":"/hero/vendor/three.module.min.js"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Permanent+Marker&display=swap">
+<style>
+/* Locker Room 01. The room is dark so each player's look carries the colour.
+   Nameplates are white athletic tape written in marker, the way practice-facility lockers are labelled. */
+:root{
+  --bg:#0c0b09; --bg2:#151310; --ink:#efe9df; --mute:#9b9387; --line:rgba(239,233,223,.14);
+  --tape:#ebe5d4; --marker:#141210; --hot:#e8552b;
+  --disp:'Archivo',system-ui,sans-serif; --body:'Geist',system-ui,sans-serif; --mono:'Geist Mono',ui-monospace,monospace; --hand:'Permanent Marker',cursive;
+  --pad:clamp(16px,2.4vw,40px);
+}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;font:400 15px/1.5 var(--body);background:var(--bg)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--mute)}
+
+/* tape nameplate */
+.tape{display:inline-block;background:var(--tape);color:var(--marker);font:400 22px/1 var(--hand);padding:9px 16px 7px;white-space:nowrap;
+  clip-path:polygon(0 6%,3% 0,7% 9%,11% 1%,96% 0,100% 8%,98% 50%,100% 93%,95% 100%,90% 92%,4% 100%,0 94%,2% 50%);
+  box-shadow:0 1px 0 rgba(0,0,0,.2);transform:rotate(-1.2deg)}
+.tape--sm{font-size:17px;padding:7px 12px 5px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;height:60px;padding:0 var(--pad);background:rgba(12,11,9,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top__logo{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.top__logo b{font:800 20px/1 var(--disp);font-stretch:112%;letter-spacing:.01em}
+.top__logo span{font-size:13px;color:var(--mute)}
+.top nav{display:flex;gap:22px;margin-left:auto;font-size:14px}
+.top nav a{text-decoration:none;color:var(--mute)} .top nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;background:var(--ink);color:var(--bg);font:600 14px/1 var(--body);padding:12px 18px;border-radius:999px;text-decoration:none}
+.btn:hover{background:#fff}
+.btn--line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn--line:hover{background:rgba(239,233,223,.08)}
+
+/* the table: the room is a picture, the players are 3D bobbleheads standing in it (table3d.js); the controls sit beside it */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:calc(100svh - 60px);min-height:560px;border-bottom:1px solid var(--line)}
+.stage{position:relative;overflow:hidden;background:#0b0907;align-self:center;justify-self:center;height:100%;max-width:100%;aspect-ratio:1376/768}
+.stage canvas.gl{position:absolute;inset:0;display:block;touch-action:manipulation}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 80px 30px rgba(11,9,7,.55)}
+.snd{position:absolute;z-index:3;left:16px;top:14px;cursor:pointer;border:0;border-radius:999px;padding:8px 13px 8px 30px;font:600 13px/1 var(--body);color:var(--ink);background:rgba(18,15,12,.72);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px var(--line)}
+.snd::before{content:"";position:absolute;left:12px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#6b645a}
+.snd[aria-pressed=true]::before{background:#f08a5d;box-shadow:0 0 0 3px rgba(240,138,93,.25)}
+.load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;transition:opacity .4s}
+.ov{position:absolute;inset:0;pointer-events:none;z-index:2}
+.tag{position:absolute;transform:translate(-50%,-100%);opacity:0;transition:opacity .18s}
+.tag.on{opacity:1}
+.tag .tape{font-size:18px;transform:rotate(-2deg)}
+.say{position:absolute;transform:translate(-50%,calc(-100% - 12px));width:max-content;max-width:340px;pointer-events:auto;cursor:pointer;
+  background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;box-shadow:0 14px 40px rgba(0,0,0,.5);
+  font:600 15px/1.3 var(--body);opacity:0;scale:.6;transform-origin:50% 100%;transition:opacity .25s,scale .45s cubic-bezier(.2,1.6,.4,1)}
+.say.on{opacity:1;scale:1}
+.say::after{content:"";position:absolute;left:var(--tx,50%);bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.say:hover{background:#fff}.say:hover::after{border-top-color:#fff}
+/* on a phone there's no room above the heads: the line sits over the table, pointing up at whoever said it */
+.say.dn{transform:translate(-50%,0)}
+.say.dn::after{bottom:auto;top:-8px;border-top:0;border-bottom:8px solid var(--ink)}
+.you{position:absolute;transform:translate(-50%,calc(-100% - 10px));display:none;pointer-events:none;width:max-content;max-width:280px}
+.you.on{display:block;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:translate(-50%,-60%) scale(.6);opacity:0}}
+.you b{display:block;background:var(--hot);color:#fff;font:600 14px/1.3 var(--body);padding:9px 12px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.you b small{display:block;font:500 11px/1.3 var(--mono);color:rgba(255,255,255,.8);margin-bottom:3px}
+.you::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-top-color:var(--hot);border-bottom:0}
+
+.side{display:flex;flex-direction:column;gap:16px;padding:22px 26px 18px;border-left:1px solid var(--line);overflow:auto;background:var(--bg)}
+.side h1{margin:0;font:800 clamp(40px,3vw,56px)/.86 var(--disp);font-stretch:68%;letter-spacing:-.01em;text-transform:uppercase}
+.side h1 small{display:block;font:500 12px/1 var(--mono);color:var(--mute);letter-spacing:.02em;text-transform:none;margin-bottom:10px}
+.lede{margin:0;font-size:14px;line-height:1.45;color:#d9d2c6}
+.blk h2{margin:0 0 6px;font:600 13px/1 var(--body);color:var(--mute)}
+.roster{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.roster li{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;padding:3px 6px;min-height:38px;border-radius:8px;cursor:pointer;transition:background .15s}
+.roster li:hover,.roster li.hl{background:rgba(239,233,223,.07)}
+.roster img{width:28px;height:33px;object-fit:contain;object-position:50% 100%}
+.roster b{font:600 14px/1.2 var(--body)}
+.roster b span{display:block;font:400 12px/1.25 var(--body);color:var(--mute)}
+.roster button{cursor:pointer;border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;font-size:13px;white-space:nowrap}
+.roster button:hover{background:var(--ink);color:var(--bg)}
+.roster li.talking b{color:#f08a5d}
+.roster li.talking b span{color:#f08a5d}
+.side.picking #seated li{box-shadow:inset 0 0 0 1px rgba(232,85,43,.6)}
+.side.picking #seated button{display:inline-flex}
+#seated button{display:none;border-color:var(--hot);color:var(--hot)}
+#seated button:hover{background:var(--hot);color:#fff}
+#deck li.pending{background:rgba(232,85,43,.14)}
+.hint{margin:6px 0 8px;font-size:13px;color:#e3a07f;min-height:1.3em}
+.askbar{position:absolute;z-index:3;left:50%;bottom:22px;transform:translateX(-50%);width:min(560px,calc(100% - 40px));display:flex;align-items:center;gap:8px;
+  padding:7px 7px 7px 18px;border-radius:999px;background:rgba(18,15,12,.82);backdrop-filter:blur(10px);box-shadow:0 10px 40px rgba(0,0,0,.5),inset 0 0 0 1px var(--line)}
+/* the games button sits over the fan seats on this page, not over the side column */
+.hp-tix{right:auto!important;left:18px}.hp-menu{right:auto!important;left:18px}
+@media (max-width:640px){.hp-tix{position:absolute!important;top:74px!important;bottom:auto!important;left:auto!important;right:16px!important;padding:5px!important;gap:0!important;font-size:0!important}.hp-menu{position:absolute!important;top:122px!important;bottom:auto!important;left:auto!important;right:16px!important}}
+.askbar label{font:600 13px/1.2 var(--body);white-space:nowrap;color:#f08a5d}
+.askbar input{flex:1;min-width:0;font:400 15px/1.3 var(--body);color:var(--ink);background:transparent;border:0;padding:10px 4px}
+.askbar input:focus{outline:none}
+.askbar input::placeholder{color:#8d867b}
+.side .row{display:flex;gap:8px;flex-wrap:wrap}
+.next{margin:0;padding:18px var(--pad) 0;max-width:1400px}
+.shelf-h{padding:clamp(48px,6vw,88px) var(--pad) 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.shelf-h h2{margin:0;font:800 clamp(36px,4.6vw,72px)/.9 var(--disp);font-stretch:70%;text-transform:uppercase}
+.shelf-h p{margin:0;max-width:52ch;font-size:16px;color:#d9d2c6}
+.screen .head{position:absolute;inset:0;margin:auto;height:78%;width:auto;object-fit:contain}
+.todo{padding:24px var(--pad) 80px;color:#cfc7ba}
+
+/* the lockers: one opens, the rest stay shut */
+.room{display:flex;gap:6px;height:max(520px,calc(100svh - 60px - 186px));padding:0 var(--pad);margin-bottom:8px}
+.lk{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border-radius:4px;cursor:pointer;background:#000;transition:flex-grow .7s cubic-bezier(.2,.8,.2,1);outline:none}
+.lk.on{flex-grow:7.2}
+.lk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fx,50%) 50%;transition:filter .6s,transform 1.2s cubic-bezier(.2,.8,.2,1);filter:brightness(.52) saturate(.8)}
+.lk.on img{filter:none}
+.lk:hover:not(.on) img,.lk:focus-visible:not(.on) img{filter:brightness(.75) saturate(.95)}
+.lk::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0) 46%);pointer-events:none}
+.lk__plate{position:absolute;z-index:2;left:50%;bottom:118px;transform:translateX(-50%) rotate(-90deg);transform-origin:center;transition:opacity .3s}
+.lk.on .lk__plate{opacity:0}
+.lk__info{position:absolute;z-index:2;left:28px;right:28px;bottom:26px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .5s;pointer-events:none}
+.lk.on .lk__info{opacity:1;transform:none;transition-delay:.25s;pointer-events:auto}
+.lk__who{display:grid;gap:12px;justify-items:start}
+.lk__who p{margin:0;max-width:44ch;font-size:15px;color:#e9e3d8;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.lk__who .mono{color:#cfc7ba}
+.lk__n{position:absolute;z-index:2;top:14px;left:0;right:0;text-align:center;font:500 11px/1 var(--mono);color:rgba(239,233,223,.7)}
+.lk.on .lk__n{text-align:left;left:28px;top:22px}
+
+/* sections */
+.sec{padding:clamp(56px,8vw,120px) var(--pad);border-top:1px solid var(--line)}
+.sec__h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;margin-bottom:40px;align-items:end}
+.sec__h h2{margin:0;font:800 clamp(36px,4.6vw,72px)/.9 var(--disp);font-stretch:70%;text-transform:uppercase}
+.sec__h p{margin:0;max-width:52ch;font-size:16px;color:#d9d2c6}
+
+/* pilot */
+.pilot{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:start}
+.pilot figure{margin:0;position:relative}
+.pilot figure img{border-radius:4px;width:100%;aspect-ratio:2400/1357;object-fit:cover}
+.pilot figcaption{margin-top:10px}
+.cut{list-style:none;margin:0;padding:0;counter-reset:c}
+.cut li{display:grid;grid-template-columns:44px 1fr auto;gap:4px 14px;padding:18px 0;border-top:1px solid var(--line);align-items:start}
+.cut li:last-child{border-bottom:1px solid var(--line)}
+.cut li::before{counter-increment:c;content:counter(c,decimal-leading-zero);font:500 12px/1.6 var(--mono);color:var(--mute)}
+.cut b{font:700 17px/1.25 var(--disp);font-stretch:90%}
+.cut q{display:block;grid-column:2;color:#d9d2c6;font-size:15px;margin-top:4px}
+.cut .mono{grid-column:2}
+.cut .play{grid-row:1/span 3;grid-column:3}
+
+/* ask */
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:44px 1fr;padding:18px 0;border-top:1px solid var(--line);font-size:16px}
+.steps li b{display:block;font:700 18px/1.2 var(--disp);font-stretch:90%;margin-bottom:4px}
+.steps li span.mono{padding-top:3px}
+.form{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,2.4vw,32px);display:grid;gap:18px}
+.form label{display:grid;gap:8px;font-weight:600;font-size:14px}
+.form textarea{font:400 17px/1.4 var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:14px;min-height:120px;resize:vertical}
+.form textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
+.who{display:flex;flex-wrap:wrap;gap:8px}
+.who button{cursor:pointer;border:1px solid var(--line);background:transparent;border-radius:999px;padding:9px 14px;font-size:14px}
+.who button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.form__row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sent{display:none;border-top:1px solid var(--line);padding-top:18px}
+.sent.on{display:block}
+.sent p{margin:0 0 6px}
+
+/* open locker sheet */
+.sheet{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;overscroll-behavior:contain;transform:translateY(100%);transition:transform .55s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.sheet.on{transform:none;visibility:visible}
+.sheet__bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:16px;height:60px;padding:0 var(--pad);background:rgba(12,11,9,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.sheet__bar .mono{margin-right:auto}
+.sheet__nav{display:flex;gap:6px}
+.sheet__nav button,.x{cursor:pointer;border:1px solid var(--line);background:transparent;border-radius:999px;height:36px;min-width:36px;padding:0 12px;font-size:14px}
+.sheet__nav button:hover,.x:hover{background:rgba(239,233,223,.08)}
+.sheet__top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);padding:28px var(--pad) 8px;align-items:start}
+.screen{position:relative;aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden}
+.screen img{width:100%;height:100%;object-fit:contain}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.screen__note{position:absolute;left:12px;bottom:10px;font:500 11px/1 var(--mono);color:rgba(239,233,223,.75);background:rgba(0,0,0,.45);padding:5px 7px;border-radius:3px}
+.meta{display:grid;gap:18px;align-content:start;justify-items:start;padding-top:6px}
+.meta h2{margin:0;font:800 clamp(44px,5vw,84px)/.86 var(--disp);font-stretch:66%;text-transform:uppercase}
+.meta dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:15px}
+.meta dt{font:500 12px/1.6 var(--mono);color:var(--mute)}
+.meta dd{margin:0;color:#e2dbcf}
+.stories{list-style:none;margin:0;padding:24px var(--pad) 80px;display:grid;gap:0;counter-reset:s}
+.st{display:grid;grid-template-columns:52px minmax(0,1.1fr) minmax(0,1fr) auto;gap:6px 28px;padding:24px 0;border-top:1px solid var(--line);align-items:start}
+.st::before{counter-increment:s;content:counter(s,decimal-leading-zero);font:500 12px/1.9 var(--mono);color:var(--mute)}
+.st h3{margin:0 0 6px;font:700 clamp(20px,1.8vw,26px)/1.12 var(--disp);font-stretch:88%}
+.st q{display:block;color:#e2dbcf;font-size:16px;margin-bottom:8px}
+.st ol{margin:0;padding-left:18px;color:#cfc7ba;font-size:15px;display:grid;gap:6px}
+.st .act{display:grid;gap:8px;justify-items:end}
+.st.playing{background:linear-gradient(90deg,rgba(239,233,223,.05),transparent)}
+.flag{font:500 11px/1.4 var(--mono);color:#e3a07f}
+
+.foot{padding:28px var(--pad) 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+
+/* phone: the lockers stack, each whole */
+@media (max-width:899px){
+  .top nav{display:none}
+  .top .btn{margin-left:auto;padding:10px 14px}
+  .hero{grid-template-columns:1fr;height:auto;min-height:0}
+  .stage{width:100%;height:auto;aspect-ratio:4/5;max-height:72svh}
+  .stage canvas.gl{touch-action:pan-y}
+  .side{border-left:0;padding:22px var(--pad) 28px;overflow:visible}
+  .say{max-width:200px;font-size:13px;padding:9px 11px 8px}
+  .askbar{bottom:10px;width:calc(100% - 20px);padding-left:14px}
+  .askbar label{display:none}
+  .tag .tape{font-size:15px}
+  .room{flex-direction:column;height:auto;gap:14px}
+  .lk,.lk.on{flex:none;aspect-ratio:16/9}
+  .lk img,.lk.on img{filter:none}
+  .lk__plate{display:none}
+  .lk__info{opacity:1;transform:none;left:14px;right:14px;bottom:14px;pointer-events:auto}
+  .lk__who p{display:none}
+  .lk__info .btn{display:none}
+  .lk__n,.lk.on .lk__n{text-align:left;left:14px;top:12px}
+  .tape{font-size:19px}
+  .sec__h,.pilot,.ask,.shelf-h{grid-template-columns:1fr}
+  .sheet__top{grid-template-columns:1fr;padding-top:16px}
+  .st{grid-template-columns:34px 1fr;gap:10px 12px}
+  .st > div:nth-child(2),.st .act{grid-column:2}
+  .st .act{justify-items:start;grid-auto-flow:column;justify-content:start}
+  .cut li{grid-template-columns:34px 1fr}
+  .cut .play{grid-row:auto;grid-column:2;justify-self:start;margin-top:8px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="top__logo" href="../" aria-label="HOTG home"><b>HOTG</b><span>The Locker Room</span></a>
+  <nav aria-label="Sections"><a href="#table">The table</a><a href="#pilot">The pilot</a></nav>
+  <a class="btn" href="#ask">Ask the room</a>
+</header>
+
+<main>
+<section class="hero" id="table" aria-label="The table">
+  <div class="stage" id="stage">
+    <p class="load mono" id="load">Setting the table…</p>
+    <button class="snd" type="button" id="snd" aria-pressed="false">Sound off</button>
+    <div class="ov" id="ov"><div class="tag" id="tag"><span class="tape tape--sm"></span></div><div class="say" id="say" role="status"></div>
+      <div class="you" id="you"><b><small>Seat 11 · you</small><span id="you-q"></span></b></div></div>
+    <form class="askbar" id="askbar"><label for="aq">Seat 11</label><input id="aq" name="aq" autocomplete="off" placeholder="Ask the room something…"><button class="btn" type="submit">Ask</button></form>
+  </div>
+  <aside class="side" id="side">
+    <h1 id="h1"><small>Room 01</small>Baron's table</h1>
+    <p class="lede">Ten players, six seats. They take turns, and you decide who checks in. Tap anyone to open his locker.</p>
+    <div class="blk"><h2>At the table</h2><ul class="roster" id="seated"></ul></div>
+    <div class="blk"><h2>On deck</h2><ul class="roster" id="deck"></ul><p class="hint" id="hint" aria-live="polite"></p>
+      <div class="row"><button class="btn btn--line" type="button" id="share">Send your table</button></div></div>
+  </aside>
+</section>
+<p class="next mono" id="next"></p>
+
+<header class="shelf-h" id="lockers" style="display:none">
+  <h2>The story shelf</h2>
+  <p>Every player gets his own look. These are the stories they already tell on podcasts, rebuilt as short animations: objects and places only, cut to the real footage at the payoff.</p>
+</header>
+<div class="room" id="room" role="list" aria-label="Lockers" style="display:none"></div>
+
+<section class="sec" id="pilot" aria-labelledby="pilot-h">
+  <header class="sec__h">
+    <h2 id="pilot-h">One dunk,<br>told by the room</h2>
+    <p>Baron over Andrei Kirilenko, 2007 playoffs. The people who were there each tell their part, cut together with the play itself.</p>
+  </header>
+  <div class="pilot" style="grid-template-columns:1fr">
+    <figure style="display:none">
+      <img src="img/richardson.webp" alt="A packed arena seen from the three-point line, gold towels and camera flashes, five judges' cards each showing 10" loading="lazy">
+      <figcaption class="mono">Jason Richardson's locker. Style frame: generated, objects and places only.</figcaption>
+    </figure>
+    <ol class="cut" id="cut"></ol>
+  </div>
+</section>
+
+<section class="sec" id="ask" aria-labelledby="ask-h">
+  <header class="sec__h">
+    <h2 id="ask-h">Ask the room</h2>
+    <p>Not one shout-out from one player. A short episode from the whole group, the way they talk when they're together.</p>
+  </header>
+  <div class="ask">
+    <ol class="steps">
+      <li><span class="mono">01</span><div><b>You ask one question.</b>Pick the whole room or the players you want.</div></li>
+      <li><span class="mono">02</span><div><b>They answer on their own time.</b>Each player records 30 to 60 seconds on his phone. Nobody has to be in the same studio.</div></li>
+      <li><span class="mono">03</span><div><b>You get one episode.</b>We cut the answers together, with their highlights between them.</div></li>
+    </ol>
+    <form class="form" id="form">
+      <label for="q">Your question
+        <textarea id="q" name="q" required placeholder="Who was the toughest guard you saw in a pickup run before you made it?"></textarea>
+      </label>
+      <div>
+        <p style="margin:0 0 8px;font-weight:600;font-size:14px">Who answers</p>
+        <div class="who" id="who"></div>
+      </div>
+      <div class="form__row">
+        <span class="mono">Prototype. Nothing is sent.</span>
+        <button class="btn" type="submit">Send to the room</button>
+      </div>
+      <div class="sent" id="sent" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span class="mono">HOTG · The Locker Room · concept, October 2026 · internal</span>
+  <span class="mono">Clips belong to the shows that recorded them. Heads are real NBA.com and ESPN headshots, internal only until licensed. The table is generated: objects and places only.</span>
+</footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-name">
+  <div class="sheet__bar">
+    <span class="mono" id="sh-count"></span>
+    <div class="sheet__nav"><button type="button" data-step="-1" aria-label="Previous locker">←</button><button type="button" data-step="1" aria-label="Next locker">→</button></div>
+    <button class="x" type="button" id="close">Close</button>
+  </div>
+  <div class="sheet__top">
+    <div class="screen" id="screen"></div>
+    <div class="meta">
+      <span class="tape" id="sh-tape"></span>
+      <h2 id="sh-name"></h2>
+      <dl id="sh-dl"></dl>
+    </div>
+  </div>
+  <ol class="stories" id="stories"></ol>
+</div>
+
+<script type="module">
+/* Every story was told by the player on a real show; times are where it starts and ends in that recording.
+   Pulled from transcripts of the clips in the Baron archive (ballast-site/baron85/archive/vault), 28 Oct 2026. */
+const S = {
+  gwn: 'Games With Names', dgs: 'Draymond Green Show', ats: 'ALL THE SMOKE', tbc: 'The Breakfast Club', otm: 'Out The Mud', knbr: 'KNBR', bil: 'Ballislife', gil: "Gil's Arena",
+  pm: 'Post Moves', b7: '7PM in Brooklyn', mgm: 'BetMGM Unleashed', c520: 'Club 520', nc: 'No Chill with Gilbert Arenas', pp: 'Podcast P'
+};
+const L = [
+  { k: 'baron', name: 'Baron Davis', tape: 'B. DAVIS', fx: '58%', look: 'City pop', lookLine: '1980s Japanese city-pop illustration. Flat airbrushed colour, hard shadows, gradient skies.',
+    frame: 'Duncan camp, 1992. The ticket on the kitchen table, smoke over the city.',
+    tie: 'Room 01 is built around him.',
+    stories: [
+      { t: 'Meeting Tim Duncan at camp, 1992', show: 'gwn', yt: 'RXf7KqWG-jM', a: '47:00', b: '49:51', q: 'Nobody was talking about this dude',
+        beats: ['The riots cancel school. His history teacher mails him a plane ticket to an Ohio State camp, and he goes alone.', 'A quiet kid nobody is talking about wins every award: Tim Duncan.', 'Baron tells him he has game. All Duncan says back is "Thank you, man."'] },
+      { t: 'Thrown out for clapping, then Jackson walks in', show: 'gwn', yt: 'RXf7KqWG-jM', a: '80:41', b: '82:14', q: 'Guess who coming in the locker room? Stephen Jackson.',
+        beats: ['A referee throws him out of a playoff game against Dallas for clapping.', 'In the locker room, Chris Mullin tells him it hurt the team.', 'Then Stephen Jackson walks in. Mullin: "See what you started?"'], two: 'jackson' },
+      { t: 'Warning Kobe about Jeremy Lin', show: 'dgs', yt: 'YgMeGTK_vqg', a: '2:58', b: '4:07', q: "he's going to bust y'all ass tomorrow",
+        beats: ['Kobe is in New York and has dinner with Baron the night before the Knicks play the Lakers.', 'Whatever Kobe talks about, Baron comes back to one thing: Lin is going to bust you tomorrow.', 'Lin does. After the game Baron goes straight to the Lakers locker room.'] },
+      { t: 'The shot they waved off in Orlando', show: 'gwn', yt: 'RXf7KqWG-jM', a: '76:32', b: '79:13', q: 'So then I just ah just pop my collar, you know.',
+        beats: ['Playoffs, 2002. Tied at the end, a sideline inbound, T-Mac guarding him.', 'He gets loose, catches it at the top and banks it in.', 'He pops his collar. Then he sees the referee waving it off.'] },
+      { t: 'Jay-Z and the black UCLA jersey', show: 'ats', yt: 'j-cQtfAHwf8', a: '3:44', b: '5:57', q: 'at the concert he popped up with the jersey',
+        beats: ['Friends ask if he wants to meet Jay-Z, who wants to wear his jersey.', 'Baron gives him his black UCLA jersey.', 'At the concert Jay comes out in it, and the place goes crazy.'] },
+      { t: 'First day at Golden State', show: 'dgs', yt: '1U4S0Zqv9fs', a: '2:56', b: '4:20', q: "it's like a damn funeral like every day",
+        beats: ['He walks in for practice and nobody is on the court.', 'He tells Chris Mullin it feels like a funeral every day.', 'His fix: run one play, and otherwise just hoop.'] },
+    ] },
+  { k: 'jackson', name: 'Stephen Jackson', tape: 'S. JACKSON', fx: '62%', look: 'Mixtape', lookLine: 'Early-2000s Southern rap mixtape cover. Deep purple and gold, a doubled, slowed-down frame.',
+    frame: 'The hospital room, 2006. The flip phone lights up on the tray table.',
+    tie: 'We Believe teammate. Baron backed the trade that brought him to Golden State. Hosts All The Smoke with Matt Barnes.',
+    stories: [
+      { t: 'The phone call in the hospital bed', show: 'ats', yt: 'FpTHp4fCKBc', a: '2:30', b: '5:15', q: "mom i got him i'm gonna be responsible for him", by: 'Jackson, then Baron',
+        beats: ['Jackson is laid up after a shootout and surgery, barely able to talk.', "His phone rings. It's Baron: are you good? We're on the way.", "Baron tells Jackson's mom he'll be responsible for him. Then the trade happens."] },
+    ],
+    more: 'He walks into Baron\'s ejection story. His side of it is the first thing we\'d ask him for.' },
+  { k: 'barnes', name: 'Matt Barnes', tape: 'M. BARNES', fx: '46%', look: 'Chalk', lookLine: "A coach's chalk diagram. White X's and O's drawn over a real gym.",
+    frame: 'The practice gym, 2006. The run drawn in chalk, the coach\'s empty chair.',
+    tie: 'We Believe teammate. Baron brought him to the run that got him signed. Hosts All The Smoke with Stephen Jackson.',
+    stories: [
+      { t: 'The pickup run that got him signed', show: 'ats', yt: 'FpTHp4fCKBc', a: '0:00', b: '1:45', q: 'nellie was watching the whole time', by: 'Barnes, then Baron',
+        beats: ['Home in Sacramento and close to out of the league, he gets a text from Baron: we\'re hooping, come down.', 'He drives an hour and a half and plays, not knowing Don Nelson is watching.', 'Eighteen players for sixteen spots. He goes from the last man on the bench to a starter.'] },
+    ] },
+  { k: 'richardson', name: 'Jason Richardson', tape: 'J. RICHARDSON', fx: '50%', look: 'Dunk contest', lookLine: "Early-2000s broadcast and dunk-contest look. Flashbulbs, gold towels, judges' cards.",
+    frame: 'The arena, 2007 playoffs, from the three-point line. Five cards, all 10s.',
+    tie: 'We Believe teammate. He watched the Kirilenko dunk from the floor.',
+    stories: [
+      { t: 'The loudest arena he ever heard', show: 'knbr', x: 'https://x.com/KNBR/status/1889794653370900685', a: '0:00', b: '1:30', q: 'I never, never have seen or heard an arena that loud in my life.',
+        beats: ["He's at the three-point line on the right as Baron drives baseline.", 'It looks like a layup. Then Baron cocks it back, and he thinks: he\'s going to try this.', 'He has won two dunk contests, and he can\'t believe what he\'s watching.'] },
+    ] },
+  { k: 'pierce', name: 'Paul Pierce', tape: 'P. PIERCE', fx: '30%', look: 'Camcorder', lookLine: 'Early-1990s home video. Warm tungsten light, scan lines, colour bleed.',
+    frame: 'The YMCA, around 1990. A travel-team jersey and chili cheese fries on the bleacher.',
+    tie: 'Met Baron at a YMCA when Pierce was in 8th grade and Baron in 6th. Hosts KG Certified with Kevin Garnett.',
+    stories: [
+      { t: 'Meeting Baron at the YMCA', show: 'tbc', yt: 'omEtXYa1UkI', a: '16:47', b: '17:44', by: 'Pierce, then Baron',
+        beats: ['Pierce is in 8th grade, Baron in 6th. They meet playing at a YMCA.', 'Pierce sees the kid is really good and tries to get him on his travel team.', 'Baron: Pierce was the big dog who took him in. He had a front-row seat to Pierce\'s whole path to the Hall of Fame.'] },
+      { t: 'Ray Allen leaves without a call', show: 'tbc', yt: 'omEtXYa1UkI', a: '9:47', b: '11:34', q: 'no warning like no call or nothing',
+        beats: ['Pierce says the anger when Ray Allen left for Miami was real.', 'Miami was the rival that had just beaten them. No warning, no call.', 'He says the two of them finally talked it out, years later, in China.'] },
+    ] },
+  { k: 'allen', name: 'Tony Allen', tape: 'T. ALLEN', fx: '66%', look: 'Night', lookLine: "A cinematic night still. Deep blue shadow, the laptop's glow on the knee brace.",
+    frame: 'A bedroom at night, around 2009. The knee brace next to the laptop.',
+    tie: 'Guarded Baron on a game-winner, then watched the clip every night of his rehab. Hosts Out the Mud with Zach Randolph.',
+    stories: [
+      { t: 'The game-winner he watched every night', show: 'otm', yt: '8z2p9zR0jYQ', a: '6:00', b: '7:21', q: 'I looked at that YouTube every damn night', flag: 'Teller to confirm by ear before use.',
+        beats: ['Back from a torn ACL and still in a brace, he\'s put on Baron with about 12 seconds left.', 'Baron hits the game-winner.', 'He watches the clip every night while he works his way back to first-team defense.'] },
+    ] },
+  /* stories pulled 29 Oct 2026 from the shows below, two whisper passes each */
+  { k: 'blake', name: 'Blake Griffin', tape: 'B. GRIFFIN', tie: "Baron's Clippers teammate in 2010–11, Blake's rookie year. Started his own show, The Stepback, on 20 Oct 2026.", stories: [
+      { t: "Baron's Cadillac and the car dunk", show: 'pm', yt: 'INb-a7aiBh8', a: '45:52', b: '47:34', q: 'Baron Davis had this, like, old school drop-top Cadillac, and he pulled it up to practice one time.', by: 'Blake', flag: 'Checked against two transcript passes; confirm by ear before use.',
+        beats: ['Baron pulls his old-school drop-top Cadillac up to practice, and Blake, who has just agreed to do the dunk contest, wonders if he could jump over it.', 'The league wants its sponsor\'s car, so they come up with the sunroof idea and rehearse it that Thursday.', 'Baron pops out of the sunroof. The plan is a low catch and a windmill, but the pass comes in high.'] },
+      { t: 'Paul Pierce heckles his first All-Star jumper', show: 'b7', yt: 'IggIggzHAW0', a: '38:08', b: '38:26', q: 'I hear Paul Pierce at an All-Star game. Paul Pierce is like, man, he with us.', by: 'Blake', flag: 'Checked against two transcript passes; confirm by ear before use.',
+        beats: ['His first All-Star Game, 2011, in LA. He checks in nervous.', 'He catches it on the wing and shoots a jumper.', 'Paul Pierce, on the other team, calls out: man, he with us.'], two: 'pierce' },
+    ] },
+  { k: 'kg', name: 'Kevin Garnett', tape: 'K. GARNETT', tie: 'Hosts KG Certified, with Paul Pierce on the "Ticket & The Truth" episodes. 2008 champions together in Boston.', stories: [
+      { t: 'Danny Ainge paints the picture', show: 'ats', yt: 'niMe_M-QC48', a: '3:54', b: '4:44', q: 'Danny Ainge flew in, and he just got right to it and showed the vision.', by: 'KG', flag: 'Checked against two transcript passes; confirm by ear before use.',
+        beats: ['Deciding where to go in 2007, KG reaches out to Kobe. Kobe never calls back.', 'His wife at the time tells him to go with his gut.', 'Danny Ainge flies in and lays out the vision so clearly that KG says he could see it.'] },
+      { t: 'Doc hides $100 bills in the ceiling', show: 'mgm', yt: '2kRKKfWnXjY', a: '0:09', b: '2:18', q: 'When I saw the money there, I believed.', by: 'KG', flag: 'Show is sponsored by a sportsbook. Two transcript passes; confirm by ear.',
+        beats: ['Before a game against the Lakers in LA, Doc Rivers makes everybody hand over $100.', 'Doc stands on a chair, hides the cash above a ceiling tile and says they are coming back to get it.', 'In the Finals they are back in that locker room. Doc pulls the money down, covered in cobwebs, and KG believes.'] },
+    ] },
+  { k: 'gil', name: 'Gilbert Arenas', tape: 'G. ARENAS', tie: "Hosts Gil's Arena, relaunched on his own channel in September 2026. Baron has been on the show.", stories: [
+      { t: "Baron on Gil's Arena: little Gil from the Valley", show: 'gil', yt: 'Abfr37khMQE', a: '2:57', b: '3:37', q: 'Gil little Gil Gil from the valley', by: 'Baron', flag: 'Teller to confirm by ear before use.',
+        beats: ['A friend keeps calling Baron about a kid from the Valley: he\'s that good, and he\'s coming for you.', 'Two weeks later the kid is playing to sold-out gyms, and Baron goes to see for himself.', 'It was a young Gilbert Arenas.'] },
+      { t: 'Making Kobe look', show: 'pp', yt: '7Q4rQJi_lRY', a: '0:17', b: '1:47', q: 'It was like an assassin and an apprentice coming up.', by: 'Gil', flag: 'Checked against two transcript passes; confirm by ear before use.',
+        beats: ['Gil used to get to the arena early and sit in the stands while Kobe shot first.', "Then Kobe started staying on the court until the other players came, so Gil couldn't get his shots up.", 'Before the 60-point game, Gil just started shooting, shot after shot, and stopped the moment someone said Kobe was looking.'] },
+    ] },
+  { k: 'nick', name: 'Nick Young', tape: 'N. YOUNG', tie: "Gil's Arena co-host. He and Gil were Wizards teammates.", stories: [
+      { t: 'Rookie day one: the fire extinguisher', show: 'c520', yt: 'ho-0YKRCa6E', a: '1:16', b: '1:58', q: 'You come outside, the parking lot is filled with the fire extinguisher.', by: 'Nick', flag: 'One f-word in the clip. Two transcript passes; confirm by ear.', two: 'gil',
+        beats: ["Nick's first training camp as a Wizards rookie.", 'He walks outside and every car in the lot is covered in fire extinguisher. Gil did it.', 'Gil also took the wheels off his car and brought them into the film room.'] },
+      { t: "Blamed for the Big Three's first game", show: 'nc', yt: 'f9lif7PjjBE', a: '13:02', b: '13:58', q: 'He blamed us for losing to Boston when Boston had Kevin Garnett, Ray Allen, Paul Pierce.', by: 'Nick, then Gil', flag: 'Checked against two transcript passes; confirm by ear before use.', two: 'gil',
+        beats: ["Boston's new Big Three play their first game against the Wizards and win by 20.", 'Gil blames the young bench: a rookie gets isolated, gets beat, then tries a 360 layup.', "Gil tells the coach not to play the rookies until they're ready, and Nick sits for the next few games."] },
+    ] },
+];
+const NEXT = [['Road Trippin\'', 'Richard Jefferson, Channing Frye, Kendrick Perkins'], ['Out the Mud', 'Zach Randolph, Tony Allen'], ['Run It Back', 'Lou Williams, DeMarcus Cousins, Chandler Parsons'], ['The OGs', 'Udonis Haslem, Mike Miller']];
+const CUT = [
+  { who: 'Jason Richardson', what: 'Sets the scene from the right wing.', q: 'I never, never have seen or heard an arena that loud in my life.', show: 'knbr', x: 'https://x.com/KNBR/status/1889794653370900685', a: '0:00', b: '1:30' },
+  { who: 'Baron Davis', what: 'The wink the play before.', q: 'He asked for it, because he winked at me', show: 'bil', x: 'https://x.com/Ballislife/status/1392104042952859652', a: '1:13', b: '2:39' },
+  { who: 'The play', what: 'Cut to the real dunk, then the arena.', note: 'Licensed game footage' },
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const sec = t => t.split(':').reduce((n, v) => n * 60 + +v, 0);
+const span = s => `${S[s.show]} · ${s.a}–${s.b}`;
+
+/* the table: six seats, ten players. Who sits, who's on deck, who's talking. The 3D is table3d.js. */
+const MODEL = { richardson: 'jrich', allen: 'tallen' };
+const mk = k => MODEL[k] || k;
+const P = k => L.find(p => p.k === k);
+const ALL = ['baron', 'gil', 'nick', 'jackson', 'barnes', 'pierce', 'blake', 'kg', 'richardson', 'allen'];
+const SHOW = { baron: 'His room', gil: "Gil's Arena", nick: "Gil's Arena", jackson: 'All The Smoke', barnes: 'All The Smoke', pierce: 'KG Certified', kg: 'KG Certified', blake: 'The Stepback', richardson: 'We Believe, 2007', allen: 'Out the Mud' };
+// what each player says when it's his turn: his own words from one of his stories above (story index, the line as said)
+const SAY = {
+  baron: [[1, 'Guess who coming in the locker room? Stephen Jackson.'], [5, "It's like a damn funeral, like every day."], [0, 'Nobody was talking about this dude.'], [3, 'So then I just, ah, just pop my collar, you know.'], [4, 'At the concert he popped up with the jersey.']],
+  barnes: [[0, 'Nellie was watching the whole time.']],
+  richardson: [[0, 'I never, never have seen or heard an arena that loud in my life.']],
+  pierce: [[1, 'It was like no warning, like no call or nothing.']],
+  blake: [[0, 'Baron Davis had this, like, old school drop-top Cadillac, and he pulled it up to practice one time.'], [1, 'I hear Paul Pierce at an All-Star game. Paul Pierce is like, man, he with us.']],
+  kg: [[0, 'Danny Ainge flew in, and he just got right to it and showed the vision.'], [1, 'When I saw the money there, I believed.']],
+  gil: [[1, 'It was like an assassin and an apprentice coming up.']],
+  nick: [[0, 'You come outside, the parking lot is filled with the fire extinguisher.'], [1, 'He blamed us for losing to Boston when Boston had Kevin Garnett, Ray Allen, Paul Pierce.']],
+};
+// the line as he said it, cut from the recording (scratchpad voices/voices.py); internal only, like the clips
+const VOICE = new Set(['baron-0', 'baron-1', 'baron-5', 'blake-0', 'blake-1', 'gil-1', 'kg-0', 'kg-1', 'nick-0', 'nick-1']);
+let sound = false, actx = null, an = null, buf = null, aud = null;
+const qs = new URLSearchParams(location.search);
+const saved = (() => { try { return JSON.parse(localStorage.getItem('hotg:room:t')) } catch { return null } })();
+const fromUrl = (qs.get('t') || '').split(',').filter(k => ALL.includes(k));
+let lineup = fromUrl.length === 6 ? fromUrl : saved && saved.length === 6 && saved.every(k => ALL.includes(k)) ? saved : ['baron', 'gil', 'nick', 'jackson', 'barnes', 'pierce'];
+const deck0 = ALL.filter(k => !lineup.includes(k));
+
+const stage = $('#stage'), side = $('#side'), tag = $('#tag'), say = $('#say'), you = $('#you');
+let T = null, pending = null, talker = null, talkSrc = '', hoverK = null, busy = false, lastAct = 0, beat = 0;
+const since = new Map(lineup.map((k, i) => [k, Date.now() - i * 1000]));
+const headImg = k => `img/h25/${mk(k)}.webp`;
+function drawRoster() {
+  const seated = T ? T.seated() : lineup, deck = T ? T.benched() : deck0;
+  $('#seated').innerHTML = seated.map(k => `<li data-k="${k}" class="${k === talker ? 'talking' : ''}"><img src="${headImg(k)}" alt=""><b>${esc(P(k).name)}<span>${esc(SHOW[k])}</span></b><button type="button" data-out="${k}">Sub out</button></li>`).join('');
+  $('#deck').innerHTML = deck.map(k => `<li data-k="${k}" class="${k === pending ? 'pending' : ''}"><img src="${headImg(k)}" alt=""><b>${esc(P(k).name)}<span>${esc(SHOW[k])}</span></b><button type="button" data-in="${k}">${k === pending ? 'Cancel' : 'Check in'}</button></li>`).join('');
+  $('#next').textContent = `Next rooms, from shows they already do together: ${NEXT.map(([s, w]) => `${s} (${w})`).join(' · ')}`;
+}
+drawRoster();
+const markTalk = () => document.querySelectorAll('#seated li').forEach(li => { const on = li.dataset.k === talker; li.classList.toggle('talking', on); li.querySelector('span').textContent = on ? `Talking · ${talkSrc}` : SHOW[li.dataset.k] });
+const save = () => { try { localStorage.setItem('hotg:room:t', JSON.stringify(T.seated())) } catch {} };
+
+// the bubbles follow the heads
+const snd = document.getElementById('snd');
+function follow() {
+  if (T) {
+    const k = hoverK, t = talker;
+    if (k) { const p = T.headTop(k); tag.style.left = p.x + 'px'; tag.style.top = p.y + 'px' }
+    if (t) { const p = T.headTop(t), w = say.offsetWidth; let x = Math.min(Math.max(p.x, w / 2 + 12), stage.clientWidth - w / 2 - 12);
+      let dn = p.y < say.offsetHeight + 22;
+      // keep the bubble off the sound pill: slide it right of the pill, or drop it below the head when there's no room
+      const sndB = snd.offsetTop + snd.offsetHeight + 8, sndR = snd.offsetLeft + snd.offsetWidth + 8;
+      if (!dn && p.y - say.offsetHeight - 12 < sndB && x - w / 2 < sndR) { if (sndR + w / 2 <= stage.clientWidth - 12) x = sndR + w / 2; else dn = true }
+      // and off the Play ball, which sits in the stage's top right on phones
+      const tix = document.querySelector('.hp-tix');
+      if (!dn && tix && innerWidth <= 640) { const sr = stage.getBoundingClientRect(), r = tix.getBoundingClientRect(), tL = r.left - sr.left - 8, tB = r.bottom - sr.top + 8;
+        if (p.y - say.offsetHeight - 12 < tB && x + w / 2 > tL) { if (tL - w >= 12) x = tL - w / 2; else dn = true } }
+      say.classList.toggle('dn', dn);
+      say.style.left = x + 'px'; say.style.top = (dn ? T.headBox(t).y + T.headBox(t).w * .9 + 12 : p.y) + 'px'; say.style.setProperty('--tx', `calc(50% + ${Math.max(-w / 2 + 20, Math.min(w / 2 - 20, p.x - x))}px)`) }
+  }
+  requestAnimationFrame(follow);
+}
+const showTag = k => { hoverK = k; tag.classList.toggle('on', !!k && k !== talker); if (k) tag.firstElementChild.textContent = P(k).name;
+  document.querySelectorAll('.roster li').forEach(li => li.classList.toggle('hl', li.dataset.k === k)) };
+
+function speak() {
+  const seated = T.seated(), can = seated.filter(k => SAY[k] && k !== talker && (!sound || SAY[k].some(([j]) => VOICE.has(`${k}-${j}`))));
+  if (!can.length) return;
+  const k = can[Math.floor(Math.random() * can.length)], opts = SAY[k].filter(([j]) => !sound || VOICE.has(`${k}-${j}`)), [j, line] = opts[Math.floor(Math.random() * opts.length)], st = P(k).stories[j];
+  talker = k; T.talk(k, true); T.follow(k); showTag(hoverK);
+  say.textContent = line; say.title = `${P(k).name} on ${S[st.show]}, ${st.a}. Tap to hear him tell it.`;
+  talkSrc = `${S[st.show]}, ${st.a} · tap to hear it`;
+  say.dataset.k = k; say.dataset.j = j; say.classList.add('on'); markTalk();
+  const end = () => { if (talker !== k) return; T.talk(k, false); say.classList.remove('on'); talker = null; markTalk() };
+  if (sound && VOICE.has(`${k}-${j}`)) {
+    aud = new Audio(`v/${k}-${j}.mp3`); aud.crossOrigin = 'anonymous';
+    const src = actx.createMediaElementSource(aud); src.connect(an); an.connect(actx.destination);
+    let raf; const meter = () => { an.getByteTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v - 128)); T.level(k, Math.min(1, m / 70)); raf = requestAnimationFrame(meter) };
+    aud.addEventListener('ended', () => { cancelAnimationFrame(raf); setTimeout(end, 500) }, { once: true });
+    aud.play().then(meter).catch(() => setTimeout(end, 5600));
+  } else setTimeout(end, 5600);
+}
+$('#snd').addEventListener('click', e => {
+  sound = !sound; e.currentTarget.setAttribute('aria-pressed', sound); e.currentTarget.textContent = sound ? 'Sound on' : 'Sound off';
+  if (sound && !actx) { actx = new (window.AudioContext || window.webkitAudioContext)(); an = actx.createAnalyser(); an.fftSize = 512; buf = new Uint8Array(an.fftSize) }
+  if (actx && actx.state === 'suspended') actx.resume();
+  if (!sound && aud) { aud.pause(); aud = null; if (talker) { T.talk(talker, false); say.classList.remove('on'); talker = null; markTalk() } }
+  else if (sound && !talker && T) speak();
+});
+async function swap(a, b) {
+  busy = true; const sa = T.spotOf(a), sb = T.spotOf(b);
+  T.at.delete(sa); T.at.delete(sb);
+  await Promise.all([T.moveTo(a, sb, 0), T.moveTo(b, sa, .32)]);
+  busy = false; drawRoster(); save();
+}
+async function sub(inK, outK) {
+  busy = true; if (talker === outK) { T.talk(outK, false); say.classList.remove('on'); talker = null }
+  const seat = T.spotOf(outK), bench = T.spotOf(inK);
+  T.at.delete(seat); T.at.delete(bench); since.set(inK, Date.now()); since.delete(outK);
+  drawRoster();
+  await Promise.all([T.moveTo(outK, bench, .35), new Promise(r => setTimeout(r, 450)).then(() => T.moveTo(inK, seat, 0))]);
+  busy = false; drawRoster(); save();
+}
+// every few seconds someone talks; every so often somebody gets up
+setInterval(() => {
+  if (!T || busy || document.hidden || $('#sheet').classList.contains('on') || (aud && !aud.paused && !aud.ended)) return;
+  beat++;
+  if (beat % 4 === 0 && Date.now() - lastAct > 25000 && !pending) {
+    const seated = T.seated(), deck = T.benched();
+    if (beat % 8 === 0 && deck.length) { const out = [...seated].sort((x, y) => (since.get(x) || 0) - (since.get(y) || 0)).find(k => k !== talker); sub(deck[0], out) }
+    else { const sh = [...seated].filter(k => k !== talker).sort(() => Math.random() - .5); swap(sh[0], sh[1]) }
+    return;
+  }
+  speak();
+}, 6200);
+
+side.addEventListener('click', e => {
+  const i = e.target.closest('[data-in]'), o = e.target.closest('[data-out]'), li = e.target.closest('.roster li');
+  if (i) { lastAct = Date.now(); pending = pending === i.dataset.in ? null : i.dataset.in; side.classList.toggle('picking', !!pending);
+    $('#hint').textContent = pending ? `Who's ${P(pending).name.split(' ').pop()} in for? Tap a player at the table.` : ''; drawRoster(); return }
+  if (o || (li && pending && li.closest('#seated'))) { const out = (o || li).dataset.out || li.dataset.k; if (pending && !busy) { lastAct = Date.now(); const k = pending; pending = null; side.classList.remove('picking'); $('#hint').textContent = `${P(k).name} checks in for ${P(out).name}.`; sub(k, out) } return }
+  if (li) { open(L.indexOf(P(li.dataset.k))); if (li.dataset.k === talker) playStory(+say.dataset.j) }
+});
+side.addEventListener('mouseover', e => { const li = e.target.closest('.roster li'); if (li && T && li.dataset.k !== hoverK) { showTag(li.dataset.k); T.bump(li.dataset.k, .8) } });
+side.addEventListener('mouseleave', () => showTag(null));
+say.addEventListener('click', () => { const k = say.dataset.k; if (!k) return; open(L.indexOf(P(k))); playStory(+say.dataset.j) });
+$('#askbar').addEventListener('submit', e => {
+  e.preventDefault(); const q = $('#aq').value.trim(); if (!q || !T) return; lastAct = Date.now();
+  const p = T.seatScreen(451, 640); you.style.left = p.x + 'px'; you.style.top = p.y + 'px';
+  $('#you-q').textContent = q.length > 90 ? q.slice(0, 88) + '…' : q; you.classList.remove('on'); void you.offsetWidth; you.classList.add('on');
+  T.lookAtFans(); $('#q').value = q; $('#hint').textContent = 'The room has your question. They answer it together, as one short episode. Prototype: nothing was sent.';
+});
+$('#share').addEventListener('click', async e => {
+  const u = new URL(location.href); u.search = '?t=' + (T ? T.seated() : lineup).join(','); u.hash = '';
+  const txt = `My table: ${(T ? T.seated() : lineup).map(k => P(k).name).join(', ')}`;
+  try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ text: txt, url: u.href }); else { await navigator.clipboard.writeText(`${txt}\n${u.href}`); e.target.textContent = 'Link copied' } } catch {}
+});
+
+import('./table3d.js?v=1105m').then(async ({ createTable }) => {
+  T = await createTable(stage, {
+    players: ALL.map(k => ({ k, body: mk(k), head: mk(k) })), lineup, bench: deck0, phone: matchMedia('(max-width:899px)').matches,
+    onPick: k => { lastAct = Date.now(); if (pending && T.seated().includes(k)) { const i = pending; pending = null; side.classList.remove('picking'); $('#hint').textContent = `${P(i).name} checks in for ${P(k).name}.`; sub(i, k) } else open(L.indexOf(P(k))) },
+    onHover: k => showTag(k),
+  });
+  $('#load').style.opacity = 0; drawRoster(); follow(); setTimeout(speak, 1800);
+}).catch(err => { $('#load').textContent = 'The 3D table needs WebGL.'; console.error(err) });
+
+/* lockers */
+const room = $('#room');
+const SHELF = L.filter(p => p.frame);
+room.innerHTML = SHELF.map((p, i) => `
+  <div class="lk${i === 0 ? ' on' : ''}" role="listitem" tabindex="0" data-i="${L.indexOf(p)}" style="--fx:${p.fx}" aria-label="${esc(p.name)}'s locker">
+    <img src="img/${p.k}.webp" srcset="img/${p.k}-sm.webp 960w, img/${p.k}.webp 2400w" sizes="(max-width:899px) 100vw, 70vw" alt="${esc(p.frame)}" ${i > 1 ? 'loading="lazy"' : ''}>
+    <span class="lk__n">${String(i + 1).padStart(2, '0')} · ${esc(p.look)}</span>
+    <span class="lk__plate"><span class="tape tape--sm">${esc(p.tape)}</span></span>
+    <div class="lk__info">
+      <div class="lk__who"><span class="tape">${esc(p.name)}</span><p>${esc(p.frame)}</p><span class="mono">${p.stories.length} ${p.stories.length === 1 ? 'story' : 'stories'} · ${esc(p.look)}</span></div>
+      <button class="btn" type="button" data-open="${L.indexOf(p)}">Open locker</button>
+    </div>
+  </div>`).join('');
+const phone = matchMedia('(max-width:899px)');
+const lks = [...room.children];
+const focus = i => lks.forEach((el, j) => el.classList.toggle('on', j === i));
+lks.forEach((el, i) => {
+  const li = +el.dataset.i;
+  el.addEventListener('mouseenter', () => { if (!phone.matches) focus(i) });
+  el.addEventListener('focus', () => { if (!phone.matches) focus(i) });
+  el.addEventListener('click', () => { if (phone.matches || el.classList.contains('on')) open(li); else focus(i) });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(li) } });
+});
+
+/* open locker */
+const sheet = $('#sheet'), screen = $('#screen');
+let cur = 0, lastFocus = null;
+const still = p => { screen.innerHTML = `<img class="head" src="img/heads/${p.k}.webp" alt="${esc(p.name)}">` };
+function open(i) {
+  cur = (i + L.length) % L.length; const p = L[cur];
+  lastFocus = lastFocus || document.activeElement;
+  $('#sh-count').textContent = `Locker ${String(cur + 1).padStart(2, '0')} of ${String(L.length).padStart(2, '0')}`;
+  $('#sh-tape').textContent = p.look || 'At the table';
+  $('#sh-name').textContent = p.name;
+  $('#sh-dl').innerHTML = `<dt>The link</dt><dd>${esc(p.tie)}</dd>${p.more ? `<dt>In the room</dt><dd>${esc(p.more)}</dd>` : ''}`;
+  still(p);
+  $('#stories').innerHTML = p.stories.map((s, j) => `
+    <li class="st" data-j="${j}">
+      <div><h3>${esc(s.t)}</h3><span class="mono">${esc(span(s))}${s.by ? ` · told by ${esc(s.by)}` : ''}</span>${s.flag ? `<div class="flag">${esc(s.flag)}</div>` : ''}</div>
+      <div>${s.q ? `<q>${esc(s.q)}</q>` : ''}<ol>${s.beats.map(b => `<li>${esc(b)}</li>`).join('')}</ol></div>
+      <div class="act">${s.yt ? `<button class="btn" type="button" data-play="${j}">Hear him tell it</button>` : `<a class="btn" href="${s.x}" target="_blank" rel="noopener">Watch on X ↗</a>`}${s.two ? `<button class="btn btn--line" type="button" data-go="${L.findIndex(x => x.k === s.two)}">${esc(L.find(x => x.k === s.two).name)}'s locker</button>` : ''}</div>
+    </li>`).join('') || `<li class="todo">His stories are next: we pull them from the shows he's on, with the timestamps, the same way as the rest.</li>`;
+  sheet.classList.add('on'); sheet.scrollTop = 0; document.body.style.overflow = 'hidden';
+  $('#close').focus({ preventScroll: true });
+}
+function close() { sheet.classList.remove('on'); screen.innerHTML = ''; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus({ preventScroll: true }); lastFocus = null }
+room.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) { e.stopPropagation(); open(+b.dataset.open) } });
+$('#close').addEventListener('click', close);
+sheet.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => open(cur + +b.dataset.step)));
+document.addEventListener('keydown', e => {
+  if (!sheet.classList.contains('on')) return;
+  if (e.key === 'Escape') close();
+  if (e.key === 'ArrowRight') open(cur + 1);
+  if (e.key === 'ArrowLeft') open(cur - 1);
+});
+function playStory(j) {
+  const s = L[cur].stories[j]; if (!s) return;
+  document.querySelectorAll('.st').forEach(li => li.classList.toggle('playing', +li.dataset.j === j));
+  screen.innerHTML = s.yt ? `<iframe src="https://www.youtube-nocookie.com/embed/${s.yt}?start=${sec(s.a)}&end=${sec(s.b)}&autoplay=1&rel=0&playsinline=1" title="${esc(s.t)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`
+    : `<a class="btn" style="position:absolute;inset:auto auto 16px 16px" href="${s.x}" target="_blank" rel="noopener">Watch on X ↗</a>${screen.innerHTML}`;
+  sheet.scrollTo({ top: 0, behavior: 'smooth' });
+}
+$('#stories').addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) { open(+g.dataset.go); return }
+  const b = e.target.closest('[data-play]'); if (b) playStory(+b.dataset.play);
+});
+
+/* the pilot's cut */
+$('#cut').innerHTML = CUT.map(c => `
+  <li><b>${esc(c.who)}</b>${c.q ? `<q>${esc(c.q)}</q>` : ''}<span class="mono">${esc(c.what)}${c.show ? ` · ${esc(span(c))}` : c.note ? ` · ${esc(c.note)}` : ''}</span>
+  ${c.x ? `<a class="btn btn--line play" href="${c.x}" target="_blank" rel="noopener">Watch ↗</a>` : ''}</li>`).join('');
+
+/* ask the room */
+const who = $('#who');
+let picked = new Set(['room']);
+const inRoom = () => (T ? T.seated() : lineup).map(P);
+const drawWho = () => { who.innerHTML = [['room', 'The whole table'], ...inRoom().map(p => [p.k, p.name])].map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${picked.has(k)}">${esc(n)}</button>`).join('') };
+drawWho();
+who.addEventListener('click', e => {
+  const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k;
+  if (k === 'room') picked = new Set(['room']);
+  else { picked.delete('room'); picked.has(k) ? picked.delete(k) : picked.add(k); if (!picked.size) picked.add('room') }
+  drawWho();
+});
+document.querySelector('a[href="#ask"]').addEventListener('click', drawWho);
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = $('#q').value.trim(); if (!q) return;
+  const all = inRoom(), names = picked.has('room') ? all.map(p => p.name) : all.filter(p => picked.has(p.k)).map(p => p.name);
+  $('#sent').innerHTML = `<p><b>Sent to ${names.length === all.length ? 'the table' : esc(names.join(', '))}. You're in seat 11.</b></p><p class="mono">"${esc(q)}"</p><p class="mono">${names.length} ${names.length === 1 ? 'answer' : 'answers'}, 30 to 60 seconds each, cut into one episode. Prototype: this went nowhere.</p>`;
+  $('#sent').classList.add('on');
+});
+</script>
+<script src="../play.js"></script>
+</body>
+</html>

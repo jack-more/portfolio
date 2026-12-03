@@ -1,0 +1,1855 @@
+[
+ {
+  "id": "locker-room",
+  "name": "The Locker Room",
+  "kind": "original",
+  "status": "development",
+  "hosts": [
+   {
+    "name": "Baron Davis",
+    "nba": true
+   }
+  ],
+  "network": "HOTG Original",
+  "ep": "Executive producer Baron Davis",
+  "art": "../img/baron-warriors.webp",
+  "youtube": null,
+  "apple": null,
+  "spotify": null,
+  "last_episode": null,
+  "notes": "Concept. Moments are stories Baron and friends already told on other shows (clips + timestamps from BALLAST/Baron/locker-room-stories.md)."
+ },
+ {
+  "id": "all-the-smoke",
+  "name": "All The Smoke",
+  "hosts": [
+   {
+    "name": "Matt Barnes",
+    "nba": true
+   },
+   {
+    "name": "Stephen Jackson",
+    "nba": true
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-11-04",
+  "network": "All The Smoke Productions",
+  "youtube": "https://www.youtube.com/@AllTheSmokeProductions",
+  "apple": "https://podcasts.apple.com/us/podcast/all-the-smoke/id1483638752",
+  "spotify": "https://open.spotify.com/show/3Cdge5G5apw1LsC8jGcl4j",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c5/3e/53/c53e5327-1867-44f6-5b68-62b6e428f60e/mza_13896256670076575473.jpeg/600x600bb.jpg",
+  "notes": "Spotify has a second, dead 'All The Smoke' feed (1VycqI1mLNsKxKmxOkpzf4, last 2021) and Apple has an old 'The All The Smoke Podcast' (id1467505482, last 2021); both ignored. @AllTheSmoke on YouTube is NOT theirs.",
+  "yt_channel": "UC2ozVs4pg2K3uFLw6-0ayCQ",
+  "uploads": "UU2ozVs4pg2K3uFLw6-0ayCQ",
+  "yt_avatar": "https://yt3.googleusercontent.com/sIvQUY1CAaNlG9E5Y4wyOMp5hgtWIrp78PsGuifJL_lP1MWwYNq2FDTbbjlH66uIZm8_fFCr=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    2,
+    3
+   ],
+   "h": 12,
+   "m": 30,
+   "n": 23,
+   "since": "2026-08-26"
+  }
+ },
+ {
+  "id": "gils-arena",
+  "name": "Gil's Arena",
+  "hosts": [
+   {
+    "name": "Gilbert Arenas",
+    "nba": true
+   },
+   {
+    "name": "Josiah Johnson",
+    "nba": false
+   },
+   {
+    "name": "Nick Young",
+    "nba": true
+   },
+   {
+    "name": "Brendan Haywood",
+    "nba": true
+   },
+   {
+    "name": "Iman Shumpert",
+    "nba": true
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-11-04",
+  "network": "Self-produced; monetized with Playmaker (Polymarket presenting sponsor)",
+  "youtube": "https://www.youtube.com/@GilsArenaShow",
+  "apple": "https://podcasts.apple.com/us/podcast/gils-arena/id1689097415",
+  "spotify": "https://open.spotify.com/show/11KBsHVXPt64MAD55cJs87",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/fe/5b/98/fe5b9817-e1da-358b-1736-fab11c8b4cd6/mza_3507889999057635570.jpg/600x600bb.jpg",
+  "notes": "Relaunched 14 Sep 2026 after the Underdog split. Cast per Yahoo/Awful Announcing 15 Sep 2026; more cast were promised later, so the list may be incomplete. Rashad McCants is out after a falling-out with Arenas; Brandon Jennings, Kenyon Martin and Lou Williams were in the older Underdog-era cast and are not confirmed in the new one. Arenas also runs a clips/reaction channel, @TheArenasNetwork.",
+  "yt_channel": "UCAvjYgmwadC682OoC4Cc6TQ",
+  "uploads": "UUAvjYgmwadC682OoC4Cc6TQ",
+  "yt_avatar": "https://yt3.googleusercontent.com/PK5hLjffrVBVTYtD_V5vs2xwVVC2bYKQtBGKm1rmFS8S22Ifbsdr7mHxYiI9ZOhxscKtC99t=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "h": 10,
+   "m": 30,
+   "n": 25,
+   "since": "2026-10-07"
+  }
+ },
+ {
+  "id": "kg-certified",
+  "name": "KG Certified",
+  "hosts": [
+   {
+    "name": "Kevin Garnett",
+    "nba": true
+   },
+   {
+    "name": "Paul Pierce",
+    "nba": true
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-10-24",
+  "network": "All The Smoke Productions",
+  "youtube": "https://www.youtube.com/@KGCertified",
+  "apple": "https://podcasts.apple.com/us/podcast/kg-certified/id1681173392",
+  "spotify": "https://open.spotify.com/show/6prbJx4Jxhk00P9d6B9szd",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/64/e9/45/64e94552-7134-1025-a06d-f7f5637aa8c5/mza_16932458091714371860.jpg/600x600bb.jpg",
+  "notes": "The feed bills Garnett as host; Pierce shows up regularly as co-host. Apple has a duplicate listing (id1732612282) with the same feed.",
+  "yt_channel": "UCa9W_cPwwbDlwBwHOd1YWoQ",
+  "uploads": "UUa9W_cPwwbDlwBwHOd1YWoQ",
+  "yt_avatar": "https://yt3.googleusercontent.com/yvxSfblgWpSADo_EzMMFh7vYylz_Gjp-sXqP56cvVLO8Zz6HYGL1kv3xt6ynBPwlEzbae9vv=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false
+ },
+ {
+  "id": "road-trippin",
+  "name": "Road Trippin'",
+  "hosts": [
+   {
+    "name": "Richard Jefferson",
+    "nba": true
+   },
+   {
+    "name": "Channing Frye",
+    "nba": true
+   },
+   {
+    "name": "Kendrick Perkins",
+    "nba": true
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-11-03",
+  "network": "Rain Delay (presented by Fanatics Sportsbook)",
+  "youtube": "https://www.youtube.com/@RoadTrippin",
+  "apple": "https://podcasts.apple.com/us/podcast/road-trippin-show/id1195897108",
+  "spotify": "https://open.spotify.com/show/4Q4qqC6UxoTB09ePc14AbB",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/0a/8f/0f/0a8f0f9e-5c13-e67c-f304-f2508ef95216/mza_15327499637275671544.jpg/600x600bb.jpg",
+  "notes": "Perkins is now listed as a host; Allie Clifton was the earlier co-host. Spotify has an old 'Road Trippin': NBA' feed (3tJ1RIoqoR5RzXO1rGnyQD), ignored.",
+  "yt_channel": "UCSes4X8uDrpc4X46hJKjejg",
+  "uploads": "UUSes4X8uDrpc4X46hJKjejg",
+  "yt_avatar": "https://yt3.googleusercontent.com/wx3o_dZDwjJFrQKlVG-bGkjdS7d-B-YYLv7lkI86K8wwTxKYFYJ0eTU8oUs71fTjb96SXFEp_g=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "h": 12,
+   "m": 0,
+   "n": 9,
+   "since": "2026-10-24"
+  }
+ },
+ {
+  "id": "out-the-mud",
+  "name": "Out the Mud",
+  "hosts": [
+   {
+    "name": "Zach Randolph",
+    "nba": true
+   },
+   {
+    "name": "Tony Allen",
+    "nba": true
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-10-26",
+  "network": "Tidal League / iHeartPodcasts",
+  "youtube": "https://www.youtube.com/@OutTheMudTL",
+  "apple": "https://podcasts.apple.com/us/podcast/out-the-mud/id1777800582",
+  "spotify": "https://open.spotify.com/show/06eS9DBRyWfW77dsru8LgN",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/64/8f/d4/648fd431-4c23-62bf-7547-631ce7b1a1b4/mza_15355154938080340873.jpg/600x600bb.jpg",
+  "notes": "YouTube channel uploaded 3 Nov 2026.",
+  "yt_channel": "UCqwKvfByZqmdC2jaFcUPcvQ",
+  "uploads": "UUqwKvfByZqmdC2jaFcUPcvQ",
+  "yt_avatar": "https://yt3.googleusercontent.com/YU7QGVWqXV-ouQvoa-1BtXN_HtMpUTTp91JMyd7XsvE3I59HV-7G7kgjHx7mqNIlze3pmn9LrA=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "every": 6,
+   "last": "2026-10-26T04:16:47-04:00",
+   "h": 16,
+   "m": 0,
+   "n": 4
+  }
+ },
+ {
+  "id": "run-it-back",
+  "name": "Run It Back",
+  "hosts": [
+   {
+    "name": "Michelle Beadle",
+    "nba": false
+   },
+   {
+    "name": "Chandler Parsons",
+    "nba": true
+   },
+   {
+    "name": "Lou Williams",
+    "nba": true
+   },
+   {
+    "name": "DeMarcus Cousins",
+    "nba": true
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-11-04",
+  "network": "FanDuel TV",
+  "youtube": "https://www.youtube.com/@RunItBackFDTV",
+  "apple": "https://podcasts.apple.com/us/podcast/run-it-back/id1650262378",
+  "spotify": "https://open.spotify.com/show/5sEH9UE1NQHKP0aYzhJ93d",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b7/26/0d/b7260dba-4d83-78dd-5388-dd6956ec46aa/mza_12479551146428143780.png/600x600bb.jpg",
+  "notes": "Live weekday show on FanDuel TV and YouTube. The podcast feed has had no new episode since 30 Jun 2026, but the YouTube channel uploaded 4 Nov 2026. Cousins joined in Oct 2025. The 2026-27 lineup is not confirmed by a press release.",
+  "yt_channel": "UCwZo_mDI4fOIp-g18kinGBw",
+  "uploads": "UUwZo_mDI4fOIp-g18kinGBw",
+  "yt_avatar": "https://yt3.googleusercontent.com/wNt1hc7uwac9fo1z1hW9ljUaZmcn5kBe7-kxq17BQ8ljF0vWhPl6BUxBGWTW1YnmunGtkxJvig=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false
+ },
+ {
+  "id": "the-ogs",
+  "name": "The OGs",
+  "hosts": [
+   {
+    "name": "Udonis Haslem",
+    "nba": true
+   },
+   {
+    "name": "Mike Miller",
+    "nba": true
+   }
+  ],
+  "kind": "players",
+  "status": "ended",
+  "last_episode": "2025-09-03",
+  "network": "iHeartPodcasts",
+  "youtube": "https://www.youtube.com/@TheOGsShow",
+  "apple": "https://podcasts.apple.com/us/podcast/the-ogs/id1721767820",
+  "spotify": "https://open.spotify.com/show/04h2xCNkuVicIgfQQADeP6",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/34/ec/35/34ec35b7-a17e-4f46-3df1-9bc60359aaae/mza_13291160661427367722.jpg/600x600bb.jpg",
+  "notes": "Nothing new on the feed or YouTube since 3 Sep 2025. Treat as ended or long hiatus; no announcement found.",
+  "yt_channel": "UCrUJ2hRTGLEaozZZ8cp5u0A",
+  "uploads": "UUrUJ2hRTGLEaozZZ8cp5u0A",
+  "yt_avatar": "https://yt3.googleusercontent.com/SEqQcUMZhcFY6OHtQDfrwfX80P2sLzXnK1zygr8p_7_FHsOrxx7sb9zW-kXX41Gtcqs4JbXo=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false
+ },
+ {
+  "id": "the-stepback",
+  "name": "The Stepback with Blake Griffin",
+  "hosts": [
+   {
+    "name": "Blake Griffin",
+    "nba": true
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-11-03",
+  "network": "Prime Video / YouTube (Wondery x Mortal Media)",
+  "youtube": "https://www.youtube.com/@stepbackwithblakegriffin",
+  "apple": null,
+  "spotify": null,
+  "art": "img/the-stepback.jpg",
+  "notes": "Weekly late-night talk show that premiered 20 Oct 2026. No Apple or Spotify podcast feed found; the Apple 'The Stepback' listings are unrelated shows.",
+  "yt_channel": "UCAjJRR7HCCzjZNHUuOFSWQA",
+  "uploads": "UUAjJRR7HCCzjZNHUuOFSWQA",
+  "yt_avatar": "https://yt3.googleusercontent.com/-KqvwIHGKmmibZd7JzZq2xt4PEm5SrDMA9tLkovECCAJ-H_D4gUNQJBH4GsSa8oWmlIcDwSjpVQ=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    1
+   ],
+   "h": 11,
+   "m": 0,
+   "n": 4,
+   "since": "2026-10-13"
+  }
+ },
+ {
+  "id": "draymond-green-show",
+  "name": "The Draymond Green Show",
+  "hosts": [
+   {
+    "name": "Draymond Green",
+    "nba": true
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-10-29",
+  "network": "Audacy / The New Media",
+  "youtube": "https://www.youtube.com/@DraymondGreenShow",
+  "apple": "https://podcasts.apple.com/us/podcast/the-draymond-green-show/id1595716948",
+  "spotify": "https://open.spotify.com/show/4uEA3lPBibUlrPOciIMCRY",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/bc/b4/a6/bcb4a63f-3e79-5193-4ee4-c05cbb0bedaf/mza_14944536057435240971.jpg/600x600bb.jpg",
+  "notes": "Hosted by a current player (Warriors).",
+  "yt_channel": "UCBNqqomXKPSWvcQDXOkRvRA",
+  "uploads": "UUBNqqomXKPSWvcQDXOkRvRA",
+  "yt_avatar": "https://yt3.googleusercontent.com/eqlv_bAAjPRlTYGjsDnNLPZ010vvVsDzwhfVc0zXVC3bXrCoNfTBp2g0cpucXJHZKVGUAiJXgQ=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    4
+   ],
+   "h": 10,
+   "m": 15,
+   "n": 22,
+   "since": "2026-08-26"
+  }
+ },
+ {
+  "id": "mind-the-game",
+  "name": "Mind the Game",
+  "hosts": [
+   {
+    "name": "LeBron James",
+    "nba": true
+   },
+   {
+    "name": "Steve Nash",
+    "nba": true
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-11-03",
+  "network": "UNINTERRUPTED / Wondery",
+  "youtube": "https://www.youtube.com/@MindTheGamePodcast",
+  "apple": "https://podcasts.apple.com/us/podcast/mind-the-game/id1736431000",
+  "spotify": "https://open.spotify.com/show/48tZ5JoeFSkRGXIDMMCdRy",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/f3/c1/7e/f3c17e70-d425-2f54-cee2-1b6e5fe0188b/mza_11492355831036822922.jpeg/600x600bb.jpg",
+  "notes": "Season 3. JJ Redick is no longer a host. @Mindthegame on YouTube is an unrelated Spanish gaming channel.",
+  "yt_channel": "UC6L_LBqoKZXFa4WxHox5iCw",
+  "uploads": "UU6L_LBqoKZXFa4WxHox5iCw",
+  "yt_avatar": "https://yt3.googleusercontent.com/MIKlabuX0lLpO6Nd7nnV9V2AfQLsGEUyj5VlD4D7YN3ShVxkDNIk3Ioy-6Wqaqmop-5J6-NP=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "every": 19.5,
+   "last": "2026-11-03T09:00:00-05:00",
+   "h": 9,
+   "m": 0,
+   "n": 3
+  }
+ },
+ {
+  "id": "podcast-p",
+  "name": "Podcast P with Paul George",
+  "hosts": [
+   {
+    "name": "Paul George",
+    "nba": true
+   },
+   {
+    "name": "Jackie Long",
+    "nba": false
+   },
+   {
+    "name": "Dallas Rutherford",
+    "nba": false
+   }
+  ],
+  "kind": "players",
+  "status": "hiatus",
+  "last_episode": "2025-10-02",
+  "network": "Wave",
+  "youtube": "https://www.youtube.com/@podcastpshow",
+  "apple": "https://podcasts.apple.com/us/podcast/podcast-p-with-paul-george/id1675161522",
+  "spotify": "https://open.spotify.com/show/2VKokYpyzJ7GptOeHRbx6W",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/99/ee/f1/99eef125-be84-3f9c-e29b-562b08b1cca9/mza_16182734668598998419.jpg/600x600bb.jpg",
+  "notes": "Last podcast episode 28 Jul 2025; last YouTube upload 2 Oct 2025. No end announcement found.",
+  "yt_channel": "UC_MXNS3qkraCAEebdScjAPA",
+  "uploads": "UU_MXNS3qkraCAEebdScjAPA",
+  "yt_avatar": "https://yt3.googleusercontent.com/S76zehwLIj9AbcXHIvxRIviTr935k0VvuhtohlgdEnJ3MLyvut4oOoCxdZYbiS_cMeJgPRYSoQ=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false
+ },
+ {
+  "id": "pat-bev-show",
+  "name": "The Pat Bev Show",
+  "hosts": [
+   {
+    "name": "Patrick Beverley",
+    "nba": true
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-10-02",
+  "network": "Independent",
+  "youtube": "https://www.youtube.com/@PatBevTM",
+  "apple": null,
+  "spotify": "https://open.spotify.com/show/0FWyG2wECrsqomQ3mRZNG2",
+  "art": "img/pat-bev-show.jpg",
+  "notes": "Launched Mar 2026 after Beverley was dropped from Barstool's Hoopin' N Hollerin' (the old 'Pat Bev Podcast with Rone' feed became Hoopin' N Hollerin'). No Apple listing found. Latest episode 1 Oct 2026, so it may be slowing down.",
+  "yt_channel": "UCsfbCkSEMyCRDKQOtEvtiIQ",
+  "uploads": "UUsfbCkSEMyCRDKQOtEvtiIQ",
+  "yt_avatar": "https://yt3.googleusercontent.com/e0bj0zjI1xmZqrvc2ISeofTY3PPxLs2NphUSN8ZW3BnKEwNMjWWBrU0CvzPh3gYlU38ex9-N=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    2
+   ],
+   "h": 11,
+   "m": 15,
+   "n": 6,
+   "since": "2026-08-26"
+  }
+ },
+ {
+  "id": "club-520",
+  "name": "Club 520 Podcast",
+  "hosts": [
+   {
+    "name": "Jeff Teague",
+    "nba": true
+   },
+   {
+    "name": "DJ Wells",
+    "nba": false
+   },
+   {
+    "name": "Bishop B Henn",
+    "nba": false
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-11-04",
+  "network": "iHeartPodcasts / The Volume",
+  "youtube": "https://www.youtube.com/@club520podcast",
+  "apple": "https://podcasts.apple.com/us/podcast/club-520-podcast/id1397682720",
+  "spotify": "https://open.spotify.com/show/7ez8SsDDKbf0q5vaH2ulJf",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/2d/20/a3/2d20a3bb-b385-4ea7-4356-4aab244fd7aa/mza_622772307170205954.jpg/600x600bb.jpg",
+  "notes": "Also runs a daily '520 in the Morning' segment in the same feed.",
+  "yt_channel": "UCoA3lm9UTWDWK8Z1kcoWQcA",
+  "uploads": "UUoA3lm9UTWDWK8Z1kcoWQcA",
+  "yt_avatar": "https://yt3.googleusercontent.com/QVp6enSBt_fmlSHFkciy74qS4GmfxVjfSR9d8egW0PyrrK-afXXUmqPm1Wl8c9XYF2yv9EgKLQ=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "h": 12,
+   "m": 45,
+   "n": 24,
+   "since": "2026-09-23"
+  }
+ },
+ {
+  "id": "big-podcast-shaq",
+  "name": "The Big Podcast with Shaq",
+  "hosts": [
+   {
+    "name": "Shaquille O'Neal",
+    "nba": true
+   },
+   {
+    "name": "Adam Lefkoe",
+    "nba": false
+   }
+  ],
+  "kind": "players",
+  "status": "hiatus",
+  "last_episode": "2026-09-05",
+  "network": "Playmaker HQ / iHeartPodcasts (Big Podcast Network)",
+  "youtube": "https://www.youtube.com/@TheBigPod",
+  "apple": "https://podcasts.apple.com/us/podcast/the-big-podcast-with-shaq/id1722576184",
+  "spotify": "https://open.spotify.com/show/0guAc2jbnOD2TviAU8K9eN",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/41/1b/8c/411b8cf3-2848-0cb3-2011-a005b690528f/mza_13365045648924496658.jpg/600x600bb.jpg",
+  "notes": "Billed as weekly, but the feed and YouTube have been silent since 5 Sep 2026. No end announcement found. Shaq is also on Inside the NBA.",
+  "yt_channel": "UCIOXmaExi4DjLHGyGvnu3bw",
+  "uploads": "UUIOXmaExi4DjLHGyGvnu3bw",
+  "yt_avatar": "https://yt3.googleusercontent.com/M9ZxqB638jPKtQBx-Fnp1w_kKn-28k72IEQzWGgqDEw4m6BB0MoWBz1R9GBgNiFGw13-tfSpGw=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false
+ },
+ {
+  "id": "old-man-and-the-three",
+  "name": "The Old Man and the Three",
+  "hosts": [
+   {
+    "name": "Cam Johnson",
+    "nba": true
+   },
+   {
+    "name": "Tommy Alter",
+    "nba": false
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-10-29",
+  "network": "ThreeFourTwo Productions / Wondery",
+  "youtube": "https://www.youtube.com/@OLDMANANDTHREE",
+  "apple": "https://podcasts.apple.com/us/podcast/the-old-man-and-the-three/id1525281746",
+  "spotify": "https://open.spotify.com/show/5vMLIaAcXeWUpXRpUt5qXY",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ab/39/f5/ab39f588-5eca-626e-b11f-0c94bab75011/mza_15906258842908901488.jpeg/600x600bb.jpg",
+  "notes": "Same show, new host: JJ Redick left (he coaches the Lakers); current player Cam Johnson (Nuggets) now co-hosts.",
+  "yt_channel": "UCbPY1Efha9VPRBYW2x1M16A",
+  "uploads": "UUbPY1Efha9VPRBYW2x1M16A",
+  "yt_avatar": "https://yt3.googleusercontent.com/FhPs7FEiuZIPE5sXLQv-_6Re6H7zvzJjLBuLCimXzmKTon9IxuBDuEpnKsEY9zHoFIETmn0Llg=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    3
+   ],
+   "h": 6,
+   "m": 0,
+   "n": 3,
+   "since": "2026-10-15"
+  }
+ },
+ {
+  "id": "knuckleheads",
+  "name": "Knuckleheads with Quentin Richardson & Darius Miles",
+  "hosts": [
+   {
+    "name": "Quentin Richardson",
+    "nba": true
+   },
+   {
+    "name": "Darius Miles",
+    "nba": true
+   }
+  ],
+  "kind": "players",
+  "status": "hiatus",
+  "last_episode": "2026-07-17",
+  "network": "The Players' Tribune / iHeartPodcasts",
+  "youtube": "https://www.youtube.com/@knuckleheadspodcastTPT",
+  "apple": "https://podcasts.apple.com/us/podcast/knuckleheads-with-quentin-richardson-darius-miles/id1452698284",
+  "spotify": "https://open.spotify.com/show/1noIp4uOsm2HSyswDhZzwP",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/e3/fa/d1/e3fad129-79a4-99ca-188f-8856b7498a93/mza_4148271517794603949.jpg/600x600bb.jpg",
+  "notes": "The audio feed stopped 17 Oct 2025; YouTube's last upload was 17 Jul 2026. Nothing new this season.",
+  "yt_channel": "UCLqzKYd1tST9lRPbEUoH5Hg",
+  "uploads": "UULqzKYd1tST9lRPbEUoH5Hg",
+  "yt_avatar": "https://yt3.googleusercontent.com/RVsMlrZWhi-iD5L8dfOMO4up587wjIJdnC97IQi188pn123FsiwfQtj9MF7dj_fny2WM-y7B21c=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false
+ },
+ {
+  "id": "point-forward",
+  "name": "Point Forward",
+  "hosts": [
+   {
+    "name": "Andre Iguodala",
+    "nba": true
+   },
+   {
+    "name": "Evan Turner",
+    "nba": true
+   }
+  ],
+  "kind": "players",
+  "status": "ended",
+  "last_episode": "2024-08-07",
+  "network": "SB Nation / Vox Media",
+  "youtube": "https://www.youtube.com/@pointforward",
+  "apple": "https://podcasts.apple.com/us/podcast/point-forward-with-andre-iguodala-and-evan-turner/id1612853835",
+  "spotify": "https://open.spotify.com/show/51Z46Bpuv1WNqKmzL3nPPL",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/69/59/75/69597559-6449-226a-cbb5-987eb8ed4a82/mza_14793057252907479939.png/600x600bb.jpg",
+  "notes": "No episodes since 7 Aug 2024.",
+  "yt_channel": "UCDEA1ZnPxXWJNJ_VFQ0aCfQ",
+  "uploads": "UUDEA1ZnPxXWJNJ_VFQ0aCfQ",
+  "yt_avatar": "https://yt3.googleusercontent.com/J2lZJ3Mblw81F5EW6kQhEEoLILoA2_jYJLdGoV1hyP1fBGg-F3BgR5bgijB02ObBFcueX3yQ=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false
+ },
+ {
+  "id": "the-etcs",
+  "name": "The ETCs with Kevin Durant",
+  "hosts": [
+   {
+    "name": "Kevin Durant",
+    "nba": true
+   },
+   {
+    "name": "Eddie Gonzalez",
+    "nba": false
+   }
+  ],
+  "kind": "players",
+  "status": "ended",
+  "last_episode": "2024-08-20",
+  "network": "Boardroom / Cadence13",
+  "youtube": "https://www.youtube.com/@TheBoardroom",
+  "apple": "https://podcasts.apple.com/us/podcast/the-etcs-with-kevin-durant/id1532060379",
+  "spotify": "https://open.spotify.com/show/6xbt4cCcUqtMT5sPdbWkrb",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/f3/fc/fa/f3fcfaa0-460e-4d42-4eaa-f4aa4dbec808/mza_14938573738768374186.jpg/600x600bb.jpg",
+  "notes": "The podcast feed stopped 20 Aug 2024. The YouTube link is Boardroom's network channel, which still posts Durant content; it is not a dedicated ETCs channel.",
+  "yt_channel": "UCB_4C2Gl7Zfg4uBXk_AcWwA",
+  "uploads": "UUB_4C2Gl7Zfg4uBXk_AcWwA",
+  "yt_avatar": "https://yt3.googleusercontent.com/7XISxYDiN_AZ7EaLY_o2iGTVbBpgbA2TInapEh6UJc5INP1oXlFt4jYRY_NiPuzLohzJmEUlMg=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": true
+ },
+ {
+  "id": "byron-scott-fast-break",
+  "name": "Byron Scott's Fast Break",
+  "hosts": [
+   {
+    "name": "Byron Scott",
+    "nba": true
+   },
+   {
+    "name": "Jay Wagers",
+    "nba": false
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-11-02",
+  "network": "Change The Game",
+  "youtube": "https://www.youtube.com/@ByronScottFastBreak",
+  "apple": "https://podcasts.apple.com/us/podcast/byron-scotts-fast-break/id1764631378",
+  "spotify": "https://open.spotify.com/show/3cAChv6TFc8CYTvLbHegqi",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/c4/85/00/c4850048-1993-e5b5-fc26-e88800062230/mza_12104483960542833431.jpeg/600x600bb.jpg",
+  "notes": "Olden Polynice (ex-NBA) appears as a regular panelist.",
+  "yt_channel": "UCiPjGQz_HzpCOQxSS8etOtg",
+  "uploads": "UUiPjGQz_HzpCOQxSS8etOtg",
+  "yt_avatar": "https://yt3.googleusercontent.com/hhXjpCm5B3VgajA5kPLQ7EwQwJRvFar6X-kP-qca1jk7ys-fFSAjc5katorxEMlMjuF2nlOotw=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    0
+   ],
+   "h": 7,
+   "m": 0,
+   "n": 10,
+   "since": "2026-08-31"
+  }
+ },
+ {
+  "id": "point-game",
+  "name": "Point Game with Isaiah Thomas and C.J. Toledano",
+  "hosts": [
+   {
+    "name": "Isaiah Thomas",
+    "nba": true
+   },
+   {
+    "name": "C.J. Toledano",
+    "nba": false
+   }
+  ],
+  "kind": "players",
+  "status": "hiatus",
+  "last_episode": "2026-06-30",
+  "network": "iHeartPodcasts",
+  "youtube": "https://www.youtube.com/@pointgamepod",
+  "apple": "https://podcasts.apple.com/us/podcast/point-game-with-isaiah-thomas-and-c-j-toledano/id1731134848",
+  "spotify": "https://open.spotify.com/show/3LXAYG9yNk3bcksSF9s93g",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9f/1b/e5/9f1be55b-2e28-8fa3-a736-ea3dbae0edef/mza_856363864901015539.jpg/600x600bb.jpg",
+  "notes": "Apple's metadata date is 30 Oct 2026, but the newest episode on Spotify and YouTube is from 30 Jun 2026. Off-season pause; no 2026-27 episodes found.",
+  "yt_channel": "UCemwSsWl4rg313rUCBcDiJw",
+  "uploads": "UUemwSsWl4rg313rUCBcDiJw",
+  "yt_avatar": "https://yt3.googleusercontent.com/Mnzvya7Z8WwbDtTjpSwaJLKY5RAoElF8xo4M7ZoryqLlW_f_zGOGUk1jnvVKdGG_rlj1E0gfu_w=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false
+ },
+ {
+  "id": "7pm-in-brooklyn",
+  "name": "7PM in Brooklyn with Carmelo Anthony",
+  "hosts": [
+   {
+    "name": "Carmelo Anthony",
+    "nba": true
+   },
+   {
+    "name": "The Kid Mero",
+    "nba": false
+   },
+   {
+    "name": "Rudy Gay",
+    "nba": true
+   },
+   {
+    "name": "Monica McNutt",
+    "nba": false
+   },
+   {
+    "name": "Kazeem Famuyide",
+    "nba": false
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-10-31",
+  "network": "Wave",
+  "youtube": "https://www.youtube.com/@7PMinBrooklyn",
+  "apple": "https://podcasts.apple.com/us/podcast/7pm-in-brooklyn-with-carmelo-anthony/id1719570183",
+  "spotify": "https://open.spotify.com/show/4sEy5p87mJ002F3NGsKIpq",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/14/79/83/14798397-6ff1-31d7-de78-395c7cb5b04f/mza_15422629224430604802.jpg/600x600bb.jpg",
+  "notes": "Rotating crew. Rudy Gay's only current show is this one (his 'Speakeasy with Rudy Gay' ended in 2023).",
+  "yt_channel": "UCT3wF21Qx0d0HmuiCzji8Lg",
+  "uploads": "UUT3wF21Qx0d0HmuiCzji8Lg",
+  "yt_avatar": "https://yt3.googleusercontent.com/5SH2a4RiuT8y6G9qXLte-viCq7mQlwpNH4me6-ULK1uu6CxO5yapdF4ry9PlWnyvdvo8BlonGA=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    3,
+    4
+   ],
+   "h": 7,
+   "m": 0,
+   "n": 5,
+   "since": "2026-10-15"
+  }
+ },
+ {
+  "id": "above-the-rim-dh12",
+  "name": "Above the Rim with DH12",
+  "hosts": [
+   {
+    "name": "Dwight Howard",
+    "nba": true
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-10-29",
+  "network": "Independent",
+  "youtube": "https://www.youtube.com/@Dwighthoward.AboveTheRim",
+  "apple": "https://podcasts.apple.com/us/podcast/above-the-rim-with-dh12/id1765253827",
+  "spotify": "https://open.spotify.com/show/0hofNx0MdZuKS7IQvffBLt",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/9b/24/ed/9b24edb3-9ffd-ef8a-209c-8e194667c862/mza_16135959822967589970.jpg/600x600bb.jpg",
+  "notes": null,
+  "yt_channel": "UCODlrQzQGttxpYglzmoOaEA",
+  "uploads": "UUODlrQzQGttxpYglzmoOaEA",
+  "yt_avatar": "https://yt3.googleusercontent.com/gHrycWhSLcjYYYkSI42Rg3QWxuHDOucv5aiV7NFUmQHa7fGX1idd1A9w6k050vVeXvDelL9w=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false
+ },
+ {
+  "id": "cousins-vc-tmac",
+  "name": "Cousins with Vince Carter & Tracy McGrady",
+  "hosts": [
+   {
+    "name": "Vince Carter",
+    "nba": true
+   },
+   {
+    "name": "Tracy McGrady",
+    "nba": true
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-11-04",
+  "network": "AMP Sports",
+  "youtube": "https://www.youtube.com/@VinceAndTmac",
+  "apple": "https://podcasts.apple.com/us/podcast/cousins-with-vince-carter-tracy-mcgrady/id1870333901",
+  "spotify": "https://open.spotify.com/show/4lZnZQHKHDxRyxECsvRZLC",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/8b/b9/73/8bb973f4-1881-306b-9528-d45636eef114/mza_14693691489942717748.jpeg/600x600bb.jpg",
+  "notes": "Replaces Carter's earlier shows: The VC Show (iHeart, ended Dec 2024) and Winging It (The Ringer, ended 2020). The Apple 'Front Runner Podcast Collective' by a 'Vince Carter' is a different person.",
+  "yt_channel": "UCI5av_J_zb7S90XrucOfH0w",
+  "uploads": "UUI5av_J_zb7S90XrucOfH0w",
+  "yt_avatar": "https://yt3.googleusercontent.com/gn-NVjOXeXOUzaHDvGOiL6H1g2iEF883P_mOZCYN9jEl3jkLwZ7GM6kSgkiTA9DbzVcuM64oZw=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    2
+   ],
+   "h": 11,
+   "m": 0,
+   "n": 10,
+   "since": "2026-08-26"
+  }
+ },
+ {
+  "id": "thanalysis",
+  "name": "Thanalysis",
+  "hosts": [
+   {
+    "name": "Thanasis Antetokounmpo",
+    "nba": true
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-10-20",
+  "network": "Gruber Law Office (sponsor)",
+  "youtube": "https://www.youtube.com/@ThanalysisShow",
+  "apple": "https://podcasts.apple.com/us/podcast/thanalysis/id1668922195",
+  "spotify": "https://open.spotify.com/show/2DnXriTEVsqTRS7fyH8qby",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/1d/84/b2/1d84b2e7-0cbc-b46e-b526-7da9d0fad3e9/mza_15602913507856053812.png/600x600bb.jpg",
+  "notes": "Last audio episode 1 Oct 2026; last YouTube upload 20 Oct 2026. @Thanalysis on YouTube is an unrelated channel.",
+  "yt_channel": "UCUqIXubCV7gcDJ-QZrdYRbw",
+  "uploads": "UUUqIXubCV7gcDJ-QZrdYRbw",
+  "yt_avatar": "https://yt3.googleusercontent.com/eLS39QEZUGb6d9JSRmZ50pACoIA1CYENgkpk_Y-wQs8Orn2jMr2lO1-QVEqRfDlb-FgXOdyP=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "every": 10,
+   "last": "2026-10-22T10:16:37-04:00",
+   "h": 16,
+   "m": 0,
+   "n": 6
+  }
+ },
+ {
+  "id": "underground-lounge",
+  "name": "The Underground Lounge",
+  "hosts": [
+   {
+    "name": "Lou Williams",
+    "nba": true
+   },
+   {
+    "name": "Spank Horton",
+    "nba": false
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-11-02",
+  "network": "Theory Communications",
+  "youtube": "https://www.youtube.com/@Undergrndlounge",
+  "apple": "https://podcasts.apple.com/us/podcast/the-underground-lounge/id1730963338",
+  "spotify": "https://open.spotify.com/show/3yr1oMTqskoUX4MRP8Oyqs",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/6d/98/05/6d980597-c7ce-6032-28a5-69e8237a8a4a/mza_9595218438254817724.jpg/600x600bb.jpg",
+  "notes": "Lou Williams also co-hosts Run It Back.",
+  "yt_channel": "UChbmFG6XgoQL-0uPHKePOAA",
+  "uploads": "UUhbmFG6XgoQL-0uPHKePOAA",
+  "yt_avatar": "https://yt3.googleusercontent.com/3UM6EoKTxL3JAi7uceyBS12H8qmH_oQNhd7vDds81Y_lN8BQLAlKJ635bQzgUDi0_VfLIS9e=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    2,
+    6
+   ],
+   "h": 13,
+   "m": 30,
+   "n": 20,
+   "since": "2026-08-26"
+  }
+ },
+ {
+  "id": "hoopin-n-hollerin",
+  "name": "Hoopin' N Hollerin'",
+  "hosts": [
+   {
+    "name": "Jason Williams",
+    "nba": true
+   },
+   {
+    "name": "Rone (Andrew Ferrone)",
+    "nba": false
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-11-03",
+  "network": "Barstool Sports",
+  "youtube": "https://www.youtube.com/@hoopinhollerin",
+  "apple": "https://podcasts.apple.com/us/podcast/hoopin-n-hollerin/id1649234927",
+  "spotify": "https://open.spotify.com/show/2pnagsbUIRHTy8Lf45mXgM",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a2/61/40/a2614070-2fa5-b98c-46f4-b7d282c616b3/mza_9001123619878366819.jpg/600x600bb.jpg",
+  "notes": "Same feed as the old 'Pat Bev Podcast with Rone' (2022). Renamed in Oct 2025 when Jason Williams joined; Beverley was dropped Mar 2026.",
+  "yt_channel": "UCIlXFWq4v1CymTFBBgQ589Q",
+  "uploads": "UUIlXFWq4v1CymTFBBgQ589Q",
+  "yt_avatar": "https://yt3.googleusercontent.com/BsLT1CsDl-OEnNyNpALsZofWHAwOI2BjapLUaoBX4d-EcnLbeYxaidwI4pDsDUy55EEexSOOZiY=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    1
+   ],
+   "h": 10,
+   "m": 0,
+   "n": 10,
+   "since": "2026-09-01"
+  }
+ },
+ {
+  "id": "roommates-show",
+  "name": "Roommates Show with Jalen Brunson & Josh Hart",
+  "hosts": [
+   {
+    "name": "Jalen Brunson",
+    "nba": true
+   },
+   {
+    "name": "Josh Hart",
+    "nba": true
+   },
+   {
+    "name": "Matt Hillman",
+    "nba": false
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-10-29",
+  "network": "Playmaker / iHeartPodcasts",
+  "youtube": "https://www.youtube.com/@Roommates_Show",
+  "apple": "https://podcasts.apple.com/us/podcast/roommates-show-with-jalen-brunson-josh-hart/id1729497779",
+  "spotify": "https://open.spotify.com/show/6rklSmvQReT5tyrQd6gsaT",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/95/7e/c3/957ec30b-c72c-8d85-ea95-5571caa8b6bb/mza_5058147598281148028.jpg/600x600bb.jpg",
+  "notes": "Hosted by current players (Knicks).",
+  "yt_channel": "UC1N15bwJCPFHjEsun1epfmw",
+  "uploads": "UU1N15bwJCPFHjEsun1epfmw",
+  "yt_avatar": "https://yt3.googleusercontent.com/nbipNdD4lkTH1H--NneHzZLJnjUVWCqwMmXABtunwcdEokmRUydvZing7jDTsW_CHyVnqI6K3g=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    3
+   ],
+   "h": 15,
+   "m": 0,
+   "n": 5,
+   "since": "2026-10-01"
+  }
+ },
+ {
+  "id": "white-noise",
+  "name": "White Noise Podcast with Derrick White & Welsh",
+  "hosts": [
+   {
+    "name": "Derrick White",
+    "nba": true
+   },
+   {
+    "name": "Welsh",
+    "nba": false
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-11-02",
+  "network": "Independent",
+  "youtube": "https://www.youtube.com/@Derrickwhite",
+  "apple": "https://podcasts.apple.com/us/podcast/white-noise-podcast-with-derrick-white-welsh/id1826846023",
+  "spotify": "https://open.spotify.com/show/6kP2OgJDyHamdRWCn4yoIJ",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ac/6b/55/ac6b552c-eae7-ac74-09a1-a21b64bb5313/mza_2243378715313466696.jpg/600x600bb.jpg",
+  "notes": "Hosted by a current player (Celtics). Episodes go up on White's personal channel. @WhiteNoisePoddy is a different show.",
+  "yt_channel": "UC7HDMexhX9XlWqa8Y1n1SJQ",
+  "uploads": "UU7HDMexhX9XlWqa8Y1n1SJQ",
+  "yt_avatar": "https://yt3.googleusercontent.com/DG-jrJni8i54KMiQf3XLzN1Am1S6Ht_12Ti-IXAaYQCNvkOQzkNXCeDgyS-PbrnSViNODvD_fw=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    0
+   ],
+   "h": 9,
+   "m": 0,
+   "n": 3,
+   "since": "2026-10-19"
+  }
+ },
+ {
+  "id": "read-the-room",
+  "name": "Read the Room with Kyle Kuzma",
+  "hosts": [
+   {
+    "name": "Kyle Kuzma",
+    "nba": true
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-10-29",
+  "network": "iHeartPodcasts",
+  "youtube": "https://www.youtube.com/@ReadTheRoomWithKuz",
+  "apple": "https://podcasts.apple.com/us/podcast/read-the-room-with-kyle-kuzma/id6825699687",
+  "spotify": "https://open.spotify.com/show/1iD8c7iG78cq7sWLHq0Zdw",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9f/99/cc/9f99ccf1-2cd0-a78c-7373-6c6c46408e15/mza_16150537454857665104.jpg/600x600bb.jpg",
+  "notes": "Business and investing show launched late Oct 2026. Hosted by a current player (Bucks).",
+  "yt_channel": "UCM19lRV9hHZ-RtFVPUMU7CQ",
+  "uploads": "UUM19lRV9hHZ-RtFVPUMU7CQ",
+  "yt_avatar": "https://yt3.googleusercontent.com/-4EDpJf4KxL6yjoBVc8N185UXuHzSh7oVkAGHM4iVY47TBpvTCCdO1_7GfMUkuMb_ejtRrpD-DI=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false
+ },
+ {
+  "id": "curious-mike",
+  "name": "Curious Mike",
+  "hosts": [
+   {
+    "name": "Michael Porter Jr.",
+    "nba": true
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-09-21",
+  "network": "Independent",
+  "youtube": "https://www.youtube.com/@mpj",
+  "apple": "https://podcasts.apple.com/us/podcast/curious-mike/id1576214478",
+  "spotify": "https://open.spotify.com/show/5hdbDc9Zoma27oI1pToCx1",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/76/d0/00/76d0002c-38b7-abf1-c500-549b13c2daf7/mza_13166273154130344373.jpg/600x600bb.jpg",
+  "notes": "Hosted by a current player. The YouTube link is MPJ's personal channel, which is active but mostly posts faith and discussion clips. Last podcast episode 21 Sep 2026.",
+  "yt_channel": "UC3ZStupBLNVY4wVVOn7-e3w",
+  "uploads": "UU3ZStupBLNVY4wVVOn7-e3w",
+  "yt_avatar": "https://yt3.googleusercontent.com/hE4wtI8MWFQL6H4IFPAKU_17aDXNOl9F7tKKurj5PQYyvXPvrX9M9OFkEMH5olBtEbF0QkE-=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "every": 13,
+   "last": "2026-11-04T12:58:42-05:00",
+   "h": 12,
+   "m": 0,
+   "n": 4
+  }
+ },
+ {
+  "id": "wy-network-dwyane-wade",
+  "name": "WY Network by Dwyane Wade",
+  "hosts": [
+   {
+    "name": "Dwyane Wade",
+    "nba": true
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-11-03",
+  "network": "WY Network",
+  "youtube": "https://www.youtube.com/@DwyaneWade",
+  "apple": "https://podcasts.apple.com/us/podcast/wy-network-by-dwyane-wade/id1725111127",
+  "spotify": "https://open.spotify.com/show/06m8VXgVRWBIr2NALSOXyK",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/92/bf/8e/92bf8eff-3f03-bb9f-6402-9943ec269cca/mza_16804482932835592934.jpg/600x600bb.jpg",
+  "notes": "Includes the 'Inside the Game with Dwyane Wade' and 'Timeout' Q&A segments.",
+  "yt_channel": "UCrlL3lECKmzkcYK8S6cW2Eg",
+  "uploads": "UUrlL3lECKmzkcYK8S6cW2Eg",
+  "yt_avatar": "https://yt3.googleusercontent.com/FAWzfror2K6lvW-y5z2nyCN42CDhASrTtBRxqv5BNAggfReN6xqKbsoLTUQ_NJUMz8voKzlzN9Q=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "every": 5,
+   "last": "2026-11-03T15:29:17-05:00",
+   "h": 15,
+   "m": 0,
+   "n": 6
+  }
+ },
+ {
+  "id": "inside-the-green-room",
+  "name": "Inside the Green Room with Danny Green & Harrison Sanford",
+  "hosts": [
+   {
+    "name": "Danny Green",
+    "nba": true
+   },
+   {
+    "name": "Harrison Sanford",
+    "nba": false
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-11-03",
+  "network": "Independent",
+  "youtube": "https://www.youtube.com/channel/UCVKTjJgaohHuJTtNjXCKazw",
+  "apple": "https://podcasts.apple.com/us/podcast/inside-the-green-room-with-danny-green-harrison-sanford/id1416407829",
+  "spotify": "https://open.spotify.com/show/65oBbC5SWuybD52cdrvjpr",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/07/51/2c/07512c4c-3ab7-b1d2-3f49-c3a6b5ce67ed/mza_8677978978326565256.png/600x600bb.jpg",
+  "notes": "The audio feeds stopped 24 Jul 2026, but YouTube uploaded full episodes on 3 Nov 2026, so the show is active on video.",
+  "yt_channel": "UCVKTjJgaohHuJTtNjXCKazw",
+  "uploads": "UUVKTjJgaohHuJTtNjXCKazw",
+  "yt_avatar": "https://yt3.googleusercontent.com/Bm7YMRa0fMypD6IijhOBE1ZLjE5JwXS65p6wigaEEG0WzUCs4iDp1UzCIaIf1wLtJMvv-XZm=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false
+ },
+ {
+  "id": "to-the-baha",
+  "name": "To The Baha",
+  "hosts": [
+   {
+    "name": "Theo Pinson",
+    "nba": true
+   },
+   {
+    "name": "Raymond Felton",
+    "nba": true
+   },
+   {
+    "name": "Charlie Villanueva",
+    "nba": true
+   },
+   {
+    "name": "Deron Williams",
+    "nba": true
+   },
+   {
+    "name": "Hong",
+    "nba": false
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-11-03",
+  "network": "Tidal League / iHeartPodcasts",
+  "youtube": "https://www.youtube.com/@ToTheBaha",
+  "apple": "https://podcasts.apple.com/us/podcast/to-the-baha/id1754457973",
+  "spotify": "https://open.spotify.com/show/4wN4njeUGX8aW9NIRhk3K7",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a3/48/61/a34861d5-9b74-496e-8929-92e6ca14d148/mza_2540384781891223171.jpg/600x600bb.jpg",
+  "notes": "Live Monday to Thursday.",
+  "yt_channel": "UCU50K9xm-5_qbzwjMRr9A8w",
+  "uploads": "UUU50K9xm-5_qbzwjMRr9A8w",
+  "yt_avatar": "https://yt3.googleusercontent.com/27d3IP9kh7pJUsyAaRsS_d-S6MZduy7A4QRbZgL3A7ym4vjNr4uBe6oxcWodlLqAJBWagpJQLQY=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "h": 16,
+   "m": 0,
+   "n": 30,
+   "since": "2026-08-31"
+  }
+ },
+ {
+  "id": "run-your-race",
+  "name": "Run Your Race",
+  "hosts": [
+   {
+    "name": "Theo Pinson",
+    "nba": true
+   },
+   {
+    "name": "AJ",
+    "nba": false
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-11-02",
+  "network": "Tidal League / iHeartPodcasts",
+  "youtube": "https://www.youtube.com/@RunYourRaceTL",
+  "apple": "https://podcasts.apple.com/us/podcast/run-your-race/id1636718576",
+  "spotify": null,
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/94/e7/af/94e7afe9-7252-aba6-8e91-987d4855ffc4/mza_8417509516895177998.jpg/600x600bb.jpg",
+  "notes": "Co-host is named only as 'AJ' in the feed; full name and NBA status not verified. Spotify show not found; the 'Tidal League' Spotify feed (4fkeQ7T3A3YaW5eJBpdbd9) is a dead 2022 network feed.",
+  "yt_channel": "UCIuKoa1AIiLTiXo0v69gTRg",
+  "uploads": "UUIuKoa1AIiLTiXo0v69gTRg",
+  "yt_avatar": "https://yt3.googleusercontent.com/nKTe_p_EkcLHXT6cI32_6J0m4JZGXGnG5sniU4WVVlTLd37jcZzK8uDu7dZWfJuhmu8Z2XlUIw=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false
+ },
+ {
+  "id": "truth-after-dark",
+  "name": "The Truth After Dark",
+  "hosts": [
+   {
+    "name": "Paul Pierce",
+    "nba": true
+   },
+   {
+    "name": "Azar Farideh",
+    "nba": false
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-10-31",
+  "network": "iHeartPodcasts / Shay Shay Media",
+  "youtube": "https://www.youtube.com/@TheTruthAfterDark",
+  "apple": "https://podcasts.apple.com/us/podcast/the-truth-after-dark/id1811936515",
+  "spotify": "https://open.spotify.com/show/3ieihtRpt4NMHUqSqHaXV6",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b6/af/c4/b6afc44f-1fb0-cea8-151e-086b19c2cb50/mza_11808638939897597746.jpg/600x600bb.jpg",
+  "notes": "Relationships and culture show, not a basketball show.",
+  "yt_channel": "UCA0UoYTCtreZRrtmwoi1eRg",
+  "uploads": "UUA0UoYTCtreZRrtmwoi1eRg",
+  "yt_avatar": "https://yt3.googleusercontent.com/rX4UHsnSclL6CdQntSan-wFcog76avsKJ-qcrmMGwyhh6zFGWufdiVyEoKH3ziT3Srv75lsO=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "every": 5,
+   "last": "2026-10-31T03:23:04-04:00",
+   "h": 10,
+   "m": 30,
+   "n": 12
+  }
+ },
+ {
+  "id": "shump-street",
+  "name": "Shump Street Podcast",
+  "hosts": [
+   {
+    "name": "Iman Shumpert",
+    "nba": true
+   },
+   {
+    "name": "Ahrii Shumpert",
+    "nba": false
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-11-04",
+  "network": "Independent",
+  "youtube": "https://www.youtube.com/@shumpstreetpod",
+  "apple": "https://podcasts.apple.com/us/podcast/shump-street-podcast/id1852559233",
+  "spotify": "https://open.spotify.com/show/1lXjLtVEJwSP9nVdobzGcx",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9c/a5/ce/9ca5ced7-65c4-3e36-1af8-d67c53c72c47/mza_13700804531277693074.png/600x600bb.jpg",
+  "notes": "Season 2. Shumpert is also in the new Gil's Arena cast. His older 'Iman Amongst Men' (UNINTERRUPTED) ended Oct 2024.",
+  "yt_channel": "UCF2-UNMBDl0QgdXf_WgPxLA",
+  "uploads": "UUF2-UNMBDl0QgdXf_WgPxLA",
+  "yt_avatar": "https://yt3.googleusercontent.com/1LYHxO_5oJls-fi2QKPiorqIs0FX5HnDc28mXnGgxpucPAuzC6DZQmdQBCe22rCAdrTJv6NITS0=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    1
+   ],
+   "h": 14,
+   "m": 30,
+   "n": 8,
+   "since": "2026-09-16"
+  }
+ },
+ {
+  "id": "all-nba-podcast",
+  "name": "The ALL NBA Podcast",
+  "hosts": [
+   {
+    "name": "Tim Legler",
+    "nba": true
+   },
+   {
+    "name": "Adam Mares",
+    "nba": false
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-11-02",
+  "network": "ALLCITY Network",
+  "youtube": "https://www.youtube.com/@ALLCITY_NBA",
+  "apple": "https://podcasts.apple.com/us/podcast/the-all-nba-podcast/id1714331000",
+  "spotify": "https://open.spotify.com/show/1xzK0InL30nEm75Egi7fLQ",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/d0/25/e0/d025e07e-748c-d91b-036a-52935457b65b/mza_5238721056327541991.jpeg/600x600bb.jpg",
+  "notes": "Legler is an ex-NBA player and ESPN analyst. Analysis-driven, so close to the media group.",
+  "yt_channel": "UCCbCjMq1m6Kjok4OGuO7CSQ",
+  "uploads": "UUCbCjMq1m6Kjok4OGuO7CSQ",
+  "yt_avatar": "https://yt3.googleusercontent.com/bG8JatfYbpcxa9KMInj4_T6nDUOA_0_zIVEOGyBzrsygnNBYqVwDYDk85XxCjpu7XOx66IlSUWg=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    0,
+    2,
+    3
+   ],
+   "h": 13,
+   "m": 45,
+   "n": 12,
+   "since": "2026-10-06"
+  }
+ },
+ {
+  "id": "par-3-podcast",
+  "name": "Par 3 Podcast with J.R. Smith & Stephen Malbon",
+  "hosts": [
+   {
+    "name": "J.R. Smith",
+    "nba": true
+   },
+   {
+    "name": "Stephen Malbon",
+    "nba": false
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": "2026-09-25",
+  "network": "DBPodcasts",
+  "youtube": "https://www.youtube.com/@par3podcast",
+  "apple": "https://podcasts.apple.com/us/podcast/par-3-podcast-with-j-r-smith-stephen-malbon/id1665308291",
+  "spotify": "https://open.spotify.com/show/4GrW0PB4WKdtT1DOaXR9d0",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f7/7f/7a/f77f7a13-fcdb-e467-9e47-71da061b1735/mza_17650146161801850233.jpg/600x600bb.jpg",
+  "notes": "Golf show, not basketball. Last episode 25 Sep 2026.",
+  "yt_channel": "UCZ8PBbrxj5qrnGDuA4eIE8Q",
+  "uploads": "UUZ8PBbrxj5qrnGDuA4eIE8Q",
+  "yt_avatar": "https://yt3.googleusercontent.com/jpiZG5y2mJwM6asIi0atc06I7YaiDGv2YAKKBP1D_s9iFRT7I_DK2cZOoB_SGYRjL3SHv8CJ=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "every": 9,
+   "last": "2026-09-25T16:28:22-04:00",
+   "h": 16,
+   "m": 30,
+   "n": 4
+  }
+ },
+ {
+  "id": "unguarded-fvv",
+  "name": "Unguarded by Fred VanVleet",
+  "hosts": [
+   {
+    "name": "Fred VanVleet",
+    "nba": true
+   },
+   {
+    "name": "Marquez Beeks",
+    "nba": false
+   }
+  ],
+  "kind": "players",
+  "status": "hiatus",
+  "last_episode": "2026-06-26",
+  "network": "Independent",
+  "youtube": "https://www.youtube.com/@FVVTV815",
+  "apple": "https://podcasts.apple.com/us/podcast/unguarded-by-fred-vanvleet/id1860990991",
+  "spotify": null,
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/42/9e/91/429e9181-b967-4b0d-324e-b83bbf128fb8/mza_11140674549421536002.jpg/600x600bb.jpg",
+  "notes": "Hosted by a current player (Rockets). The feed's newest item is 26 Jun 2026, and nothing has come out since the season started. Spotify not checked.",
+  "yt_channel": "UCDO3XAwii1n-i_mTeVw3evA",
+  "uploads": "UUDO3XAwii1n-i_mTeVw3evA",
+  "yt_avatar": "https://yt3.googleusercontent.com/uLGN_dfNq3wnCLmvAY_8k9AnoxxP9UXbk5okJAYV5Y6brvOva9lYjvD6DQTAb0NwbEFKj-LhSw=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false
+ },
+ {
+  "id": "off-guard-austin-rivers",
+  "name": "Off Guard with Austin Rivers",
+  "hosts": [
+   {
+    "name": "Austin Rivers",
+    "nba": true
+   },
+   {
+    "name": "Pausha Haghighi",
+    "nba": false
+   }
+  ],
+  "kind": "players",
+  "status": "hiatus",
+  "last_episode": "2026-01-16",
+  "network": "The Ringer (episodes also ran in the Ringer NBA Show feed)",
+  "youtube": null,
+  "apple": "https://podcasts.apple.com/us/podcast/off-guard-with-austin-rivers/id1711438444",
+  "spotify": "https://open.spotify.com/show/6YW3eqZHVe1Dah93M49HrS",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/57/69/69/576969eb-3c75-3a1c-c546-18e04dd00327/mza_2974629001621182027.jpg/600x600bb.jpg",
+  "notes": "No episode since 16 Jan 2026. No dedicated YouTube channel found; @OFFGUARD is unrelated. Rivers's older 'Go Off with Austin Rivers' (UNINTERRUPTED) ended in 2021.",
+  "yt_channel": null,
+  "uploads": null,
+  "yt_avatar": null,
+  "shared_channel": false
+ },
+ {
+  "id": "from-the-point-trae-young",
+  "name": "From the Point by Trae Young",
+  "hosts": [
+   {
+    "name": "Trae Young",
+    "nba": true
+   }
+  ],
+  "kind": "players",
+  "status": "hiatus",
+  "last_episode": "2025-09-16",
+  "network": "Independent",
+  "youtube": null,
+  "apple": "https://podcasts.apple.com/us/podcast/from-the-point-by-trae-young/id1690657142",
+  "spotify": "https://open.spotify.com/show/3XxNRZSa0uPXxwyBmGxJ2W",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/f6/2c/ab/f62cab43-714d-0ced-6022-8f1885855686/mza_2038225102044317867.jpg/600x600bb.jpg",
+  "notes": "Hosted by a current player. No episode since 16 Sep 2025. Episodes went up on Young's personal YouTube (@traeyoung), which is not a dedicated show channel, so it is left null.",
+  "yt_channel": null,
+  "uploads": null,
+  "yt_avatar": null,
+  "shared_channel": false
+ },
+ {
+  "id": "inside-the-nba",
+  "name": "Inside the NBA",
+  "hosts": [
+   {
+    "name": "Ernie Johnson",
+    "nba": false
+   },
+   {
+    "name": "Charles Barkley",
+    "nba": true
+   },
+   {
+    "name": "Shaquille O'Neal",
+    "nba": true
+   },
+   {
+    "name": "Kenny Smith",
+    "nba": true
+   }
+  ],
+  "kind": "players",
+  "status": "active",
+  "last_episode": null,
+  "network": "ESPN / ABC (produced by TNT Sports)",
+  "youtube": null,
+  "apple": null,
+  "spotify": null,
+  "art": null,
+  "notes": "TV studio show, not a podcast. 25 scheduled shows in 2026-27, starting 21 Oct 2026. Johnson says this is his final season, and Barkley has tied his own exit to Johnson's. No dedicated YouTube channel; clips post on @nbaonespn. Kenny Smith has no podcast of his own (the Apple 'Kenny Smith' shows are different people).",
+  "yt_channel": null,
+  "uploads": null,
+  "yt_avatar": null,
+  "shared_channel": false
+ },
+ {
+  "id": "ringer-nba-show",
+  "name": "The Ringer NBA Show",
+  "hosts": [
+   {
+    "name": "Justin Verrier",
+    "nba": false
+   },
+   {
+    "name": "Rob Mahoney",
+    "nba": false
+   },
+   {
+    "name": "J. Kyle Mann",
+    "nba": false
+   },
+   {
+    "name": "Logan Murdock",
+    "nba": false
+   },
+   {
+    "name": "Raja Bell",
+    "nba": true
+   },
+   {
+    "name": "Howard Beck",
+    "nba": false
+   }
+  ],
+  "kind": "media",
+  "status": "active",
+  "last_episode": "2026-11-04",
+  "network": "The Ringer",
+  "youtube": "https://www.youtube.com/@TheRingerNBA",
+  "apple": "https://podcasts.apple.com/us/podcast/the-ringer-nba-show/id1109271715",
+  "spotify": "https://open.spotify.com/show/5jUeKBONOmKJivqrRoIDJn",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/60/85/51/60855175-bb61-7962-6070-1f9c92db4fdc/mza_2116895927611601754.jpg/600x600bb.jpg",
+  "notes": "Umbrella feed: 'Group Chat' plus 'Real Ones' with ex-player Raja Bell. @TheRingerNBA is the shared Ringer NBA channel.",
+  "yt_channel": "UCT83YP07yVuaH9J19YABhlw",
+  "uploads": "UUT83YP07yVuaH9J19YABhlw",
+  "yt_avatar": "https://yt3.googleusercontent.com/2BjR4yU48ZUaBwNFhB3SEzJv5qJn3WY4dorwurwqmoZCgulgfQUCBVtqjMOWSK_zTLxAXV2OAg=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    0,
+    3
+   ],
+   "h": 18,
+   "m": 15,
+   "n": 24,
+   "since": "2026-08-27"
+  }
+ },
+ {
+  "id": "zach-lowe-show",
+  "name": "The Zach Lowe Show",
+  "hosts": [
+   {
+    "name": "Zach Lowe",
+    "nba": false
+   }
+  ],
+  "kind": "media",
+  "status": "active",
+  "last_episode": "2026-11-02",
+  "network": "The Ringer",
+  "youtube": "https://www.youtube.com/@TheZachLoweShow",
+  "apple": "https://podcasts.apple.com/us/podcast/the-zach-lowe-show/id1805478723",
+  "spotify": "https://open.spotify.com/show/7odspoIkzPJSTsiwffW20f",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ad/51/bb/ad51bb95-3671-3cad-39c1-01253aed7025/mza_6538243094298368173.jpg/600x600bb.jpg",
+  "notes": "Successor to ESPN's The Lowe Post (ended Sep 2024).",
+  "yt_channel": "UCS5fdgvuA-fCPZQsk0unKnw",
+  "uploads": "UUS5fdgvuA-fCPZQsk0unKnw",
+  "yt_avatar": "https://yt3.googleusercontent.com/S2VRmHTmXwU_xXinJrhfufArO1gLzB6yarrnencCA4yyD-gkjULCoAYpxd_jrwfnkxDJFgczYg=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    0,
+    3
+   ],
+   "h": 13,
+   "m": 45,
+   "n": 20,
+   "since": "2026-08-26"
+  }
+ },
+ {
+  "id": "the-mismatch",
+  "name": "The Mismatch",
+  "hosts": [
+   {
+    "name": "Chris Vernon",
+    "nba": false
+   },
+   {
+    "name": "David Jacoby",
+    "nba": false
+   }
+  ],
+  "kind": "media",
+  "status": "active",
+  "last_episode": "2026-11-03",
+  "network": "The Ringer",
+  "youtube": "https://www.youtube.com/@TheRingerNBA",
+  "apple": "https://podcasts.apple.com/us/podcast/the-mismatch/id1317853625",
+  "spotify": "https://open.spotify.com/show/17GacVP62XZmK5FuOLUpd1",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/d4/f4/a9/d4f4a990-c580-5b2d-cb16-5bdcb9e5db1d/mza_17017081168284871977.jpg/600x600bb.jpg",
+  "notes": "Kevin O'Connor left for Yahoo; Jacoby now co-hosts. No dedicated YouTube channel, so the link is the shared Ringer NBA channel.",
+  "yt_channel": "UCT83YP07yVuaH9J19YABhlw",
+  "uploads": "UUT83YP07yVuaH9J19YABhlw",
+  "yt_avatar": "https://yt3.googleusercontent.com/2BjR4yU48ZUaBwNFhB3SEzJv5qJn3WY4dorwurwqmoZCgulgfQUCBVtqjMOWSK_zTLxAXV2OAg=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": true,
+  "sched": {
+   "days": [
+    1
+   ],
+   "h": 14,
+   "m": 30,
+   "n": 11,
+   "since": "2026-09-08"
+  }
+ },
+ {
+  "id": "bill-simmons-podcast",
+  "name": "The Bill Simmons Podcast",
+  "hosts": [
+   {
+    "name": "Bill Simmons",
+    "nba": false
+   }
+  ],
+  "kind": "media",
+  "status": "active",
+  "last_episode": "2026-11-03",
+  "network": "The Ringer",
+  "youtube": "https://www.youtube.com/@BillSimmons",
+  "apple": "https://podcasts.apple.com/us/podcast/the-bill-simmons-podcast/id1043699613",
+  "spotify": "https://open.spotify.com/show/07SjDmKb9iliEzpNcN2xGD",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/cc/80/7a/cc807ada-eefc-d962-fb19-514a729249ce/mza_4622982796810028676.jpg/600x600bb.jpg",
+  "notes": "General sports, but NBA-heavy.",
+  "yt_channel": "UCP032AGFh2KzzIUGylB9BjA",
+  "uploads": "UUP032AGFh2KzzIUGylB9BjA",
+  "yt_avatar": "https://yt3.googleusercontent.com/YQ_P5XFOaRwhB-2M1CPN18w9gZsAl2Rw6aGxKr4wlbLWBa2Z70bzNAW0PJUV4hG7kE241WOpV-E=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "h": 3,
+   "m": 45,
+   "n": 33,
+   "since": "2026-08-25"
+  }
+ },
+ {
+  "id": "hoop-collective",
+  "name": "Brian Windhorst & The Hoop Collective",
+  "hosts": [
+   {
+    "name": "Brian Windhorst",
+    "nba": false
+   }
+  ],
+  "kind": "media",
+  "status": "active",
+  "last_episode": "2026-11-04",
+  "network": "ESPN / Omaha Productions",
+  "youtube": null,
+  "apple": "https://podcasts.apple.com/us/podcast/brian-windhorst-the-hoop-collective/id293376147",
+  "spotify": "https://open.spotify.com/show/4mOLvZqMud0JromeBgLpIh",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/77/4d/59/774d5976-9b7c-5944-7788-87602f854d03/mza_16658679466634936608.jpg/600x600bb.jpg",
+  "notes": "No dedicated YouTube channel; episodes post on the shared @nbaonespn channel. Jalen & Jacoby (ESPN) ended Dec 2024.",
+  "yt_channel": null,
+  "uploads": null,
+  "yt_avatar": null,
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    1,
+    2,
+    4
+   ],
+   "h": 5,
+   "m": 30,
+   "n": 26,
+   "since": "2026-08-28"
+  }
+ },
+ {
+  "id": "duncd-on",
+  "name": "Dunc'd On Basketball NBA Podcast",
+  "hosts": [
+   {
+    "name": "Nate Duncan",
+    "nba": false
+   },
+   {
+    "name": "Danny Leroux",
+    "nba": false
+   }
+  ],
+  "kind": "media",
+  "status": "active",
+  "last_episode": "2026-11-04",
+  "network": "Independent",
+  "youtube": "https://www.youtube.com/@NateDuncan",
+  "apple": "https://podcasts.apple.com/us/podcast/duncd-on-basketball-nba-podcast/id986901174",
+  "spotify": "https://open.spotify.com/show/7rPj9HV9s5gwPnyPIruxKU",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/46/b3/52/46b35251-b6e3-3203-8796-da3d38545842/mza_1717052522240190702.jpg/600x600bb.jpg",
+  "notes": "Sister show: Hollinger & Duncan NBA Show.",
+  "yt_channel": "UC_fs6bgkAF9UgWNmJCvl8Pw",
+  "uploads": "UU_fs6bgkAF9UgWNmJCvl8Pw",
+  "yt_avatar": "https://yt3.googleusercontent.com/oHFnaJo2XNQXgCXeS7cimsVAzs_ez4ZRS_RjRR0msLFKoXqnLdbb5PN2NUIZrSV9yo7Ng_3OHA=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    0
+   ],
+   "h": 2,
+   "m": 0,
+   "n": 24,
+   "since": "2026-08-26"
+  }
+ },
+ {
+  "id": "no-dunks",
+  "name": "No Dunks",
+  "hosts": [
+   {
+    "name": "J.E. Skeets",
+    "nba": false
+   },
+   {
+    "name": "Tas Melas",
+    "nba": false
+   },
+   {
+    "name": "Trey Kerby",
+    "nba": false
+   },
+   {
+    "name": "Jason Doyle",
+    "nba": false
+   }
+  ],
+  "kind": "media",
+  "status": "active",
+  "last_episode": "2026-11-04",
+  "network": "iHeartPodcasts",
+  "youtube": "https://www.youtube.com/@NoDunksInc",
+  "apple": "https://podcasts.apple.com/us/podcast/no-dunks/id1468409996",
+  "spotify": "https://open.spotify.com/show/08YpVBgkwNP5NotVbYJoGm",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e8/27/1a/e8271acc-6c0f-6e7c-12f8-6135f959aae4/mza_4827591427701478941.jpg/600x600bb.jpg",
+  "notes": "Former 'The Starters' crew.",
+  "yt_channel": "UCi6Nwwk1pAp7gYwe3is7Y0g",
+  "uploads": "UUi6Nwwk1pAp7gYwe3is7Y0g",
+  "yt_avatar": "https://yt3.googleusercontent.com/tiapnH3GahK7zpfWSAs32CpbkDW1YL7XVWSbiQmVG401H-lWs9ZXf7-5ff6PYmAKX93V6I4vpw=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "h": 11,
+   "m": 45,
+   "n": 37,
+   "since": "2026-08-27"
+  }
+ },
+ {
+  "id": "thinking-basketball",
+  "name": "Thinking Basketball",
+  "hosts": [
+   {
+    "name": "Ben Taylor",
+    "nba": false
+   },
+   {
+    "name": "Cody Houdek",
+    "nba": false
+   }
+  ],
+  "kind": "media",
+  "status": "active",
+  "last_episode": "2026-11-04",
+  "network": "Independent",
+  "youtube": "https://www.youtube.com/@ThinkingBasketball",
+  "apple": "https://podcasts.apple.com/us/podcast/thinking-basketball/id1428290303",
+  "spotify": "https://open.spotify.com/show/12kpkAvUj6LGxzViDIH0qH",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/7b/8c/78/7b8c78fc-d5ab-f237-2c5d-c180ede1cb65/mza_12210554677507932511.jpeg/600x600bb.jpg",
+  "notes": null,
+  "yt_channel": "UC3HPbvB6f58X_7SMIp6OPYw",
+  "uploads": "UU3HPbvB6f58X_7SMIp6OPYw",
+  "yt_avatar": "https://yt3.googleusercontent.com/kj2S_1LNr9Bu0ijEKRCfcaVlHR0pw974DrSwtf106MMmPuPu4CjgwCca_wogjKITXjbHoEqu=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    1
+   ],
+   "h": 20,
+   "m": 30,
+   "n": 11,
+   "since": "2026-09-10"
+  }
+ },
+ {
+  "id": "locked-on-nba",
+  "name": "Locked On NBA",
+  "hosts": [
+   {
+    "name": "Matt Moore",
+    "nba": false
+   },
+   {
+    "name": "Haize",
+    "nba": false
+   },
+   {
+    "name": "Wes Goldberg",
+    "nba": false
+   }
+  ],
+  "kind": "media",
+  "status": "active",
+  "last_episode": "2026-11-04",
+  "network": "Locked On Podcast Network",
+  "youtube": "https://www.youtube.com/@LockedOnNBA",
+  "apple": "https://podcasts.apple.com/us/podcast/locked-on-nba-daily-podcast-on-the-national/id1076474471",
+  "spotify": "https://open.spotify.com/show/4WnLuqG3N40aauvFxKSABb",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/88/11/3f/88113fae-01b8-c8a7-88f5-1ed36c950807/mza_9318026273680536836.jpg/600x600bb.jpg",
+  "notes": "Rotating hosts.",
+  "yt_channel": "UCZkd1SsoIdSY-8FEvvwRyEw",
+  "uploads": "UUZkd1SsoIdSY-8FEvvwRyEw",
+  "yt_avatar": "https://yt3.googleusercontent.com/XtOYINuph81oQJPNvebBFZGR-_hpsDSPyQRPWv8Vw_P5S1SdYzTjh3Lql-t3Qcseu86Ui_1BxJ4=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "h": 2,
+   "m": 15,
+   "n": 22,
+   "since": "2026-10-13"
+  }
+ },
+ {
+  "id": "athletic-nba-daily",
+  "name": "The Athletic NBA Daily",
+  "hosts": [
+   {
+    "name": "Dave DuFour",
+    "nba": false
+   },
+   {
+    "name": "Zena Keita",
+    "nba": false
+   },
+   {
+    "name": "Esfandiar Baraheni",
+    "nba": false
+   }
+  ],
+  "kind": "media",
+  "status": "active",
+  "last_episode": "2026-11-04",
+  "network": "The Athletic",
+  "youtube": "https://www.youtube.com/@TheAthleticNBADaily",
+  "apple": "https://podcasts.apple.com/us/podcast/the-athletic-nba-daily/id1358187061",
+  "spotify": "https://open.spotify.com/show/7hVMyKCBLJ6uqIKcvKuz88",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/d2/ea/bd/d2eabd0a-44ce-40a6-ff5f-a87da2749d80/mza_17739087678471849143.jpeg/600x600bb.jpg",
+  "notes": null,
+  "yt_channel": "UCtr-CNBa2RIdMJetS1hxJ2g",
+  "uploads": "UUtr-CNBa2RIdMJetS1hxJ2g",
+  "yt_avatar": "https://yt3.googleusercontent.com/7O9o4A9WIyc7HGWMRZLigy7zCgT3LbzaiS9vXKGZ_WWLRgY142Tswhbgmg8yn58sxqA7VfRmStI=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": false,
+  "sched": {
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "h": 6,
+   "m": 0,
+   "n": 30,
+   "since": "2026-10-01"
+  }
+ },
+ {
+  "id": "kevin-oconnor-show",
+  "name": "The Kevin O'Connor Show",
+  "hosts": [
+   {
+    "name": "Kevin O'Connor",
+    "nba": false
+   }
+  ],
+  "kind": "media",
+  "status": "active",
+  "last_episode": "2026-11-02",
+  "network": "Yahoo Sports",
+  "youtube": "https://www.youtube.com/@YahooNBA",
+  "apple": "https://podcasts.apple.com/us/podcast/the-kevin-oconnor-show/id1769225582",
+  "spotify": "https://open.spotify.com/show/6Phxh0Ph8yzn7pyuspWWzq",
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ac/2d/17/ac2d1701-0469-a977-d449-312c3400c64d/mza_13057748538648449720.jpeg/600x600bb.jpg",
+  "notes": "No dedicated YouTube channel; the link is the shared Yahoo NBA channel.",
+  "yt_channel": "UCOzyFLxqAaCzQ3VRez-s9ng",
+  "uploads": "UUOzyFLxqAaCzQ3VRez-s9ng",
+  "yt_avatar": "https://yt3.googleusercontent.com/TionidVEdifn2Jsqo2l5ir74N8IMdmeMpEEg1nTuf-hfmLwjtjzS6c2wRXc0YHo3o2c6oxvkuiw=s900-c-k-c0x00ffffff-no-rj",
+  "shared_channel": true,
+  "sched": {
+   "days": [
+    0,
+    3
+   ],
+   "h": 14,
+   "m": 0,
+   "n": 23,
+   "since": "2026-08-27"
+  }
+ }
+]

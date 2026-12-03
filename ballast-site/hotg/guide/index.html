@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>HOTG system · Admit one</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Graduate&family=Doto:wght@600;800;900&family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+ --paper:#F3ECDC;--card:#ECE3CD;--ink:#17140F;--soft:#6E6555;--rule:#D8CDB4;
+ /* court stock: sampled from playground courts seen from above */
+ --c-blue:#2C63B3;--c-navy:#1C3F86;--c-sky:#5DB4E2;--c-green:#2F8A57;--c-lime:#B9C53A;--c-sand:#D8B27A;--c-red:#D0453A;--c-pink:#E88FB2;--c-orange:#EE8237;--c-gold:#F2C230;
+ /* ticket-printer ink */
+ --print:#2A2622;--serial:#C8202A;
+ --stamp:"Graduate",Georgia,serif;--dot:"Doto",ui-monospace,monospace;--sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+body{font-size:16px;line-height:1.45}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1.5px solid var(--ink);font:500 12px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.top b{font-family:var(--stamp);font-weight:400;letter-spacing:.02em;font-size:15px;text-transform:none}
+section{padding:72px 0;border-bottom:1.5px solid var(--rule)}
+.k{font:800 13px var(--dot);letter-spacing:.08em;text-transform:uppercase;color:var(--serial);display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.k span{color:var(--soft)}
+h1,h2{font-family:var(--sans);font-stretch:62%;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.86;margin:0}
+h1{font-size:clamp(64px,12vw,168px)}h2{font-size:clamp(44px,7vw,96px)}
+.lede{max-width:60ch;font-size:18px;color:#3a352c;margin:18px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.note{font-size:14.5px;color:var(--soft);max-width:52ch}
+.note b{color:var(--ink)}
+.rules{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;counter-reset:r}
+.rules li{counter-increment:r;display:grid;grid-template-columns:44px 1fr;gap:10px;font-size:15.5px;padding-top:10px;border-top:1px solid var(--rule)}
+.rules li:before{content:counter(r,decimal-leading-zero);font:800 15px var(--dot);color:var(--serial)}
+
+/* ---------- the ticket ---------- */
+.tk{--stock:var(--paper);--edge:var(--c-red);position:relative;width:300px;background:var(--edge);padding:12px;border-radius:4px;color:var(--print);
+ box-shadow:0 1px 0 rgba(0,0,0,.08),0 18px 40px -18px rgba(23,20,15,.45);
+ -webkit-mask:radial-gradient(circle 7px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+ mask:radial-gradient(circle 7px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.tk .pn{background:var(--stock);position:relative}
+.tk .pn+.pn{margin-top:10px}
+.tk .pn+.pn:before{content:'';position:absolute;left:-12px;right:-12px;top:-6px;border-top:2px dotted rgba(255,255,255,.75)}
+.prt{font:800 17px/1.1 var(--dot);letter-spacing:.06em;padding:10px 12px 8px;text-transform:uppercase}
+.prt .r{display:flex;justify-content:space-between}
+.lab{display:flex;justify-content:space-between;font:600 9.5px var(--sans);font-stretch:80%;letter-spacing:.06em;padding:0 12px 8px;text-transform:uppercase}
+.tk .mid{padding:14px 12px 12px;text-align:center}
+.tk .hotg{font-family:var(--stamp);font-size:58px;line-height:.85;letter-spacing:-.01em;color:var(--edge)}
+.tk .sub{font:700 10.5px var(--sans);letter-spacing:.28em;text-transform:uppercase;margin-top:6px}
+.tk .ev{font-family:var(--sans);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:34px;line-height:.9;margin-top:12px}
+.tk .ev small{display:block;font:500 13px var(--sans);font-stretch:100%;text-transform:none;letter-spacing:0;margin-top:5px;color:#4a443a}
+.tk .ser{position:absolute;right:10px;top:8px;font:800 11px var(--dot);color:var(--serial);letter-spacing:.06em}
+.tk .win{margin:12px auto 0;position:relative;aspect-ratio:16/10;overflow:hidden;background:#222}
+.tk .win img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.05) saturate(.9)}
+.punch{position:absolute;width:46px;height:46px;border-radius:50%;background:var(--edge);right:-8px;bottom:-8px;display:grid;place-items:center;transform:rotate(-14deg)}
+.punch i{width:30px;height:24px;background:var(--stock);-webkit-mask:url(rose.png) center/contain no-repeat;mask:url(rose.png) center/contain no-repeat}
+.bar{height:26px;margin:8px 12px 10px;background:repeating-linear-gradient(90deg,var(--print) 0 2px,transparent 2px 4px,var(--print) 4px 5px,transparent 5px 8px,var(--print) 8px 11px,transparent 11px 12px)}
+.ticketrow{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start;margin-top:34px}
+.ticketrow .tk{width:236px;padding:10px}.ticketrow .tk .hotg{font-size:44px}.ticketrow .tk .ev{font-size:26px}.ticketrow .prt{font-size:14px}
+.anat{position:relative;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.callouts{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.callouts li{display:grid;grid-template-columns:30px 1fr;gap:10px;font-size:15px}
+.callouts li>b{font:800 14px var(--dot);color:#fff;background:var(--serial);height:24px;width:24px;border-radius:12px;display:grid;place-items:center}.callouts li span b{font:700 15px var(--sans)}
+
+/* ---------- courts ---------- */
+.courts{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;background:#8f8a80;padding:6px;margin-top:34px}
+.courts svg{display:block;width:100%;height:auto}
+.cap{font:800 11px var(--dot);text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin-top:10px}
+
+/* ---------- moments ---------- */
+.crops{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:34px}
+.crop{position:relative}
+.crop .fr{position:relative;overflow:hidden;background:#111}
+.crop img{width:100%;height:100%;object-fit:cover;display:block}
+.key .fr{aspect-ratio:4.88/5.79;background:var(--c-red)}.key .fr img{height:62%;margin-top:28%}
+.circ .fr{aspect-ratio:1;border-radius:50%}
+.arc .fr{aspect-ratio:1.5;border-radius:50% 50% 0 0/100% 100% 0 0}
+.lane .fr{aspect-ratio:1/1.6;background:var(--c-blue)}.lane .fr img{height:50%;margin-top:50%}
+.crop figcaption{display:flex;justify-content:space-between;font:800 12px var(--dot);text-transform:uppercase;margin-top:8px}
+.crop figcaption span{color:var(--soft)}
+.det{position:absolute;border:2px solid var(--serial)}
+.det:after{content:attr(data-l);position:absolute;left:-2px;top:-17px;background:var(--serial);color:#fff;font:800 10px var(--dot);padding:1px 4px;white-space:nowrap}
+
+/* ---------- index ---------- */
+.idx{display:grid;grid-template-columns:repeat(20,1fr);gap:0;margin-top:34px;border-top:1.5px solid var(--ink)}
+.idx div{position:relative;aspect-ratio:1;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:4px 5px;font:800 clamp(9px,1.05vw,13px) var(--dot)}
+.idx div.m{color:#fff}
+.idx div.m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.idx div.m{z-index:0;overflow:hidden}
+.idx div.c{color:var(--ink)}
+
+/* ---------- flash stage ---------- */
+.stagewrap{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
+.stage{position:relative;width:min(340px,82vw);aspect-ratio:9/16;background:var(--ink);overflow:hidden;border-radius:18px;box-shadow:0 30px 60px -25px rgba(0,0,0,.6)}
+.stage>*{position:absolute;inset:0;opacity:0}
+.stage>.on{opacity:1}
+.stage .s-t{display:grid;place-items:center;background:var(--sb,var(--c-blue))}
+.stage .s-t .tk{transform:scale(.92)}
+.stage .s-c{background:var(--sb)}
+.stage .s-c svg{width:100%;height:100%}
+.stage .s-m{background:var(--sb,#000)}
+.stage .s-m .fr{position:absolute;left:6%;right:6%;top:22%;aspect-ratio:16/9;overflow:hidden;background:#111}
+.stage .s-m img{width:100%;height:100%;object-fit:cover}
+.stage .s-m .no{position:absolute;left:8%;bottom:9%;color:#fff;font:900 76px/0.85 var(--sans);font-stretch:62%;letter-spacing:-.01em}
+.stage .s-m .no small{display:block;font:800 13px var(--dot);letter-spacing:.06em;color:var(--c-gold);margin-top:10px;text-transform:uppercase}
+.stage .flash{background:#fff;z-index:5}
+.beats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.beats div{border-top:3px solid var(--ink);padding-top:8px;font-size:14px}
+.beats b{display:block;font:800 13px var(--dot);text-transform:uppercase;color:var(--serial)}
+
+/* ---------- specs ---------- */
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:26px}
+.sw div{aspect-ratio:1.35;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font:800 11px var(--dot);text-transform:uppercase;color:#fff}
+.sw div.l{color:var(--ink)}
+.type{display:grid;gap:26px;margin-top:26px}
+.type div{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:baseline;border-top:1px solid var(--rule);padding-top:14px}
+.type .tn{font:800 12px var(--dot);text-transform:uppercase;color:var(--soft)}
+.foot{padding:40px 0 70px;font:800 12px var(--dot);text-transform:uppercase;color:var(--soft);display:flex;justify-content:space-between}
+@media (max-width:860px){
+ .ticketrow .prt{font-size:12px;padding:8px 8px 6px}.ticketrow .tk .ev{font-size:22px}
+ .two,.anat,.stagewrap{grid-template-columns:1fr;gap:30px}
+ .courts{grid-template-columns:repeat(3,1fr)}
+ .crops{grid-template-columns:repeat(2,1fr)}
+ .idx{grid-template-columns:repeat(10,1fr)}
+ .sw{grid-template-columns:repeat(3,1fr)}
+ .type div{grid-template-columns:1fr;gap:6px}
+ .ticketrow{gap:16px}.ticketrow .tk{width:calc(50% - 8px)}
+ .ticketrow .tk .hotg{font-size:34px}
+ section{padding:52px 0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><b>History of the Game</b><span>Brand system · draft 01 · Nov 2026</span></div>
+
+ <!-- 00 cover -->
+ <section>
+  <div class="two">
+   <div>
+    <div class="k">No. 0000 <span>Admit one</span></div>
+    <h1>Admit<br>one.</h1>
+    <p class="lede">HOTG is built from three things every fan already knows by heart: the ticket in your pocket, the court you grew up on, and the moment you can't stop replaying. The system flashes between them.</p>
+    <ul class="rules">
+     <li>The ticket is the container. Every card, post, page and tag is printed on one.</li>
+     <li>The court is the colour. Every ticket's stock is a court, read from above.</li>
+     <li>The moment is the crop. Real footage, cut to the shapes painted on the floor.</li>
+     <li>The number is the index. Every moment has one, forever, like a seat.</li>
+     <li>The rose is the punch. Giving a player his flowers punches your ticket.</li>
+    </ul>
+   </div>
+   <div style="display:grid;place-items:center">
+    <div class="tk" id="hero" style="--edge:var(--c-red)">
+     <div class="pn"><div class="prt"><div class="r"><span>Enter gate 5</span><span>Lmez</span></div><div class="r"><span>11</span><span>N</span><span>D</span><span>14</span></div></div><div class="lab"><span>Aisle</span><span>Section</span><span>Row</span><span>Seat</span></div></div>
+     <div class="pn mid"><span class="ser" data-n="Over Kirilenko, NBA TV cut"></span><div class="hotg">HOTG</div><div class="sub">History of the Game</div>
+      <div class="win"><img data-t="Over Kirilenko, NBA TV cut" alt=""></div>
+      <div class="ev">Over the top<small>Game 3 · vs Utah · May 11, 2007</small></div></div>
+     <div class="pn"><div class="prt"><div class="r"><span>Admit one</span><span>Roses 1,204</span></div></div><div class="bar"></div><div class="punch"><i></i></div></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 01 flash -->
+ <section>
+  <div class="k">01 <span>The flash</span></div>
+  <div class="stagewrap">
+   <div class="stage" id="stage"></div>
+   <div>
+    <h2>Ticket. Court.<br>Moment.</h2>
+    <p class="lede">Every short, story and page change opens the same way: three hard cuts with a single white frame between them. The ticket says when and where. The court says whose house. The moment is the reason you were there.</p>
+    <div class="beats"><div><b>Beat 1 · 0.6s</b>The ticket. Stock colour, seat, date, number.</div><div><b>Beat 2 · 0.4s</b>The same colour as a court, from the rafters.</div><div><b>Beat 3 · hold</b>The moment, cropped to the key, with its number.</div></div>
+    <p class="note" style="margin-top:22px"><b>Why it works:</b> it is a loop people already have in their heads. Ticket in hand, look down at the floor, then the play happens. It costs nothing to make per clip: the ticket and court are templates, and only the moment changes.</p>
+   </div>
+  </div>
+ </section>
+
+ <!-- 02 ticket -->
+ <section>
+  <div class="k">02 <span>The ticket</span></div>
+  <div class="anat">
+   <div class="tk" style="--edge:var(--c-blue)">
+    <div class="pn"><div class="prt"><div class="r"><span>Enter gate 3</span><span>$ Roses</span></div><div class="r"><span>02</span><span>210</span><span>H</span><span>08</span></div></div><div class="lab"><span>Aisle</span><span>Section</span><span>Row</span><span>Seat</span></div></div>
+    <div class="pn mid"><span class="ser" data-n="89 feet, Milwaukee, 2001"></span><div class="hotg">HOTG</div><div class="sub">History of the Game</div>
+     <div class="win"><img data-t="89 feet, Milwaukee, 2001" alt=""></div>
+     <div class="ev">89 feet<small>At Milwaukee · Feb 17, 2001 · 0.7s left</small></div></div>
+    <div class="pn"><div class="prt"><div class="r"><span>Admit one</span><span>Roses 640</span></div></div><div class="bar"></div><div class="punch"><i></i></div></div>
+   </div>
+   <div>
+    <h2>One stub,<br>every surface.</h2>
+    <ul class="callouts" style="margin-top:26px">
+     <li><b>1</b><span><b>The printed strip.</b> Gate, section, row, seat in ticket-printer dots, the way the 1992 playoff stubs were run through the box-office printer. For fans it is their seat: show, gate, how many roses they've given.</span></li>
+     <li><b>2</b><span><b>The serial.</b> The archive number in red, top right. Same number in the vault, on the card, on the jersey tag.</span></li>
+     <li><b>3</b><span><b>The window.</b> The moment, real footage only, cropped to court shapes. Never a generated player.</span></li>
+     <li><b>4</b><span><b>The event line.</b> Condensed caps for the moment's name, plain sentence for the facts.</span></li>
+     <li><b>5</b><span><b>The edge.</b> The stock colour, taken from a court. Perforations between parts, notches on the sides like a price-gun label.</span></li>
+     <li><b>6</b><span><b>The rose punch.</b> Give a player his roses and your ticket gets punched. Count printed on the stub.</span></li>
+    </ul>
+   </div>
+  </div>
+  <div class="ticketrow" id="row"></div>
+  <p class="cap">Same ticket, every stock. One stock per era, team colours stay in the footage.</p>
+ </section>
+
+ <!-- 03 courts -->
+ <section>
+  <div class="two">
+   <div><div class="k">03 <span>The court</span></div><h2>Read from<br>the rafters.</h2></div>
+   <p class="lede">The palette is the playground seen from above: ten court paints, never a team's colours. The court gives HOTG its shapes too. Only three are allowed, because they are already painted on every floor: the key, the circle, the arc.</p>
+  </div>
+  <div class="courts" id="courts"></div>
+  <p class="cap">Every court on the grid uses the same lines. Only the paint changes, so the grid can run forever.</p>
+ </section>
+
+ <!-- 04 moments -->
+ <section>
+  <div class="two">
+   <div><div class="k">04 <span>The moment</span></div><h2>Cut to the<br>paint.</h2></div>
+   <p class="lede">Moments are real frames from the vault, set into the shapes on the floor, on the court colour. The key is the default. The circle is for the person (interviews, faces). The arc is for the crowd. The lane is for the vertical cut. Red boxes are the vault's own eye: what the archive found in the frame, labelled like a scouting report. (These are 192-pixel vault previews; final pieces pull full-resolution frames.)</p>
+  </div>
+  <div class="crops" id="crops"></div>
+ </section>
+
+ <!-- 05 index -->
+ <section>
+  <div class="two">
+   <div><div class="k">05 <span>The index</span></div><h2>Every moment<br>has a seat.</h2></div>
+   <p class="lede">Like a season-ticket chart or a numbered archive poster: one cell per moment, numbered forever. Lit cells are moments fans have asked for. The grid is the home page, the poster for every event, and the back of every jersey tag.</p>
+  </div>
+  <div class="idx" id="idx"></div>
+ </section>
+
+ <!-- 06 specs -->
+ <section>
+  <div class="k">06 <span>Stock and type</span></div>
+  <div class="sw" id="sw"></div>
+  <div class="type">
+   <div><span class="tn">Stamp · Graduate</span><span style="font:400 64px/1 var(--stamp)">HOTG No. 0001</span></div>
+   <div><span class="tn">Printer · Doto</span><span style="font:800 34px/1.1 var(--dot);text-transform:uppercase">Enter gate 5 · Sec 210 · Row H · Seat 08</span></div>
+   <div><span class="tn">Event · Archivo condensed</span><span style="font:900 64px/0.9 var(--sans);font-stretch:62%;text-transform:uppercase">We believe</span></div>
+   <div><span class="tn">Reading · Archivo</span><span style="font-size:19px">Fans ask, players tell it, and the moment gets a number. Plain sentences, never slogans.</span></div>
+  </div>
+ </section>
+ <div class="foot"><span>HOTG brand system · draft 01</span><span>Ballast</span></div>
+</div>
+
+<script>
+const PAL=[['c-blue','c-red'],['c-green','c-gold'],['c-sky','c-navy'],['c-red','c-sky'],['c-sand','c-blue'],['c-pink','c-green'],['c-navy','c-orange'],['c-lime','c-blue'],['c-orange','c-navy'],['c-gold','c-red'],['c-blue','c-pink'],['c-green','c-sand']];
+const v=n=>getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim();
+function court(bg,key,w=300,h=564){const L='#F3ECDC';
+ return `<svg viewBox="0 0 150 282" preserveAspectRatio="xMidYMid slice"><rect width="150" height="282" fill="${v(bg)}"/>
+ <rect x="51" y="0" width="48" height="58" fill="${v(key)}"/><rect x="51" y="224" width="48" height="58" fill="${v(key)}"/>
+ <circle cx="75" cy="141" r="18" fill="${v(key)}"/>
+ <g fill="none" stroke="${L}" stroke-width="1.6"><rect x="6" y="1" width="138" height="280"/><line x1="6" y1="141" x2="144" y2="141"/><circle cx="75" cy="141" r="18"/>
+ <rect x="51" y="1" width="48" height="58"/><rect x="51" y="223" width="48" height="58"/><circle cx="75" cy="58" r="18"/><circle cx="75" cy="223" r="18"/>
+ <path d="M12 1 V22 A66 66 0 0 0 138 22 V1"/><path d="M12 281 V260 A66 66 0 0 1 138 260 V281"/></g>
+ <circle cx="75" cy="14" r="2.6" fill="none" stroke="${L}" stroke-width="1.2"/><circle cx="75" cy="268" r="2.6" fill="none" stroke="${L}" stroke-width="1.2"/></svg>`}
+fetch('m/meta.json').then(r=>r.json()).then(M=>{
+ const by=t=>M.find(x=>x.t===t),img=(m,f=1)=>`m/${m.k}-${f}.jpg`,no=m=>'No. '+String(m.no).padStart(4,'0');
+ document.querySelectorAll('img[data-t]').forEach(e=>{const m=by(e.dataset.t);if(m)e.src=img(m)});
+ document.querySelectorAll('[data-n]').forEach(e=>{const m=by(e.dataset.n);if(m)e.textContent=no(m)});
+ const EV=[['Rookie year, dunks on Garnett','Rookie year','Hornets · on Garnett'],['Game 6, Dallas goes home','We believe','Game 6 · vs Dallas · May 3, 2007'],['Blindfolded at the 2001 dunk contest','Blindfolded','Dunk contest · 2001'],
+  ['UCLA highlights','UCLA','The college tape'],['2004 All-Star introductions','All-Star','Introductions · 2004'],['Circus layup in Philadelphia, overtime','Circus','At Philadelphia · overtime'],
+  ['Over Kirilenko, NBA TV cut','Over the top','Game 3 · vs Utah · May 11, 2007'],['89 feet, Milwaukee, 2001','89 feet','At Milwaukee · Feb 17, 2001']].map(([t,a,b])=>({m:by(t),a,b})).filter(x=>x.m);
+ // ticket row
+ document.getElementById('row').innerHTML=EV.slice(0,6).map((e,i)=>{const [bg]=PAL[i];return `<div class="tk" style="--edge:var(--${bg})"><div class="pn"><div class="prt"><div class="r"><span>Gate ${i+2}</span><span>${100+i*37}</span></div></div></div>
+ <div class="pn mid"><span class="ser">${no(e.m)}</span><div class="hotg">HOTG</div><div class="win"><img src="${img(e.m)}" alt=""></div><div class="ev">${e.a}<small>${e.b}</small></div></div>
+ <div class="pn"><div class="bar"></div><div class="punch"><i></i></div></div></div>`}).join('');
+ // courts
+ const cs=[];for(let i=0;i<12;i++){const[a,b]=PAL[i];cs.push(court(a,b))}document.getElementById('courts').innerHTML=cs.join('');
+ // crops
+ const shapes=[['key','Key',EV[6]],['circ','Circle',EV[4]],['arc','Arc',EV[2]],['lane','Lane',EV[0]]];
+ const boxes=[[[30,34,30,40,'Davis 0.94'],[60,40,22,34,'Kirilenko']],[[30,10,40,70,'Davis 0.97']],[[44,30,20,50,'Dunk 0.88'],[8,40,20,30,'Crowd']],[[38,58,26,34,'Davis 0.93']]];
+ document.getElementById('crops').innerHTML=shapes.map(([c,t,e],i)=>`<figure class="crop ${c}" style="margin:0"><div class="fr"><img src="${img(e.m,i%2?2:1)}" alt="">${boxes[i].map(b=>`<i class="det" data-l="${b[4]}" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%"></i>`).join('')}</div><figcaption><span>${t} · ${e.a}</span>${no(e.m)}</figcaption></figure>`).join('');
+ // index: real numbers light up with their frame
+ const lit=new Map();M.forEach(m=>{if(!lit.has(m.no))lit.set(m.no,m)});let h='';
+ for(let n=1;n<=200;n++){const m=lit.get(n);const P=PAL[n%PAL.length];
+  h+=m?`<div class="m"><img src="${img(m)}" alt="">${n}</div>`:(n%11===0||n%17===0)?`<div class="c" style="background:var(--${P[0]});color:#fff">${n}</div>`:`<div>${n}</div>`}
+ document.getElementById('idx').innerHTML=h;
+ // swatches
+ const sw=[['c-blue','Court blue'],['c-navy','Navy'],['c-sky','Sky'],['c-green','Green'],['c-lime','Lime',1],['c-sand','Sand',1],['c-red','Key red'],['c-pink','Pink',1],['c-orange','Orange'],['c-gold','Gold',1]];
+ document.getElementById('sw').innerHTML=sw.map(([c,t,l])=>`<div class="${l?'l':''}" style="background:var(--${c})">${t}<br>${v(c)}</div>`).join('');
+ // flash stage
+ const st=document.getElementById('stage');let k=0;
+ function frame(){const[a,b]=PAL[k%PAL.length];const e=EV[k%EV.length];
+  st.innerHTML=`<div class="s-t" style="--sb:var(--${a})"><div class="tk" style="--edge:var(--${b})"><div class="pn"><div class="prt"><div class="r"><span>Enter gate ${k%9+1}</span><span>Row ${'ABCDEFGH'[k%8]}</span></div></div></div><div class="pn mid"><span class="ser">${no(e.m)}</span><div class="hotg">HOTG</div><div class="sub">History of the Game</div><div class="ev">${e.a}<small>${e.b}</small></div></div><div class="pn"><div class="bar"></div><div class="punch"><i></i></div></div></div></div>
+  <div class="s-c" style="--sb:var(--${a})">${court(a,b)}</div>
+  <div class="s-m" style="--sb:var(--${b})"><div class="fr"><img src="${img(e.m)}" alt=""><i class="det" data-l="Davis 0.9${k%9}" style="left:34%;top:18%;width:28%;height:66%"></i></div><div class="no">${no(e.m)}<small>${e.a}</small></div></div><div class="flash"></div>`;
+  const [t,c,mm,f]=st.children,on=x=>{[...st.children].forEach(y=>y.classList.remove('on'));if(x)x.classList.add('on')},fl=()=>{f.classList.add('on');setTimeout(()=>f.classList.remove('on'),60)};
+  on(t);setTimeout(()=>{fl();on(c)},900);setTimeout(()=>{fl();on(mm)},1450);setTimeout(()=>{k++;frame()},3600)}
+ frame();
+});
+</script>
+</body>
+</html>

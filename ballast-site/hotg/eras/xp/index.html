@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>HOTG · 2000s</title>
+<meta name="description" content="History of the Game in the 2000s: a 2005 desktop on a computer, a silver flip phone on a phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Tahoma, Trebuchet MS, Times New Roman and Arial are local on a Mac; these are the metric-close fallbacks (SPEC-NAV-DEVICES.md). Antonio is the flip phone's condensed UI face. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Fira+Sans:wght@700&family=PT+Sans:wght@400;700&family=Tinos:wght@700&family=Arimo&display=swap">
+<link rel="stylesheet" href="desk.css">
+<link rel="stylesheet" href="phone.css">
+</head>
+<body>
+<!--
+  HOTG, the 2000s. One device fills the page:
+  - wider than 700px: a 2005 desktop (Luna-style chrome rebuilt in CSS; no flag, no vendor names, wallpaper is Baron's photo)
+  - 700px or narrower: the inner screen of a silver flip phone (176x220 metrics scaled to the viewport)
+  Content: ../../data.js (window.HOTG). Who you can ask: ../roster.js (window.HOTG_ROSTER['2000s'], window.HOTG_ASK).
+  Icons: img/*.webp, cut from two generated icon sheets (hotg/img/flip-icons.webp and a second sheet made for this page).
+-->
+<div id="root"></div>
+<script src="../../data.js"></script>
+<script src="../roster.js"></script>
+<script src="core.js"></script>
+<script>
+  (function () {
+    const phone = matchMedia('(max-width: 700px)');
+    document.documentElement.classList.add(phone.matches ? 'is-phone' : 'is-desk');
+    const s = document.createElement('script'); s.src = phone.matches ? 'phone.js' : 'desk.js'; document.body.appendChild(s);
+    phone.addEventListener('change', () => location.reload());
+  })();
+</script>
+</body>
+</html>

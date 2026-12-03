@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14120f">
+<title>Rate the quotes · HOTG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;700&display=swap">
+<style>
+:root{--paper:#f2ecdf;--card:#fbf8f1;--ink:#14120f;--mute:#8c8477;--air:#ff4d1f;--disp:'Archivo',system-ui,sans-serif;--body:'Geist',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--paper);min-height:100svh;overflow-x:clip}
+body{font:400 16px/1.45 var(--body)}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.app{max-width:760px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px 28px;min-height:100svh;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:10px} .bar b{font:900 20px/1 var(--disp);font-stretch:80%} .bar .mono{color:var(--mute)} .sp{flex:1}
+.prog{height:6px;background:#2a241e;border-radius:9px;margin:12px 0 6px;overflow:hidden} .prog i{display:block;height:100%;background:var(--air);transition:width .3s}
+.stat{display:flex;justify-content:space-between;color:var(--mute);font:500 12px/1 var(--mono)}
+.tabs{display:flex;gap:6px;margin:14px 0 0;flex-wrap:wrap} .tabs button{font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;background:transparent;color:var(--mute);border:1.5px solid #3a332b;border-radius:99px;padding:8px 11px;cursor:pointer} .tabs button.on{color:var(--ink);background:var(--paper);border-color:var(--paper)}
+.card{position:relative;background:var(--card);color:var(--ink);border-radius:26px;padding:22px 20px 18px;margin:16px 0 14px;box-shadow:0 8px 0 var(--air);display:flex;flex-direction:column;min-height:260px;transition:transform .22s cubic-bezier(.2,1.4,.4,1),opacity .18s}
+.card.out{transform:translateX(-60px) rotate(-4deg);opacity:0} .card.in{transform:translateX(60px) rotate(3deg);opacity:0}
+.who{display:flex;align-items:center;gap:10px;margin-bottom:12px} .who img{width:44px;height:56px;object-fit:contain;object-position:50% 100%;background:radial-gradient(ellipse 46% 26% at 50% 88%,#e6ded1 98%,transparent 100%)} .who b{font:800 17px/1.1 var(--body)} .who small{display:block;font:500 12px/1.2 var(--mono);color:var(--mute);margin-top:3px}
+.tag{display:inline-block;font:700 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 6px;border-radius:6px;margin-left:4px;vertical-align:2px} .t-new{background:var(--air);color:#fff} .t-pool{background:#e6ded1;color:#6b655c} .t-x{background:var(--ink);color:#fff} .t-unv{background:#fff1b8;color:#6b5600}
+.setup{font:600 13px/1.35 var(--mono);color:#8c8477;margin:0 0 8px}
+q{display:block;font:700 clamp(21px,4.6vw,30px)/1.22 var(--body);quotes:"“" "”";letter-spacing:-.01em}
+.ctx{margin-top:auto;padding-top:14px;font-size:14px;line-height:1.4;color:#5c564d} .ctx a,.ctx button{font:600 12px/1 var(--mono);color:var(--ink);border:1.5px solid #cfc6b8;border-radius:99px;padding:6px 9px;text-decoration:none;background:none;cursor:pointer;display:inline-block;margin:8px 6px 0 0} .fan{display:block;margin-top:6px;font:500 12px/1.35 var(--mono);color:#8c8477}
+.dock{position:sticky;bottom:0;background:linear-gradient(transparent,var(--ink) 14px);padding:14px 0 calc(env(safe-area-inset-bottom) + 6px);margin-top:auto}
+.hid{display:none!important}
+.revb{font:700 12px/1 var(--mono)!important;text-transform:uppercase;letter-spacing:.06em;background:var(--ink)!important;color:var(--paper)!important;border-color:var(--ink)!important}
+.reveal{position:absolute;inset:auto 14px 14px 14px;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border-radius:16px;padding:10px 14px;opacity:0;transform:translateY(10px);transition:.18s;pointer-events:none} .reveal.on{opacity:1;transform:none}
+.reveal img{width:40px;height:52px;object-fit:contain;object-position:50% 100%} .reveal b{font:800 18px/1.1 var(--body);flex:1} .reveal span{font:900 22px/1 var(--disp);color:var(--air)}
+.quick{display:grid;grid-template-columns:1fr 1fr 1fr .7fr;gap:8px} .quick button{border:0;border-radius:16px;padding:16px 6px 12px;font:900 22px/1 var(--disp);font-stretch:80%;text-transform:uppercase;cursor:pointer;color:var(--ink)} .quick small{display:block;font:500 10px/1 var(--mono);opacity:.6;margin-top:6px;text-transform:none}
+.q-no{background:#e3836a} .q-mid{background:#e8d07a} .q-yes{background:#9fd27a} .q-fire{background:var(--paper)}
+.modet{display:block;margin:10px auto 0;background:none;border:0;color:var(--mute);font:500 11px/1 var(--mono);text-decoration:underline;cursor:pointer}
+.nums{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.nums button{font:900 22px/1 var(--disp);font-stretch:80%;aspect-ratio:1/1.15;border-radius:12px;border:0;cursor:pointer;color:var(--ink);transition:transform .1s} .nums button:active{transform:scale(.88)} .nums button.on{outline:3px solid var(--paper);outline-offset:2px}
+.legend{display:flex;justify-content:space-between;color:var(--mute);font:500 11px/1 var(--mono);margin:7px 2px 0}
+.ctl{display:flex;gap:8px;margin-top:12px} .ctl button{flex:1;font:700 14px/1 var(--body);padding:13px;border-radius:12px;border:1.5px solid #3a332b;background:transparent;color:var(--paper);cursor:pointer}
+.done{text-align:center;padding:40px 10px} .done h2{font:900 44px/.9 var(--disp);font-stretch:72%;text-transform:uppercase;margin:0 0 10px}
+.keys{color:#5c564d;font:500 11px/1.4 var(--mono);text-align:center;margin-top:12px}
+@media (max-width:520px){.keys{display:none} .card{padding:18px 16px 14px} .nums{grid-template-columns:repeat(5,1fr)} .nums button{aspect-ratio:1.4/1}}
+</style>
+</head>
+<body>
+<div class="app" id="app"><div class="bar"><b>HOTG</b><span class="mono">Rate the quotes</span></div><p style="color:var(--mute)">Loading…</p></div>
+<script>
+const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const R = new URLSearchParams(location.search).get('r') || 'jack';
+let QUICK = (() => { try { return localStorage.getItem('hotg:rate:quick') !== '0' } catch { return true } })(), REV = false, ALL = [], SC = {}, VIEW = 'todo', LIST = [], I = 0, HIST = [], AUD = null;
+const HEADS = new Set();
+const col = n => `hsl(${(n - 1) * 13},${70}%,${n === 10 ? 55 : 62}%)`;
+const ytLink = o => o.yt ? `https://www.youtube.com/watch?v=${o.yt}${o.start != null ? '&t=' + Math.floor(o.start) + 's' : ''}` : o.url || '';
+function build() {
+  const unr = ALL.filter(o => SC[o.qid] == null);
+  const pri = o => (o.src === 'new' ? 0 : 10) - (o.af || 3) * 2 - (o.head ? 1 : 0) + (o.ver === false && o.src === 'new' ? 1 : 0);
+  LIST = VIEW === 'todo' ? [...unr].sort((a, b) => pri(a) - pri(b))
+    : VIEW === 'new' ? ALL.filter(o => o.src === 'new') : VIEW === 'best' ? ALL.filter(o => SC[o.qid] >= 7).sort((a, b) => SC[b.qid] - SC[a.qid]) : ALL.filter(o => SC[o.qid] != null && SC[o.qid] <= 3);
+  I = Math.min(I, Math.max(0, LIST.length - 1));
+}
+function draw(anim) {
+  const n = Object.keys(SC).filter(k => ALL.some(o => o.qid === k)).length, o = LIST[I];
+  $('#app').innerHTML = `<div class="bar"><b>HOTG</b><span class="mono">Rate the quotes</span><span class="sp"></span><span class="mono">${esc(R)}</span></div>
+    <div class="prog"><i style="width:${ALL.length ? n / ALL.length * 100 : 0}%"></i></div>
+    <div class="stat"><span>${n} of ${ALL.length} rated</span><span>${ALL.filter(o => o.src === 'new').length} new finds</span></div>
+    <div class="tabs">${[['todo', 'To rate'], ['new', 'New finds'], ['best', '7+'], ['worst', '3 and under']].map(([k, t]) => `<button data-v="${k}" class="${VIEW === k ? 'on' : ''}">${t}</button>`).join('')}</div>
+    ${o ? `<div class="card ${anim || ''}" id="card">
+      <div class="who ${REV ? '' : 'hid'}">${HEADS.has(o.k) ? `<img src="../../room/img/h25/${esc(o.k)}.webp" alt="">` : ''}<div><b>${esc(o.name)}<span class="tag ${o.src === 'new' ? 't-new' : 't-pool'}">${o.src === 'new' ? 'New' : 'In game'}</span>${o.x ? '<span class="tag t-x">Explicit</span>' : ''}${o.src === 'new' && !o.ver ? '<span class="tag t-unv">Wording unconfirmed</span>' : ''}</b><small>${esc(o.show || '')}${SC[o.qid] != null ? ` · you gave it ${SC[o.qid]}` : ''}</small></div></div>
+      ${o.setup ? `<p class="setup">${esc(o.setup)}</p>` : ''}<q>${esc(o.line)}</q>
+      <div class="ctx">${REV ? '' : `<button type="button" id="rev" class="revb">Who said it?</button>`}<div class="${REV ? '' : 'hid'}">${o.setup0 ? `<b>The full story:</b> ${esc(o.setup0.replace(/:$/, '.'))} ` : ''}${o.ctx ? esc(o.ctx) : ''}${o.fan ? `<span class="fan">Fans: ${esc(o.fan)}</span>` : ''}<div>${o.v ? `<button type="button" id="hear">▶ Hear it</button>` : ''}${ytLink(o) ? `<a href="${esc(ytLink(o))}" target="_blank" rel="noopener">Source ↗</a>` : ''}</div></div></div>
+      <div class="reveal" id="reveal"></div>
+    </div>
+    <div class="dock">${QUICK ? `<div class="quick" id="nums"><button data-s="2" class="q-no">Nah<small>swipe ←</small></button><button data-s="6" class="q-mid">Eh<small>swipe ↑</small></button><button data-s="9" class="q-yes">Funny<small>swipe →</small></button><button data-s="10" class="q-fire">🔥<small>10</small></button></div>`
+      : `<div class="nums" id="nums">${Array.from({ length: 10 }, (_, j) => `<button data-s="${j + 1}" style="background:${col(j + 1)}" class="${SC[o.qid] === j + 1 ? 'on' : ''}">${j + 1}</button>`).join('')}</div>
+    <div class="legend"><span>Not funny</span><span>Group chat screenshot</span></div>`}
+    <button class="modet" id="modet">${QUICK ? 'Switch to 1–10' : 'Switch to quick'}</button>
+    <div class="ctl"><button id="back">← Back</button><button id="skip">Skip →</button></div>
+    <p class="keys">Keys: quick mode J / K / L (nah / eh / funny), or 1–9 and 0 = 10. ← back, → skip, space = hear it</p></div>`
+    : `<div class="done"><h2>${VIEW === 'todo' ? 'All rated.' : 'Nothing here yet.'}</h2><p style="color:var(--mute)">${VIEW === 'todo' ? 'More quotes are coming in through the day. Check back.' : ''}</p></div>`}`;
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { VIEW = b.dataset.v; I = 0; build(); draw() });
+  if (!o) return;
+  if (anim) requestAnimationFrame(() => requestAnimationFrame(() => $('#card') && $('#card').classList.remove('in')));
+  $('#nums').onclick = e => { const b = e.target.closest('button'); if (b) rate(+b.dataset.s) };
+  $('#modet').onclick = () => { QUICK = !QUICK; try { localStorage.setItem('hotg:rate:quick', QUICK ? '1' : '0') } catch {} draw() };
+  swipe($('#card'));
+  $('#back').onclick = back; $('#skip').onclick = () => go(1);
+  if ($('#hear')) $('#hear').onclick = () => hear(o);
+  if ($('#rev')) $('#rev').onclick = () => { REV = true; draw() };
+}
+function swipe(el) { if (!el) return; let x0, y0, t0;
+  el.addEventListener('touchstart', e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now() }, { passive: true });
+  el.addEventListener('touchmove', e => { if (x0 == null) return; const t = e.touches[0], dx = t.clientX - x0; el.style.transform = `translateX(${dx * .6}px) rotate(${dx / 40}deg)` }, { passive: true });
+  el.addEventListener('touchend', e => { if (x0 == null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null; el.style.transform = '';
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy)) rate(dx > 0 ? 9 : 2); else if (dy < -80 && Math.abs(dy) > Math.abs(dx)) rate(6) }) }
+function hear(o) { try { AUD && AUD.pause(); AUD = new Audio('../../shows/' + o.v); AUD.play().catch(() => {}) } catch {} }
+function go(d) { REV = false; AUD && AUD.pause(); const c = $('#card'); if (c) c.classList.add('out'); setTimeout(() => { I = Math.max(0, Math.min(LIST.length - 1, I + d)); draw('in') }, 140) }
+function back() { REV = false; if (VIEW === 'todo' && HIST.length) { const id = HIST.pop(); const o = ALL.find(x => x.qid === id); LIST.splice(I, 0, o); draw('in') } else go(-1) }
+async function rate(s) {
+  const o = LIST[I]; if (!o) return; SC[o.qid] = s; if (navigator.vibrate) navigator.vibrate(10);
+  fetch('/api/quoterate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ r: R, id: o.qid, s }) }).catch(() => {});
+  try { localStorage.setItem('hotg:rate:' + R, JSON.stringify(SC)) } catch {}
+  const rv = $('#reveal'); if (rv) { rv.innerHTML = `${HEADS.has(o.k) ? `<img src="../../room/img/h25/${esc(o.k)}.webp" alt="">` : ''}<b>${esc(o.name)}</b><span>${s}/10</span>`; rv.classList.add('on') }
+  const wait = REV ? 120 : 900;
+  setTimeout(() => {
+    REV = false;
+    if (VIEW === 'todo') { HIST.push(o.qid); const c = $('#card'); if (c) c.classList.add('out'); AUD && AUD.pause(); setTimeout(() => { LIST.splice(I, 1); I = Math.min(I, Math.max(0, LIST.length - 1)); draw('in') }, 140) }
+    else go(1);
+  }, wait);
+}
+addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (QUICK && ['j','k','l'].includes(e.key)) { rate({ j: 2, k: 6, l: 9 }[e.key]); return }
+  if (/^[0-9]$/.test(e.key)) { rate(e.key === '0' ? 10 : +e.key); e.preventDefault() }
+  else if (e.key === 'ArrowLeft') back(); else if (e.key === 'ArrowRight') go(1);
+  else if (e.key === ' ' && LIST[I] && LIST[I].v) { hear(LIST[I]); e.preventDefault() } });
+Promise.all([fetch('rate.json?v=' + Date.now()).then(r => r.json()), fetch('../../room/img/h25/heads.json').then(r => r.json()).catch(() => ({})),
+  fetch('/api/quoterate?r=' + encodeURIComponent(R)).then(r => r.ok ? r.json() : {}).catch(() => ({}))]).then(([a, h, s]) => {
+  ALL = a; Object.keys(h).forEach(k => HEADS.add(k));
+  let local = {}; try { local = JSON.parse(localStorage.getItem('hotg:rate:' + R)) || {} } catch {}
+  SC = { ...local, ...s }; build(); draw();
+});
+</script>
+</body>
+</html>

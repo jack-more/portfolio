@@ -1,0 +1,982 @@
+{
+ "cam-johnson": {
+  "file": "cam-johnson.glb",
+  "kb": 1514,
+  "height": 1.0958,
+  "neck": 0.6459,
+  "cut": 0.6359,
+  "neck_x": 0.0047,
+  "neck_z": -0.0254,
+  "neck_w": 0.199,
+  "head_w": 0.302,
+  "tris": [
+   60000,
+   43532
+  ],
+  "base": [
+   0.0086,
+   0.0214,
+   0.2475
+  ]
+ },
+ "charlie-villanueva": {
+  "file": "charlie-villanueva.glb",
+  "kb": 1467,
+  "height": 1.1154,
+  "neck": 0.6553,
+  "cut": 0.6453,
+  "neck_x": 0.0035,
+  "neck_z": -0.0271,
+  "neck_w": 0.1315,
+  "head_w": 0.2883,
+  "tris": [
+   60000,
+   45092
+  ],
+  "base": [
+   -0.0039,
+   -0.0009,
+   0.2296
+  ]
+ },
+ "carmelo-anthony": {
+  "file": "carmelo-anthony.glb",
+  "kb": 1570,
+  "height": 1.1068,
+  "neck": 0.7141,
+  "cut": 0.7041,
+  "neck_x": -0.0017,
+  "neck_z": -0.0339,
+  "neck_w": 0.1287,
+  "head_w": 0.263,
+  "tris": [
+   60000,
+   48308
+  ],
+  "base": [
+   0.0049,
+   0.0079,
+   0.2346
+  ]
+ },
+ "austin-rivers": {
+  "file": "austin-rivers.glb",
+  "kb": 1613,
+  "height": 1.108,
+  "neck": 0.6906,
+  "cut": 0.6806,
+  "neck_x": -0.0021,
+  "neck_z": -0.0302,
+  "neck_w": 0.1128,
+  "head_w": 0.3154,
+  "tris": [
+   59774,
+   46502
+  ],
+  "base": [
+   -0.0019,
+   0.0249,
+   0.2397
+  ]
+ },
+ "derrick-white": {
+  "file": "derrick-white.glb",
+  "kb": 1533,
+  "height": 1.1108,
+  "neck": 0.7376,
+  "cut": 0.7276,
+  "neck_x": -0.0013,
+  "neck_z": -0.0063,
+  "neck_w": 0.1133,
+  "head_w": 0.2358,
+  "tris": [
+   60000,
+   47812
+  ],
+  "base": [
+   -0.0119,
+   0.0046,
+   0.2356
+  ]
+ },
+ "demarcus-cousins": {
+  "file": "demarcus-cousins.glb",
+  "kb": 1443,
+  "height": 1.0719,
+  "neck": 0.66,
+  "cut": 0.65,
+  "neck_x": 0.002,
+  "neck_z": -0.0215,
+  "neck_w": 0.1144,
+  "head_w": 0.3021,
+  "tris": [
+   60000,
+   41992
+  ],
+  "base": [
+   -0.0089,
+   0.0142,
+   0.2737
+  ]
+ },
+ "draymond-green": {
+  "file": "draymond-green.glb",
+  "kb": 1551,
+  "height": 1.095,
+  "neck": 0.6482,
+  "cut": 0.6382,
+  "neck_x": 0.0106,
+  "neck_z": -0.0113,
+  "neck_w": 0.1991,
+  "head_w": 0.3185,
+  "tris": [
+   59998,
+   44466
+  ],
+  "base": [
+   -0.0089,
+   -0.0117,
+   0.2527
+  ]
+ },
+ "dwyane-wade": {
+  "file": "dwyane-wade.glb",
+  "kb": 1509,
+  "height": 1.1169,
+  "neck": 0.6624,
+  "cut": 0.6524,
+  "neck_x": 0.0037,
+  "neck_z": -0.0178,
+  "neck_w": 0.125,
+  "head_w": 0.3149,
+  "tris": [
+   59968,
+   44538
+  ],
+  "base": [
+   -0.0092,
+   0.0136,
+   0.2243
+  ]
+ },
+ "jalen-brunson": {
+  "file": "jalen-brunson.glb",
+  "kb": 1462,
+  "height": 1.1175,
+  "neck": 0.7188,
+  "cut": 0.7088,
+  "neck_x": 0.0041,
+  "neck_z": -0.0297,
+  "neck_w": 0.0952,
+  "head_w": 0.2436,
+  "tris": [
+   60000,
+   48098
+  ],
+  "base": [
+   -0.0089,
+   0.0065,
+   0.2277
+  ]
+ },
+ "fred-vanvleet": {
+  "file": "fred-vanvleet.glb",
+  "kb": 1493,
+  "height": 1.0954,
+  "neck": 0.6835,
+  "cut": 0.6735,
+  "neck_x": 0.0022,
+  "neck_z": -0.0262,
+  "neck_w": 0.1659,
+  "head_w": 0.2769,
+  "tris": [
+   60000,
+   46856
+  ],
+  "base": [
+   -0.0047,
+   -0.0058,
+   0.2467
+  ]
+ },
+ "isaiah-thomas": {
+  "file": "isaiah-thomas.glb",
+  "kb": 1571,
+  "height": 1.1101,
+  "neck": 0.6788,
+  "cut": 0.6688,
+  "neck_x": 0.0031,
+  "neck_z": -0.0089,
+  "neck_w": 0.1426,
+  "head_w": 0.267,
+  "tris": [
+   60000,
+   47050
+  ],
+  "base": [
+   -0.0108,
+   0.0002,
+   0.2332
+  ]
+ },
+ "josh-hart": {
+  "file": "josh-hart.glb",
+  "kb": 1517,
+  "height": 1.1129,
+  "neck": 0.6953,
+  "cut": 0.6853,
+  "neck_x": 0.0085,
+  "neck_z": -0.0197,
+  "neck_w": 0.0974,
+  "head_w": 0.2875,
+  "tris": [
+   59996,
+   45980
+  ],
+  "base": [
+   -0.002,
+   0.0028,
+   0.2298
+  ]
+ },
+ "jeff-teague": {
+  "file": "jeff-teague.glb",
+  "kb": 1522,
+  "height": 1.1144,
+  "neck": 0.6859,
+  "cut": 0.6759,
+  "neck_x": 0.0018,
+  "neck_z": -0.0238,
+  "neck_w": 0.2192,
+  "head_w": 0.3115,
+  "tris": [
+   60000,
+   44745
+  ],
+  "base": [
+   -0.0106,
+   0.0106,
+   0.227
+  ]
+ },
+ "lou-williams": {
+  "file": "lou-williams.glb",
+  "kb": 1460,
+  "height": 1.1144,
+  "neck": 0.7282,
+  "cut": 0.7182,
+  "neck_x": -0.0006,
+  "neck_z": -0.0329,
+  "neck_w": 0.1094,
+  "head_w": 0.2549,
+  "tris": [
+   60000,
+   46580
+  ],
+  "base": [
+   -0.0011,
+   0.0079,
+   0.2276
+  ]
+ },
+ "kyle-kuzma": {
+  "file": "kyle-kuzma.glb",
+  "kb": 1594,
+  "height": 1.1209,
+  "neck": 0.7141,
+  "cut": 0.7041,
+  "neck_x": -0.0029,
+  "neck_z": -0.0267,
+  "neck_w": 0.1036,
+  "head_w": 0.2358,
+  "tris": [
+   60000,
+   47865
+  ],
+  "base": [
+   -0.0073,
+   0.0045,
+   0.2185
+  ]
+ },
+ "mike-miller": {
+  "file": "mike-miller.glb",
+  "kb": 1474,
+  "height": 1.0944,
+  "neck": 0.7024,
+  "cut": 0.6924,
+  "neck_x": 0.0023,
+  "neck_z": -0.023,
+  "neck_w": 0.1166,
+  "head_w": 0.2699,
+  "tris": [
+   60000,
+   45274
+  ],
+  "base": [
+   -0.0048,
+   0.0082,
+   0.2519
+  ]
+ },
+ "quentin-richardson": {
+  "file": "quentin-richardson.glb",
+  "kb": 1496,
+  "height": 1.097,
+  "neck": 0.6835,
+  "cut": 0.6735,
+  "neck_x": 0.0049,
+  "neck_z": -0.0166,
+  "neck_w": 0.1061,
+  "head_w": 0.2615,
+  "tris": [
+   60008,
+   44926
+  ],
+  "base": [
+   -0.0043,
+   0.004,
+   0.2443
+  ]
+ },
+ "steve-nash": {
+  "file": "steve-nash.glb",
+  "kb": 1514,
+  "height": 1.1251,
+  "neck": 0.6671,
+  "cut": 0.6571,
+  "neck_x": 0.002,
+  "neck_z": -0.0256,
+  "neck_w": 0.1204,
+  "head_w": 0.2968,
+  "tris": [
+   60000,
+   43502
+  ],
+  "base": [
+   -0.0131,
+   0.0084,
+   0.2143
+  ]
+ },
+ "kendrick-perkins": {
+  "file": "kendrick-perkins.glb",
+  "kb": 1458,
+  "height": 1.0993,
+  "neck": 0.6788,
+  "cut": 0.6688,
+  "neck_x": 0.0025,
+  "neck_z": -0.0161,
+  "neck_w": 0.0882,
+  "head_w": 0.2924,
+  "tris": [
+   60000,
+   45314
+  ],
+  "base": [
+   -0.0084,
+   0.0011,
+   0.2443
+  ]
+ },
+ "vince-carter": {
+  "file": "vince-carter.glb",
+  "kb": 1536,
+  "height": 1.082,
+  "neck": 0.6765,
+  "cut": 0.6665,
+  "neck_x": -0.0018,
+  "neck_z": -0.0125,
+  "neck_w": 0.1309,
+  "head_w": 0.2901,
+  "tris": [
+   60000,
+   45890
+  ],
+  "base": [
+   -0.0022,
+   0.0009,
+   0.2632
+  ]
+ },
+ "zach-randolph": {
+  "file": "zach-randolph.glb",
+  "kb": 1510,
+  "height": 1.1122,
+  "neck": 0.6835,
+  "cut": 0.6735,
+  "neck_x": -0.0007,
+  "neck_z": -0.0418,
+  "neck_w": 0.1853,
+  "head_w": 0.2943,
+  "tris": [
+   60000,
+   44903
+  ],
+  "base": [
+   -0.0019,
+   0.0222,
+   0.2314
+  ]
+ },
+ "brendan-haywood": {
+  "file": "brendan-haywood.glb",
+  "kb": 1541,
+  "height": 1.1178,
+  "neck": 0.6929,
+  "cut": 0.6829,
+  "neck_x": 0.004,
+  "neck_z": -0.0216,
+  "neck_w": 0.1055,
+  "head_w": 0.2791,
+  "tris": [
+   60000,
+   46777
+  ],
+  "base": [
+   -0.008,
+   0.0172,
+   0.2249
+  ]
+ },
+ "andre-iguodala": {
+  "file": "andre-iguodala.glb",
+  "kb": 1541,
+  "height": 1.1201,
+  "neck": 0.6765,
+  "cut": 0.6665,
+  "neck_x": 0.0067,
+  "neck_z": -0.0451,
+  "neck_w": 0.1773,
+  "head_w": 0.2878,
+  "tris": [
+   60000,
+   46736
+  ],
+  "base": [
+   0.0004,
+   0.0096,
+   0.2263
+  ]
+ },
+ "chandler-parsons": {
+  "file": "chandler-parsons.glb",
+  "kb": 1542,
+  "height": 1.1142,
+  "neck": 0.7047,
+  "cut": 0.6947,
+  "neck_x": 0.0008,
+  "neck_z": -0.0193,
+  "neck_w": 0.1144,
+  "head_w": 0.2527,
+  "tris": [
+   59898,
+   47351
+  ],
+  "base": [
+   -0.0022,
+   -0.0006,
+   0.2287
+  ]
+ },
+ "channing-frye": {
+  "file": "channing-frye.glb",
+  "kb": 1425,
+  "height": 1.1106,
+  "neck": 0.6812,
+  "cut": 0.6712,
+  "neck_x": -0.0056,
+  "neck_z": -0.0296,
+  "neck_w": 0.1289,
+  "head_w": 0.2974,
+  "tris": [
+   59988,
+   43764
+  ],
+  "base": [
+   -0.0068,
+   0.0199,
+   0.2327
+  ]
+ },
+ "charles-barkley": {
+  "file": "charles-barkley.glb",
+  "kb": 1548,
+  "height": 1.0859,
+  "neck": 0.6718,
+  "cut": 0.6618,
+  "neck_x": 0.0061,
+  "neck_z": -0.0251,
+  "neck_w": 0.1966,
+  "head_w": 0.296,
+  "tris": [
+   59970,
+   45729
+  ],
+  "base": [
+   -0.0065,
+   -0.0008,
+   0.2574
+  ]
+ },
+ "danny-green": {
+  "file": "danny-green.glb",
+  "kb": 1540,
+  "height": 1.0916,
+  "neck": 0.6718,
+  "cut": 0.6618,
+  "neck_x": 0.0006,
+  "neck_z": -0.0252,
+  "neck_w": 0.2024,
+  "head_w": 0.2766,
+  "tris": [
+   60000,
+   46052
+  ],
+  "base": [
+   0.0016,
+   0.0253,
+   0.2574
+  ]
+ },
+ "darius-miles": {
+  "file": "darius-miles.glb",
+  "kb": 1622,
+  "height": 1.0961,
+  "neck": 0.6835,
+  "cut": 0.6735,
+  "neck_x": 0.003,
+  "neck_z": -0.0172,
+  "neck_w": 0.1133,
+  "head_w": 0.2817,
+  "tris": [
+   59978,
+   46543
+  ],
+  "base": [
+   -0.0049,
+   0.0072,
+   0.2482
+  ]
+ },
+ "deron-williams": {
+  "file": "deron-williams.glb",
+  "kb": 1486,
+  "height": 1.1157,
+  "neck": 0.6929,
+  "cut": 0.6829,
+  "neck_x": -0.0007,
+  "neck_z": 0.0027,
+  "neck_w": 0.1092,
+  "head_w": 0.2753,
+  "tris": [
+   60000,
+   46053
+  ],
+  "base": [
+   -0.0016,
+   0.0018,
+   0.2237
+  ]
+ },
+ "dwight-howard": {
+  "file": "dwight-howard.glb",
+  "kb": 1572,
+  "height": 1.0968,
+  "neck": 0.7259,
+  "cut": 0.7159,
+  "neck_x": 0.0066,
+  "neck_z": -0.0228,
+  "neck_w": 0.1359,
+  "head_w": 0.2647,
+  "tris": [
+   60000,
+   49956
+  ],
+  "base": [
+   -0.0042,
+   0.0181,
+   0.2492
+  ]
+ },
+ "evan-turner": {
+  "file": "evan-turner.glb",
+  "kb": 1545,
+  "height": 1.1014,
+  "neck": 0.7094,
+  "cut": 0.6994,
+  "neck_x": 0.0032,
+  "neck_z": -0.0271,
+  "neck_w": 0.1187,
+  "head_w": 0.2481,
+  "tris": [
+   60000,
+   47278
+  ],
+  "base": [
+   -0.008,
+   0.0062,
+   0.2498
+  ]
+ },
+ "iman-shumpert": {
+  "file": "iman-shumpert.glb",
+  "kb": 1551,
+  "height": 1.1103,
+  "neck": 0.7024,
+  "cut": 0.6924,
+  "neck_x": -0.0001,
+  "neck_z": -0.0289,
+  "neck_w": 0.1006,
+  "head_w": 0.2787,
+  "tris": [
+   60000,
+   46661
+  ],
+  "base": [
+   0.0044,
+   0.0214,
+   0.2346
+  ]
+ },
+ "j-r-smith": {
+  "file": "j-r-smith.glb",
+  "kb": 1532,
+  "height": 1.1234,
+  "neck": 0.6929,
+  "cut": 0.6829,
+  "neck_x": 0.0005,
+  "neck_z": -0.021,
+  "neck_w": 0.1218,
+  "head_w": 0.2528,
+  "tris": [
+   60000,
+   47024
+  ],
+  "base": [
+   -0.0122,
+   0.0157,
+   0.2183
+  ]
+ },
+ "kevin-durant": {
+  "file": "kevin-durant.glb",
+  "kb": 1494,
+  "height": 1.1074,
+  "neck": 0.6765,
+  "cut": 0.6665,
+  "neck_x": -0.0004,
+  "neck_z": -0.0128,
+  "neck_w": 0.1825,
+  "head_w": 0.2743,
+  "tris": [
+   60000,
+   43832
+  ],
+  "base": [
+   -0.0031,
+   0.0107,
+   0.237
+  ]
+ },
+ "jason-williams": {
+  "file": "jason-williams.glb",
+  "kb": 1532,
+  "height": 1.126,
+  "neck": 0.6718,
+  "cut": 0.6618,
+  "neck_x": -0.0016,
+  "neck_z": -0.0098,
+  "neck_w": 0.0971,
+  "head_w": 0.2898,
+  "tris": [
+   59952,
+   44425
+  ],
+  "base": [
+   -0.0041,
+   0.0009,
+   0.2113
+  ]
+ },
+ "lebron-james": {
+  "file": "lebron-james.glb",
+  "kb": 1481,
+  "height": 1.1029,
+  "neck": 0.6365,
+  "cut": 0.6265,
+  "neck_x": -0.0023,
+  "neck_z": -0.015,
+  "neck_w": 0.1524,
+  "head_w": 0.3067,
+  "tris": [
+   60000,
+   43690
+  ],
+  "base": [
+   -0.006,
+   0.0026,
+   0.2423
+  ]
+ },
+ "michael-porter-jr": {
+  "file": "michael-porter-jr.glb",
+  "kb": 1581,
+  "height": 1.1041,
+  "neck": 0.7094,
+  "cut": 0.6994,
+  "neck_x": 0.0045,
+  "neck_z": -0.029,
+  "neck_w": 0.1652,
+  "head_w": 0.2931,
+  "tris": [
+   60000,
+   46981
+  ],
+  "base": [
+   -0.007,
+   0.0038,
+   0.24
+  ]
+ },
+ "paul-george": {
+  "file": "paul-george.glb",
+  "kb": 1544,
+  "height": 1.1102,
+  "neck": 0.7235,
+  "cut": 0.7135,
+  "neck_x": -0.0005,
+  "neck_z": -0.0281,
+  "neck_w": 0.1066,
+  "head_w": 0.2361,
+  "tris": [
+   59944,
+   48973
+  ],
+  "base": [
+   -0.0021,
+   0.0111,
+   0.2346
+  ]
+ },
+ "patrick-beverley": {
+  "file": "patrick-beverley.glb",
+  "kb": 1524,
+  "height": 1.103,
+  "neck": 0.7212,
+  "cut": 0.7112,
+  "neck_x": 0.0003,
+  "neck_z": -0.0042,
+  "neck_w": 0.1376,
+  "head_w": 0.2641,
+  "tris": [
+   60000,
+   48784
+  ],
+  "base": [
+   -0.0047,
+   0.0086,
+   0.2397
+  ]
+ },
+ "raja-bell": {
+  "file": "raja-bell.glb",
+  "kb": 1425,
+  "height": 1.1132,
+  "neck": 0.6718,
+  "cut": 0.6618,
+  "neck_x": 0.0033,
+  "neck_z": -0.0227,
+  "neck_w": 0.0977,
+  "head_w": 0.295,
+  "tris": [
+   59974,
+   42741
+  ],
+  "base": [
+   -0.0162,
+   0.0062,
+   0.2286
+  ]
+ },
+ "raymond-felton": {
+  "file": "raymond-felton.glb",
+  "kb": 1534,
+  "height": 1.1152,
+  "neck": 0.7447,
+  "cut": 0.7347,
+  "neck_x": -0.0002,
+  "neck_z": -0.0258,
+  "neck_w": 0.0923,
+  "head_w": 0.2375,
+  "tris": [
+   59978,
+   48272
+  ],
+  "base": [
+   0.0056,
+   0.0112,
+   0.2269
+  ]
+ },
+ "richard-jefferson": {
+  "file": "richard-jefferson.glb",
+  "kb": 1590,
+  "height": 1.1156,
+  "neck": 0.6553,
+  "cut": 0.6453,
+  "neck_x": -0.0003,
+  "neck_z": -0.0184,
+  "neck_w": 0.1236,
+  "head_w": 0.3058,
+  "tris": [
+   60000,
+   46598
+  ],
+  "base": [
+   -0.0057,
+   -0.0005,
+   0.2294
+  ]
+ },
+ "rudy-gay": {
+  "file": "rudy-gay.glb",
+  "kb": 1549,
+  "height": 1.0904,
+  "neck": 0.7188,
+  "cut": 0.7088,
+  "neck_x": 0.005,
+  "neck_z": 0.0163,
+  "neck_w": 0.1543,
+  "head_w": 0.2884,
+  "tris": [
+   59968,
+   49076
+  ],
+  "base": [
+   -0.0074,
+   0.0194,
+   0.2558
+  ]
+ },
+ "shaquille-o-neal": {
+  "file": "shaquille-o-neal.glb",
+  "kb": 1521,
+  "height": 1.0931,
+  "neck": 0.6529,
+  "cut": 0.6429,
+  "neck_x": 0.0014,
+  "neck_z": -0.0171,
+  "neck_w": 0.1107,
+  "head_w": 0.2864,
+  "tris": [
+   60000,
+   44341
+  ],
+  "base": [
+   0.0032,
+   0.0273,
+   0.2509
+  ]
+ },
+ "thanasis-antetokounmpo": {
+  "file": "thanasis-antetokounmpo.glb",
+  "kb": 1492,
+  "height": 1.0858,
+  "neck": 0.7024,
+  "cut": 0.6924,
+  "neck_x": -0.0059,
+  "neck_z": -0.0165,
+  "neck_w": 0.1188,
+  "head_w": 0.27,
+  "tris": [
+   60000,
+   47164
+  ],
+  "base": [
+   0.006,
+   -0.002,
+   0.2615
+  ]
+ },
+ "theo-pinson": {
+  "file": "theo-pinson.glb",
+  "kb": 1564,
+  "height": 1.1175,
+  "neck": 0.6906,
+  "cut": 0.6806,
+  "neck_x": 0.0023,
+  "neck_z": -0.0113,
+  "neck_w": 0.0909,
+  "head_w": 0.2785,
+  "tris": [
+   60000,
+   48273
+  ],
+  "base": [
+   -0.0054,
+   0.0178,
+   0.2247
+  ]
+ },
+ "tracy-mcgrady": {
+  "file": "tracy-mcgrady.glb",
+  "kb": 1529,
+  "height": 1.0934,
+  "neck": 0.6859,
+  "cut": 0.6759,
+  "neck_x": 0.0006,
+  "neck_z": -0.028,
+  "neck_w": 0.1537,
+  "head_w": 0.2758,
+  "tris": [
+   60000,
+   46744
+  ],
+  "base": [
+   -0.0077,
+   0.0041,
+   0.2534
+  ]
+ },
+ "trae-young": {
+  "file": "trae-young.glb",
+  "kb": 1509,
+  "height": 1.1071,
+  "neck": 0.6788,
+  "cut": 0.6688,
+  "neck_x": 0.0008,
+  "neck_z": -0.0117,
+  "neck_w": 0.1275,
+  "head_w": 0.2797,
+  "tris": [
+   59916,
+   45363
+  ],
+  "base": [
+   -0.003,
+   0.0129,
+   0.2407
+  ]
+ },
+ "udonis-haslem": {
+  "file": "udonis-haslem.glb",
+  "kb": 1465,
+  "height": 1.1287,
+  "neck": 0.6835,
+  "cut": 0.6735,
+  "neck_x": 0.0039,
+  "neck_z": -0.0188,
+  "neck_w": 0.0934,
+  "head_w": 0.2856,
+  "tris": [
+   60000,
+   44785
+  ],
+  "base": [
+   -0.0076,
+   0.0246,
+   0.2093
+  ]
+ }
+}

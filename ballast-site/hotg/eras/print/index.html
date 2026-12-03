@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>HOTG · Print</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>
+// one era per load: 70s newspaper, 80s weekly, 90s monthly. Fonts are the closest Google Fonts named in SPEC-NAV-PRINT.md.
+(() => {
+  const q = new URLSearchParams(location.search).get('era'), e = ['70s', '80s', '90s'].includes(q) ? q : '70s';
+  document.documentElement.dataset.era = e;
+  const F = {
+    '70s': 'family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,700;1,6..72,400;1,6..72,700&family=Old+Standard+TT:wght@400&family=UnifrakturMaguntia&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Archivo+Narrow:wght@400;600;700&family=Libre+Franklin:wght@700;900',
+    '80s': 'family=Inter:ital,wght@0,300;0,400;0,700;0,800;1,300;1,400&family=Archivo:ital,wdth,wght@0,125,900;1,125,900&family=Monoton&family=Tinos:ital,wght@0,400;0,700;1,400&family=Roboto+Condensed:wght@400;700',
+    '90s': 'family=Anton&family=Oswald:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Archivo+Black&family=Alfa+Slab+One&family=Barlow+Condensed:ital,wght@0,500;0,600;0,800;1,800&family=Libre+Franklin:wght@400;700',
+  }[e] + '&family=Nanum+Pen+Script';
+  document.write(`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${F}&display=swap">`);
+  document.title = 'HOTG · ' + ({ '70s': 'The paper', '80s': 'The weekly', '90s': 'The magazine' })[e];
+})();
+</script>
+<link rel="stylesheet" href="print.css">
+</head>
+<body>
+<main class="table" id="table">
+  <div class="stage" id="stage">
+    <div class="book" id="book">
+      <div class="slot slot-l" id="slotL"></div>
+      <div class="slot slot-r" id="slotR"><i class="cast"></i></div>
+      <div class="leaf" id="leaf" hidden><div class="face front"><i class="shade"></i></div><div class="face back"><i class="shade"></i></div></div>
+      <button class="edge edge-prev" id="ePrev" type="button" aria-label="Turn back a page"></button>
+      <button class="edge edge-next" id="eNext" type="button" aria-label="Turn the page"></button>
+    </div>
+  </div>
+</main>
+<div class="tv" id="tv" hidden role="dialog" aria-modal="true" aria-label="Video">
+  <div class="tv-box">
+    <div class="tv-scr"><iframe id="tvf" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe></div>
+    <p class="tv-cap" id="tvcap"></p>
+    <button class="tv-x" id="tvx" type="button">Close</button>
+  </div>
+</div>
+<p class="sr" id="live" aria-live="polite"></p>
+<script src="../../data.js"></script>
+<script src="../roster.js"></script>
+<script src="print.js"></script>
+</body>
+</html>

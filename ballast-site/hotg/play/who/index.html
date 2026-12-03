@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Who Said It · HOTG</title>
+<meta name="description" content="Real lines from real podcasts. Guess the player.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+/* Who Said It: six real lines from podcasts, each from the transcript of a clip in the Baron archive, timestamps checked.
+   Pick the player; the answer plays him saying it. */
+:root{--bg:#0e0d0b;--card:#f4efe1;--ink:#1b1a17;--mute:#6f6a60;--line:rgba(27,26,23,.18);--hot:#c8642b;--ok:#2f6b3a;--no:#9b2c22;
+  --disp:'Archivo',system-ui,sans-serif;--type:'Courier Prime',ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--card);font:400 15px/1.45 var(--type)}
+button{font:inherit;color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:22px 18px 40px;display:grid;gap:18px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{margin:0;font:900 clamp(40px,5vw,68px)/.86 var(--disp);font-stretch:70%;text-transform:uppercase}
+.dots{display:flex;gap:6px}
+.dots i{width:12px;height:12px;border-radius:50%;background:rgba(244,239,225,.2)}
+.dots i.ok{background:#e9c46a}.dots i.no{background:#6b625a}.dots i.now{outline:2px solid var(--card);outline-offset:2px}
+.card{background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(20px,3vw,36px);display:grid;gap:22px}
+.q{margin:0;font:700 clamp(26px,3.4vw,44px)/1.15 var(--type)}
+.q::before{content:"\201C"}.q::after{content:"\201D"}
+.src{font-size:13px;color:var(--mute)}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.opt{cursor:pointer;display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:#fffaf0;border-radius:12px;padding:10px 12px;font-weight:700;font-size:17px;text-align:left}
+.opt img{width:52px;height:60px;object-fit:contain;object-position:50% 100%}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.ok{background:#e7f1df;border-color:var(--ok)}
+.opt.no{background:#f6e1dc;border-color:var(--no)}
+.opt:disabled{cursor:default}
+.res{display:none;gap:12px}
+.res.on{display:grid}
+.res p{margin:0;font-size:16px}
+.vid{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts button,.acts a{cursor:pointer;border:1px solid var(--ink);background:transparent;border-radius:999px;padding:11px 16px;font-weight:700;text-decoration:none;color:var(--ink)}
+.acts .main{background:var(--ink);color:var(--card)}
+.end h2{margin:0;font:900 clamp(44px,6vw,80px)/.9 var(--disp);font-stretch:70%;text-transform:uppercase}
+@media (max-width:640px){.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><h1>Who Said It</h1><div class="dots" id="dots" aria-label="Your answers"></div></div>
+  <div class="card" id="card" aria-live="polite"></div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const HEADS = '../../room/img/heads/';
+const P = { baron: 'Baron Davis', jackson: 'Stephen Jackson', barnes: 'Matt Barnes', jrich: 'Jason Richardson', pierce: 'Paul Pierce', kg: 'Kevin Garnett', blake: 'Blake Griffin', gil: 'Gilbert Arenas', nick: 'Nick Young' };
+/* verbatim from the transcripts, punctuation added */
+const LINES = [
+  { who: 'gil', q: 'I had $66 million, so there was no reason for me to get up off the couch.', show: "Road Trippin'", yt: 'fQwPKlflonQ', a: '14:03', b: '14:48', about: 'asked what advice he has for someone who just retired' },
+  { who: 'kg', q: "Y'all was like some bandits. Y'all was like the little rats on City of God running around, stealing, getting shot.", show: 'ALL THE SMOKE', yt: 'niMe_M-QC48', a: '6:32', b: '7:03', about: 'to Matt Barnes and Stephen Jackson, on why he picked Boston over their We Believe Warriors' },
+  { who: 'nick', q: "I tell him all the time he ain't been the same since LeBron tapped him on the chest.", show: 'Outta Pocket', yt: 'dJmfhsMQ8eM', a: '1:50', b: '2:14', about: 'on Gilbert Arenas missing two playoff free throws after LeBron tapped him on the chest' },
+  { who: 'jackson', q: 'Getting all my teeth knocked out, getting hit by a car, having plastic surgery for two hours with no anesthesia.', show: 'ALL THE SMOKE', yt: 'FpTHp4fCKBc', a: '3:16', b: '3:28', about: 'on what he had just been through when the Warriors traded for him' },
+  { who: 'baron', q: "I'm like, damn, what's the Weather Channel doing in here?", show: 'The Draymond Green Show', yt: 'YgMeGTK_vqg', a: '2:07', b: '2:40', about: "on the cameras packing Jeremy Lin's locker, next to his, during Linsanity" },
+  { who: 'kg', q: "For about 10 years, I was looking for Eddie Elisma. I just wanted him to be on somebody's team.", show: 'Club 520', yt: 'tcpCkzgYmDg', a: '5:57', b: '6:21', about: 'on Georgia Tech passing on him because they already had a big man named Eddie Elisma' },
+  { who: 'pierce', q: "I got the night off on defense because I don't have to guard LeBron or Tracy McGrady.", show: 'The Breakfast Club', yt: 'omEtXYa1UkI', a: '26:26', b: '26:59', about: 'answering Ray Allen saying he took nights off' },
+  { who: 'nick', q: "Me and God don't really like to discuss our business.", show: "Road Trippin'", yt: 'fQwPKlflonQ', a: '31:32', b: '31:47', about: 'asked where Swaggy P is in the Bible' },
+  { who: 'blake', q: 'Are you serious? You want me to jump over a mid-sized sedan, the whole thing?', show: '7PM in Brooklyn', yt: 'IggIggzHAW0', a: '42:31', b: '43:13', about: 'on people saying he only jumped the hood of the car in the dunk contest' },
+];
+const sec = t => t.split(':').reduce((n, v) => n * 60 + +v, 0);
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
+let i = 0, marks = [];
+const opts = LINES.map(L => shuffle([L.who, ...shuffle(Object.keys(P).filter(k => k !== L.who)).slice(0, 3)]));
+const dots = () => { $('#dots').innerHTML = LINES.map((_, j) => `<i class="${marks[j] === true ? 'ok' : marks[j] === false ? 'no' : ''}${j === i && marks[j] === undefined ? ' now' : ''}"></i>`).join('') };
+function round() {
+  const L = LINES[i]; dots();
+  $('#card').innerHTML = `<span class="src">Line ${i + 1} of ${LINES.length} · ${esc(L.show)}</span><p class="q">${esc(L.q)}</p>
+    <div class="opts">${opts[i].map(k => `<button class="opt" type="button" data-k="${k}"><img src="${HEADS}${k}.webp" alt="">${esc(P[k])}</button>`).join('')}</div>
+    <div class="res" id="res"></div>`;
+}
+function answer(k) {
+  const L = LINES[i], ok = k === L.who; marks[i] = ok; dots();
+  document.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (b.dataset.k === L.who) b.classList.add('ok'); else if (b.dataset.k === k) b.classList.add('no') });
+  $('#res').innerHTML = `<p><b>${ok ? 'Right.' : 'Nope.'}</b> ${esc(P[L.who])}, ${esc(L.about)}. ${esc(L.show)}, ${L.a}–${L.b}.</p>
+    ${L.yt ? `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${L.yt}?start=${sec(L.a)}&end=${sec(L.b)}&rel=0&playsinline=1" title="${esc(P[L.who])} on ${esc(L.show)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>` : ''}
+    <div class="acts"><button class="main" type="button" id="next">${i + 1 < LINES.length ? 'Next line' : 'See your score'}</button>${L.x ? `<a href="${L.x}" target="_blank" rel="noopener">Hear him say it ↗</a>` : ''}</div>`;
+  $('#res').classList.add('on');
+}
+function end() {
+  const n = marks.filter(Boolean).length, grid = marks.map(m => m ? '🏀' : '⬛').join('');
+  i = LINES.length; dots();
+  $('#card').innerHTML = `<div class="end"><span class="src">Who Said It · HOTG</span><h2>${n} of ${LINES.length}</h2></div><p class="q" style="font-size:32px;font-weight:400">${grid}</p>
+    <div class="acts"><button class="main" type="button" id="share">Send to the chat</button><button type="button" id="again">Play again</button></div>`;
+}
+$('#card').addEventListener('click', async e => {
+  const o = e.target.closest('.opt'); if (o && !o.disabled) return answer(o.dataset.k);
+  if (e.target.id === 'next') { i++; return i < LINES.length ? round() : end() }
+  if (e.target.id === 'again') { i = 0; marks = []; return round() }
+  if (e.target.id === 'share') {
+    const txt = `Who Said It · HOTG ${marks.filter(Boolean).length}/${LINES.length}\n${marks.map(m => m ? '🏀' : '⬛').join('')}\nReal lines from real podcasts.`;
+    try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ text: txt }); else { await navigator.clipboard.writeText(txt); e.target.textContent = 'Copied' } } catch {}
+  }
+});
+round();
+</script>
+</body>
+</html>

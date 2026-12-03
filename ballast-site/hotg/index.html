@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" data-era="2000s">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>History of the Game</title>
+<meta name="description" content="The game's living archive, told by the players who made it. Slide through the eras.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="era.css">
+<link rel="stylesheet" href="nav.css">
+<script>/* pick the era before first paint so there is no flash of the wrong decade */
+(()=>{const E=['70s','80s','90s','2000s','2010s','2020s'];let e=new URLSearchParams(location.search).get('era');try{e=e||localStorage.getItem('hotg:era')}catch{}if(E.includes(e))document.documentElement.dataset.era=e})();</script>
+</head>
+<body>
+<a class="skip" href="#path">Skip to the menu</a>
+<!-- 90s masthead print wear (SLAM #1's distressed red letters) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="distress"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.4" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
+
+<!-- ERA SLIDER: the whole site re-skins; the content never changes -->
+<div class="era" id="erabar">
+  <span class="era__k">Era</span>
+  <div class="era__track">
+    <input class="era__range" id="era" type="range" min="0" max="5" step="1" value="3" aria-label="Era" aria-valuetext="2000s">
+    <div class="era__ticks" aria-hidden="true"><button type="button" data-i="0">70s</button><button type="button" data-i="1">80s</button><button type="button" data-i="2">90s</button><button type="button" data-i="3">00s</button><button type="button" data-i="4">10s</button><button type="button" data-i="5">20s</button></div>
+  </div>
+</div>
+
+<header class="nav">
+  <a class="nav__logo" href="#top" aria-label="HOTG home"><b>HOTG</b><span>History of the Game</span></a>
+  <nav class="nav__l" aria-label="Sections"><a href="#path">Paths</a><a href="#play">Play</a><a href="#archive">Archive</a><a href="#locker">Lockers</a><a href="#oldhead">Old Head</a><a href="#drops">Drops</a></nav>
+  <a class="nav__menu" href="#path" aria-label="Menu: choose your path and where to go"><span>Menu</span></a>
+  <a class="btn btn--sm nav__join" href="#join">Join</a>
+</header>
+
+<main>
+<!-- COVER -->
+<section class="hero" id="top" aria-label="History of the Game">
+  <p class="hero__strap"><span class="deco deco--00s">Press start · </span>The history issue</p>
+  <h1 class="hero__mast"><span class="hero__hotg">HOTG</span><span class="hero__full">History of the Game</span></h1>
+  <p class="hero__issue"><span data-date></span> · Issue <span data-no></span></p>
+  <p class="hero__tag">Players. Stories. Culture. Forever.</p>
+  <p class="hero__mode" aria-hidden="true"><b data-mode>Choose your path</b><span data-tagline>Three ways in. Your rating grows as you go.</span></p>
+  <figure class="hero__star">
+    <img src="img/baron-cut.webp" width="717" height="837" alt="Baron Davis in a Golden State Warriors No. 5 jersey, hands on hips, smiling" fetchpriority="high">
+    <figcaption><b>Baron Davis</b><span>2× All-Star · 1999 to 2012</span></figcaption>
+  </figure>
+  <ol class="hero__lines">
+    <li><a href="#play"><i class="hero__ico" aria-hidden="true"></i><b>Ball Knowledge <span data-no></span></b><span>Name today's player in six clues</span></a></li>
+    <li><a href="#matchup"><i class="hero__ico" aria-hidden="true"></i><b data-mu-title>Baron Davis vs. Steve Francis</b><span>Who had the better career?</span></a></li>
+    <li><a href="#archive"><i class="hero__ico" aria-hidden="true"></i><b>89 Feet</b><span>Credited as the longest shot in NBA history</span></a></li>
+    <li><a href="#locker"><i class="hero__ico" aria-hidden="true"></i><b>Every player gets a locker</b><span>Baron's is open</span></a></li>
+  </ol>
+  <a class="btn hero__cta" href="#path">Choose your path</a>
+  <span class="deco deco--80s fleer" aria-hidden="true">HOTG<small>Premier</small></span>
+  <p class="deco deco--00s prompts" aria-hidden="true"><span><i>A</i> Select</span><span><i>B</i> Back</span></p>
+  <span class="deco deco--90s barcode" aria-hidden="true"><span>Premier issue</span></span>
+  <span class="deco deco--10s mono" aria-hidden="true"><b>H</b><b>O</b><b>T</b><b>G</b></span>
+  <span class="deco deco--20s corner corner--l" aria-hidden="true">Baron</span><span class="deco deco--20s corner corner--r" aria-hidden="true">Davis</span>
+</section>
+
+<!-- CAREER MENU -->
+<section class="sec paths" id="path" aria-labelledby="path-h">
+  <header class="sec__head"><h2 id="path-h">Choose your path</h2><p>Three ways in. Your rating grows as you go.</p></header>
+  <div class="obj" id="obj"></div>
+  <div class="menu">
+    <div class="menu__list" role="tablist" aria-label="Paths">
+      <button class="menu__item" role="tab" id="t-fan" aria-controls="p-path" aria-selected="true" data-path="fan"><i>01</i><b>Fan</b><span>Play, vote, collect</span></button>
+      <button class="menu__item" role="tab" id="t-hooper" aria-controls="p-path" aria-selected="false" data-path="hooper"><i>02</i><b>Hooper</b><span>For retired players</span></button>
+      <button class="menu__item" role="tab" id="t-editor" aria-controls="p-path" aria-selected="false" data-path="editor"><i>03</i><b>Editor</b><span>Cut the moments</span></button>
+    </div>
+    <div class="menu__panel" id="p-path" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- TODAY -->
+<section class="sec today" id="play" aria-labelledby="play-h">
+  <header class="sec__head"><h2 id="play-h">Today</h2><p>A new game every day. Retired players only.</p></header>
+  <div class="today__grid">
+    <div class="bk" id="bk">
+      <p class="lab"><span class="acc" data-no>No. 001</span> · <span data-date></span></p>
+      <h3 class="bk__t">Ball Knowledge</h3>
+      <p class="bk__how">Guess the player. Every miss opens the next clue.</p>
+      <ol class="clues" id="clues"></ol>
+      <form class="guess" id="guess" autocomplete="off">
+        <label class="sr" for="gin">Your guess</label>
+        <div class="guess__f"><input id="gin" type="text" placeholder="Type a player" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list"><button class="btn" type="submit">Guess</button></div>
+        <ul class="sug" id="sug" role="listbox" hidden></ul>
+        <p class="guess__left" id="left"></p>
+      </form>
+      <ul class="misses" id="misses" aria-live="polite"></ul>
+      <div class="done" id="done" hidden aria-live="polite"></div>
+    </div>
+    <div class="mu" id="matchup">
+      <div class="mu__box">
+        <span class="deco deco--80s cbs" aria-hidden="true">HOTG<small>SPORTS</small></span>
+        <p class="lab"><span class="acc">Matchup</span> · <span data-date></span></p>
+        <h3 class="mu__q">Who had the better career?</h3>
+        <div class="mu__pick" id="mupick"></div>
+        <div class="tape" id="tape" hidden></div>
+        <p class="fine">Career averages per game.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHIVE -->
+<section class="sec archive" id="archive" aria-labelledby="arc-h">
+  <header class="sec__head"><h2 id="arc-h">The archive</h2><p>Every moment gets a number. These are Baron's.</p></header>
+  <div class="moments" id="moments"></div>
+  <div class="sub">
+    <header class="sub__head"><h3>From the editors</h3><p>Every edit is credited to the channel that cut it.</p></header>
+    <div class="cuts" id="edits"></div>
+  </div>
+</section>
+
+<!-- LOCKERS -->
+<section class="sec locker" id="locker" aria-labelledby="lk-h">
+  <header class="sec__head"><h2 id="lk-h">Lockers</h2><p>Every player gets one: his moments, his story, his drops.</p></header>
+  <div class="locker__grid">
+    <button class="card" type="button" id="opencard" aria-haspopup="dialog">
+      <span class="card__win"><img src="img/baron-cut.webp" width="717" height="837" alt="" loading="lazy"><span class="card__team" aria-hidden="true">Warriors</span></span>
+      <span class="card__name"><b>Baron Davis</b><span>Warriors · Point guard</span></span>
+      <span class="deco deco--80s fleer fleer--sm" aria-hidden="true">HOTG<small>Premier</small></span>
+    </button>
+    <div class="file">
+      <p class="lab"><span class="acc">Locker open</span> · Point guard · 1999 to 2012</p>
+      <h3 class="file__n">Baron Davis</h3>
+      <dl class="file__line" id="lk-line"></dl>
+      <p class="file__road" id="lk-roadline"></p>
+      <ul class="file__hon" id="lk-hon"></ul>
+      <button class="btn" type="button" id="openlocker" aria-haspopup="dialog">Open his locker</button>
+    </div>
+    <div class="invite">
+      <img src="img/invite-baron.webp" width="1000" height="1250" alt="A typed invitation letter on a painted blue basketball court, addressed to Baron Davis, ending: Your locker is open." loading="lazy">
+      <h3>Played in the league?</h3>
+      <p>Your locker is open. Every player gets a letter like this one.</p>
+      <a class="btn btn--line" href="#join" data-role="Player">Request your invite</a>
+    </div>
+  </div>
+  <div class="vote">
+    <header class="sub__head"><h3>Who should we invite next?</h3><p>One vote a day.</p></header>
+    <ul class="vote__list" id="vote"></ul>
+  </div>
+</section>
+
+<!-- OLD HEAD: answers only from what HOTG has on file -->
+<section class="sec oldhead" id="oldhead" aria-labelledby="oh-h">
+  <header class="sec__head"><h2 id="oh-h">Ask the Old Head</h2><p>He only answers from the archive, and he shows his source.</p></header>
+  <div class="oh">
+    <form class="oh__f" id="ohf" autocomplete="off">
+      <label class="sr" for="ohq">Your question</label>
+      <input id="ohq" type="text" placeholder="Ask about Baron's career, a moment, a matchup">
+      <button class="btn" type="submit">Ask</button>
+    </form>
+    <div class="oh__try" id="ohtry"></div>
+    <div class="oh__out" id="ohout" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- DROPS -->
+<section class="sec drops" id="drops" aria-labelledby="dr-h">
+  <header class="sec__head"><h2 id="dr-h">Drops</h2><p>Numbered. Never restocked.</p></header>
+  <div class="drops__grid">
+    <div class="drop">
+      <div class="drop__stage"><img id="inkball" src="img/ball-black.webp" width="1100" height="1100" alt="The Official Archive Ball, black ink" loading="lazy"></div>
+      <div class="drop__body">
+        <p class="lab"><span class="acc">Edition 001</span> · <span id="inkname">Black ink</span></p>
+        <h3>Official Archive Ball</h3>
+        <p>One stamp, five inks. Every ball is numbered.</p>
+        <div class="inks" role="radiogroup" aria-label="Choose your ink" id="inks"></div>
+        <a class="btn" href="#join" data-role="Fan">Join the drop</a>
+        <p class="fine">Price on release.</p>
+      </div>
+    </div>
+    <div class="drop drop--written">
+      <img src="img/ball-written-comp.webp" width="1000" height="1250" alt="Concept: a basketball with Baron Davis's road written on it in marker" loading="lazy">
+      <div class="drop__body">
+        <p class="lab"><span class="acc">One of one</span> · Player drop</p>
+        <h3>The player's ball</h3>
+        <p>The player writes his road on a game ball, in his own hand. One ball, one buyer.</p>
+        <p class="fine">Shown as a concept. The real one is written by Baron.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="join" id="join" aria-labelledby="join-h">
+  <h2 id="join-h">Join HOTG</h2>
+  <p class="join__lede">One game a day. New moments. First look at every drop.</p>
+  <div class="deco deco--20s daily" id="daily" aria-hidden="true"></div>
+  <form class="join__f" id="joinf">
+    <fieldset class="roles"><legend class="sr">I'm a</legend>
+      <label><input type="radio" name="role" value="Fan" checked><span>Fan</span></label>
+      <label><input type="radio" name="role" value="Player"><span>Hooper</span></label>
+      <label><input type="radio" name="role" value="Editor"><span>Editor</span></label>
+    </fieldset>
+    <div class="join__row"><label class="sr" for="jin">Email or phone</label><input id="jin" name="contact" type="text" inputmode="email" placeholder="Email or phone" required><button class="btn" type="submit">Join</button></div>
+    <p class="join__ok" id="joinok" hidden aria-live="polite"></p>
+  </form>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="foot__huge" aria-hidden="true">HOTG</p>
+  <div class="foot__row">
+    <p>History of the Game<br><span class="mute">Players. Stories. Culture. Forever.</span></p>
+    <p class="mute">© 2026 History of the Game</p>
+  </div>
+</footer>
+
+<dialog class="player" id="player" aria-label="Video">
+  <div class="player__frame"><iframe id="pframe" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+  <div class="player__bar"><p id="pcap"></p><button class="btn btn--sm" id="pclose" type="button">Close</button></div>
+</dialog>
+
+<dialog class="screen" id="lockscreen" aria-label="Baron Davis's locker">
+  <div class="screen__in">
+    <div class="screen__top"><p class="lab"><span class="acc">Locker</span> · Baron Davis</p><button class="btn btn--sm" type="button" id="lkclose">Back</button></div>
+    <h3 class="screen__n">Baron Davis</h3>
+    <dl class="file__line" id="lk-line2"></dl>
+    <div class="screen__cols">
+      <div><h4>The road</h4><ol class="road" id="lk-road"></ol></div>
+      <div><h4>Honours</h4><ul class="file__hon" id="lk-hon2"></ul><h4>Facts</h4><dl class="facts" id="lk-facts"></dl></div>
+    </div>
+    <p class="fine">Sources: Wikipedia and Basketball-Reference, fetched 27 Oct 2026.</p>
+  </div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="era.js"></script>
+<script src="nav.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

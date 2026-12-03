@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#000000">
+<title>HOTG · Phone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap">
+<script>
+  // era first, before paint: ?era=2010s gives the iOS 7 iPhone 5s, anything else the iOS 18 iPhone
+  (function () {
+    var e = new URLSearchParams(location.search).get('era'); e = e === '2010s' ? '2010s' : '2020s';
+    var d = document.documentElement; d.dataset.era = e; d.dataset.os = e === '2010s' ? 'ios7' : 'ios18';
+    if (matchMedia('(max-width: 700px)').matches) d.classList.add('bare');
+  })();
+</script>
+<link rel="stylesheet" href="phone.css">
+</head>
+<body>
+<div class="room" aria-hidden="true"></div>
+<main class="stage">
+  <div class="device" id="device">
+    <div class="hw" aria-hidden="true"><i class="hw-btn hw-b1"></i><i class="hw-btn hw-b2"></i><i class="hw-btn hw-b3"></i><i class="hw-btn hw-b4"></i></div>
+    <button type="button" class="hw-power" id="power" aria-label="Side button"></button>
+    <div class="glass" aria-hidden="true"><i class="hw-cam"></i><i class="hw-ear"></i></div>
+    <div class="screen" id="screen" data-sb="light">
+      <div class="wall" aria-hidden="true"><img src="" alt="" id="wallimg"></div>
+      <div class="home" id="home"></div>
+      <div class="apps" id="apps"></div>
+      <div class="sb" id="sb" aria-hidden="true"></div>
+      <div class="island" id="island" aria-hidden="true"></div>
+      <div class="banner" id="banner" hidden></div>
+      <div class="lock" id="lock" hidden></div>
+      <div class="kb" id="kb" aria-hidden="true"></div>
+      <div class="hud" id="hud" hidden></div>
+      <div class="alert" id="alert" hidden></div>
+      <div class="homebar" id="homebar"><i></i></div>
+      <button type="button" class="assist" id="assist" aria-label="Home"><i></i></button>
+      <div class="off" id="off" hidden></div>
+    </div>
+    <button type="button" class="hw-home" id="hwhome" aria-label="Home button"></button>
+  </div>
+</main>
+<script src="../../data.js"></script>
+<script src="../roster.js"></script>
+<script src="phone.js"></script>
+</body>
+</html>

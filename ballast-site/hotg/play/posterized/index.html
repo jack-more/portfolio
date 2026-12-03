@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Posterized · HOTG</title>
+<meta name="description" content="Put your boy in a big play. He's the one getting dunked on. Send it to the chat.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+/* Posterized: a big play, with your boy swapped in as the guy getting dunked on (Higgsfield Genjutsu, a video person swap).
+   Demo: one play, a real high-school fast-break dunk from YouTube (Genjutsu refuses NBA broadcast footage).
+   The earlier bobblehead version is toy.html. */
+:root{--bg:#0e0d0b;--card:#f4efe1;--ink:#1b1a17;--mute:#6f6a60;--line:rgba(27,26,23,.18);--hot:#c8642b;
+  --disp:'Archivo',system-ui,sans-serif;--type:'Courier Prime',ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--card);font:400 15px/1.45 var(--type);-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:22px;max-width:1500px;margin:0 auto;padding:22px clamp(14px,2vw,28px) 28px;align-items:start}
+h1{margin:0 0 4px;font:900 clamp(40px,4.4vw,68px)/.86 var(--disp);font-stretch:70%;text-transform:uppercase;letter-spacing:-.005em}
+.sub{margin:0 0 16px;color:#d9d2c6}
+
+/* the clip: before and after, stacked, a handle wipes between them */
+.clip{position:relative;aspect-ratio:16/9;border-radius:10px 10px 0 0;overflow:hidden;background:#000;touch-action:none;user-select:none;cursor:ew-resize}
+.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.clip .after{clip-path:inset(0 0 0 var(--w,50%))}
+.clip .wipe{position:absolute;top:0;bottom:0;left:var(--w,50%);width:0;border-left:2px solid var(--card);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.clip .wipe i{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--card);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.clip .wipe i::before,.clip .wipe i::after{content:"";position:absolute;top:50%;margin-top:-6px;border:6px solid transparent}
+.clip .wipe i::before{left:7px;border-right-color:var(--ink);border-left:0}
+.clip .wipe i::after{right:7px;border-left-color:var(--ink);border-right:0}
+.lbl{position:absolute;top:12px;font:700 12px/1 var(--type);background:rgba(14,13,11,.72);color:var(--card);padding:6px 8px;border-radius:4px;pointer-events:none}
+.lbl--a{left:12px}.lbl--b{right:12px;background:var(--hot);color:#fff}
+.pending{position:absolute;inset:0;display:none;place-items:center;text-align:center;background:rgba(14,13,11,.55);font:700 16px/1.4 var(--type)}
+.clip.wait .pending{display:grid}
+.cap{background:var(--card);color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-radius:0 0 10px 10px;font:700 clamp(14px,1.4vw,22px)/1.2 var(--type)}
+.cap span:last-child{font:900 clamp(14px,1.4vw,22px)/1 var(--disp);font-stretch:80%;letter-spacing:.04em}
+.note{margin:14px 0 0;color:#a9a195;font-size:13px;max-width:78ch}
+.note b{color:#d9d2c6}
+
+.panel{background:var(--card);color:var(--ink);border-radius:12px;padding:18px;display:grid;gap:20px}
+.step{display:grid;gap:10px}
+.step>b{font:900 19px/1 var(--disp);font-stretch:80%;text-transform:uppercase;display:flex;gap:8px;align-items:baseline}
+.step>b i{font:700 12px/1 var(--type);font-style:normal;color:var(--mute)}
+.plays{display:grid;gap:8px}
+.play{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:7px;background:#fffaf0;text-align:left;cursor:pointer}
+.play img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;display:block}
+.play strong{display:block;font:700 15px/1.2 var(--type)}
+.play small{display:block;font-size:12px;color:var(--mute);margin-top:3px}
+.play[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.play[disabled]{cursor:not-allowed}
+.play[disabled] img{filter:grayscale(.6) brightness(.85)}
+.play .tagx{display:inline-block;margin-top:5px;font:700 11px/1 var(--type);color:#9b2c22;background:#f6e1dc;padding:4px 6px;border-radius:4px}
+.who{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center}
+.who img{width:72px;height:92px;object-fit:cover;object-position:50% 12%;border-radius:8px;background:#e6dfcb}
+.who p{margin:0;font-size:13px;color:var(--mute)}
+.who strong{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.up{display:inline-flex;align-items:center;justify-content:center;border:1.5px dashed var(--ink);border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:14px;margin-top:8px}
+.up input{display:none}
+.msg{margin:0;font-size:13px;color:#7a3a17;background:#f6e1dc;border-radius:8px;padding:10px 12px;display:none}
+.msg.on{display:block}
+.go{border:0;cursor:pointer;background:var(--hot);color:#fff;border-radius:999px;padding:16px;font:900 20px/1 var(--disp);font-stretch:80%;text-transform:uppercase;letter-spacing:.02em}
+.go:hover{filter:brightness(1.06)}
+.fine{margin:0;font-size:12px;color:var(--mute)}
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr;padding-top:16px;gap:0}
+  .wrap>section{display:contents}
+  .clip{border-radius:8px 8px 0 0}
+  .panel{order:2;margin-top:18px}
+  .note{order:3}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section>
+    <h1>Posterized</h1>
+    <p class="sub">Put your boy in a big play. Send it to the chat.</p>
+    <div class="clip" id="clip" aria-label="Drag to compare the play before and after the swap">
+      <video class="before" id="va" src="v/play.mp4" poster="v/play.jpg" muted loop playsinline autoplay preload="auto"></video>
+      <video class="after" id="vb" src="v/swap.mp4" poster="v/play.jpg" muted loop playsinline autoplay preload="auto"></video>
+      <span class="lbl lbl--a">The play</span><span class="lbl lbl--b">Your boy in it</span>
+      <div class="wipe" aria-hidden="true"><i></i></div>
+      
+    </div>
+    <div class="cap"><span>Your boy got posterized.</span><span>HOTG</span></div>
+  </section>
+
+  <aside class="panel">
+    <div class="step"><b><i>01</i>The play</b>
+      <div class="plays">
+        <button class="play" type="button" aria-pressed="true">
+          <img src="v/play.jpg" alt="A fast-break dunk over a defender in a high school game">
+          <span><strong>Fast-break poster</strong><small>High school, 9 seconds</small></span>
+        </button>
+      </div>
+    </div>
+    <div class="step"><b><i>02</i>Who's getting dunked on</b>
+      <div class="who"><img id="face" src="v/friend.webp" alt="The photo used for the swap">
+        <div><strong id="fname">Your boy</strong><p>One photo, head to toe.</p>
+          <label class="up">Use your photo<input type="file" id="file" accept="image/*"></label></div></div>
+    </div>
+    <div class="step"><b><i>03</i>Send it</b>
+      <button class="go" type="button" id="send">Send to the chat</button>
+    </div>
+  </aside>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const clip = $('#clip'), va = $('#va'), vb = $('#vb');
+// the wipe
+const setW = x => { const r = clip.getBoundingClientRect(); clip.style.setProperty('--w', Math.min(100, Math.max(0, (x - r.left) / r.width * 100)) + '%') };
+let drag = false;
+clip.addEventListener('pointerdown', e => { drag = true; clip.setPointerCapture(e.pointerId); setW(e.clientX) });
+clip.addEventListener('pointermove', e => { if (drag) setW(e.clientX) });
+clip.addEventListener('pointerup', () => { drag = false });
+// keep the two clips in step
+setInterval(() => { if (!vb.paused && Math.abs(vb.currentTime - va.currentTime) > .06) vb.currentTime = va.currentTime }, 250);
+vb.addEventListener('error', () => clip.classList.add('wait'));
+// your own photo: shown here; the swap itself runs on Higgsfield, not in this page
+$('#file').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  $('#face').src = URL.createObjectURL(f); $('#fname').textContent = 'Your boy';
+});
+// send the swapped clip
+$('#send').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  try {
+    const blob = await (await fetch('v/swap.mp4')).blob(), file = new File([blob], 'posterized.mp4', { type: 'video/mp4' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: 'Your boy got posterized. HOTG' }); return }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'posterized.mp4'; a.click(); b.textContent = 'Saved';
+  } catch (err) { if (err.name !== 'AbortError') b.textContent = 'Not ready yet' }
+});
+</script>
+</body>
+</html>

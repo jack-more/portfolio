@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Your Career · HOTG</title>
+<meta name="description" content="Pick an era. Get drafted. Play a whole NBA career against that era's real numbers.">
+<meta property="og:title" content="Your NBA career, any era · HOTG">
+<meta property="og:description" content="Pick an era, get drafted, and see where you'd have ranked against the real league leaders.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;700&display=swap">
+<style>
+/* Your Career. The Front Row's ticket paper and ink; each era brings its own two colours. */
+:root{
+  --paper:#f2ecdf; --card:#fbf8f1; --ink:#14120f; --mute:#6c655a; --line:rgba(20,18,15,.14);
+  --air:#ff4d1f; --e1:#ff4d1f; --e2:#14120f;
+  --disp:'Archivo',system-ui,sans-serif; --body:'Geist',system-ui,sans-serif; --mono:'Geist Mono',ui-monospace,monospace;
+  --pad:clamp(16px,3vw,40px);
+}
+body[data-era="70s"]{--e1:#d8642a;--e2:#5b3a1e} body[data-era="80s"]{--e1:#e23b6d;--e2:#1d4f91}
+body[data-era="90s"]{--e1:#2bb3a3;--e2:#5a2d82} body[data-era="00s"]{--e1:#f0a01e;--e2:#1f2a44}
+body[data-era="10s"]{--e1:#3a6df0;--e2:#14120f} body[data-era="20s"]{--e1:#ff4d1f;--e2:#2b2a28}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;font:400 16px/1.45 var(--body);background:var(--paper);min-height:100svh}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.disp{font-family:var(--disp);font-weight:900;font-stretch:72%;text-transform:uppercase;letter-spacing:-.01em;line-height:.88}
+.top{background:var(--ink);color:var(--paper);position:sticky;top:0;z-index:10}
+.top .in{max-width:1100px;margin:0 auto;padding:12px var(--pad);display:flex;align-items:center;gap:14px}
+.top a{color:var(--paper);text-decoration:none} .top b{font-family:var(--disp);font-weight:900;font-stretch:80%;font-size:22px;letter-spacing:.02em}
+.top .mono{color:#b9b1a3;font-size:11px}
+.top .sp{flex:1}
+main{max-width:1100px;margin:0 auto;padding:clamp(18px,3vw,36px) var(--pad) 80px}
+
+/* the rail: the whole career, filling in */
+.rail{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin:0 0 22px}
+.rail span{display:grid;place-items:center;height:44px;border-radius:10px;border:2px solid var(--line);font:700 13px/1 var(--mono);color:var(--mute);background:var(--card);position:relative}
+.rail span.done{background:var(--e2);border-color:var(--e2);color:#fff}
+.rail span.now{border-color:var(--e1);color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--e1) 30%,transparent)}
+.rail span small{position:absolute;bottom:-17px;font:500 9.5px/1 var(--mono);color:var(--mute);white-space:nowrap}
+
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);align-items:start;margin-top:30px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:clamp(18px,2.4vw,28px);box-shadow:0 6px 0 var(--ink)}
+.card h1{font-size:clamp(40px,6vw,72px);margin:6px 0 10px} .card h2{font-size:clamp(28px,3.6vw,44px);margin:6px 0 10px}
+.card p{margin:0 0 12px;max-width:52ch}
+.kick{color:var(--e1)}
+.choices{display:grid;gap:10px;margin-top:16px}
+.choices.two{grid-template-columns:1fr 1fr} .choices.three{grid-template-columns:repeat(3,1fr)}
+.ch{text-align:left;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px 16px;transition:transform .12s,box-shadow .12s}
+.ch:hover{transform:translateY(-2px);box-shadow:0 4px 0 var(--ink)} .ch b{display:block;font-family:var(--disp);font-weight:900;font-stretch:78%;text-transform:uppercase;font-size:24px;line-height:.95}
+.ch small{display:block;color:var(--mute);font-size:13px;line-height:1.35;margin-top:6px}
+.ch .mono{color:var(--e1);font-size:10.5px}
+.eras{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.era{text-align:left;border:0;border-radius:16px;padding:16px;color:#fff;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .12s}
+.era:hover{transform:translateY(-3px)} .era b{font-family:var(--disp);font-weight:900;font-stretch:72%;font-size:54px;line-height:.85}
+.era small{font-size:12.5px;line-height:1.35;opacity:.92} .era .mono{font-size:10px;opacity:.8}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--e1);color:#fff;border:0;border-radius:12px;padding:14px 20px;font:800 16px/1 var(--body)}
+.cta.ink{background:var(--ink)} .cta.line{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.reel{height:64px;overflow:hidden;border:2px solid var(--ink);border-radius:14px;background:#fff;margin:14px 0;position:relative}
+.reel div{font:900 34px/64px var(--disp);font-stretch:72%;text-transform:uppercase;text-align:center;will-change:transform}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stat div{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px} .stat b{display:block;font:900 34px/1 var(--disp);font-stretch:72%} .stat span{font:600 11px/1 var(--mono);color:var(--mute);text-transform:uppercase}
+.board{list-style:none;margin:10px 0 0;padding:0;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff}
+.board li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:8px;padding:8px 12px;border-top:1px solid var(--line);font-size:14px;align-items:center}
+.board li:first-child{border-top:0} .board li i{font:700 12px/1 var(--mono);font-style:normal;color:var(--mute)} .board li em{font:700 14px/1 var(--mono);font-style:normal}
+.board li.you{background:var(--e1);color:#fff} .board li.you i{color:#fff}
+.board li span small{color:var(--mute);font-size:12px} .board li.you span small{color:#fff;opacity:.85}
+.note{font-size:12.5px;color:var(--mute);margin-top:8px}
+.log{display:grid;gap:8px} .log div{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px} .log div b{font-family:var(--mono);font-size:11px;color:var(--e1);display:block;margin-bottom:3px;text-transform:uppercase}
+
+/* the host's reaction: a real line from his show */
+.host{background:var(--ink);color:var(--paper);border-radius:20px;padding:16px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start}
+.host img{width:72px;height:92px;margin-top:-18px;object-fit:contain;object-position:50% 100%;background:radial-gradient(ellipse 46% 22% at 50% 90%,var(--e1) 98%,transparent 100%)}
+.host q{display:block;font:600 17px/1.35 var(--body);quotes:"“" "”"} .host .mono{color:var(--e1);font-size:10.5px;display:block;margin-bottom:6px}
+.host small{display:block;color:#b9b1a3;font-size:12px;margin-top:8px} .host button{background:none;border:1.5px solid #5a5249;border-radius:999px;color:var(--paper);font-size:12px;padding:6px 10px;margin-top:8px}
+.side{display:grid;gap:14px;position:sticky;top:80px}
+.stage:has(.side:empty){grid-template-columns:1fr} .stage:has(.side:empty) .eras{grid-template-columns:repeat(6,1fr)} .stage:has(.side:empty) .era{min-height:230px}
+.final{background:var(--e2);color:#fff;border-color:var(--e2);box-shadow:0 6px 0 var(--ink)}
+.final .kick{color:var(--e1)} .final .stat div{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)} .final .stat span{color:#d9d2c6}
+.verdict{display:inline-block;background:var(--e1);color:#fff;padding:8px 14px;border-radius:999px;font:800 15px/1 var(--body);margin:4px 0 12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+@media (max-width:820px){
+  .stage{grid-template-columns:1fr} .side{position:static}
+  .eras,.stage:has(.side:empty) .eras{grid-template-columns:1fr 1fr} .stage:has(.side:empty) .era{min-height:150px} .choices.three,.choices.two{grid-template-columns:1fr}
+  .rail span{height:36px;font-size:11px} .rail span small{display:none}
+}
+</style>
+</head>
+<body data-era="">
+<header class="top"><div class="in"><a href="../shows/"><b>HOTG</b></a><span class="mono">Your career</span><span class="sp"></span><a class="mono" href="../shows/">Front Row →</a></div></header>
+<main>
+  <div class="rail" id="rail"></div>
+  <div class="stage"><section id="main"></section><aside class="side" id="side"></aside></div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// the eras: you're drafted in the first season of the decade (the 70s start in 1973-74, the first season NBA.com's leaders go back to)
+const ERAS = [
+  { id: '70s', y: 1973, name: "The '70s", line: 'Short shorts, no three-point line, the ABA across town.' },
+  { id: '80s', y: 1980, name: "The '80s", line: 'Magic and Bird. The three-point line is brand new.' },
+  { id: '90s', y: 1990, name: "The '90s", line: 'Jordan. Hand-checking. Every possession is a fight.' },
+  { id: '00s', y: 2000, name: 'The 2000s', line: 'Shaq and Kobe, straight out of high school is still allowed.' },
+  { id: '10s', y: 2010, name: 'The 2010s', line: 'Superteams, pace and space, the three takes over.' },
+  { id: '20s', y: 2020, name: 'The 2020s', line: 'Bubble ball, heliocentric stars, everybody shoots.' },
+];
+const POS = { G: { name: 'Guard', cats: ['pts', 'ast'], line: 'Run the show. Points and assists.' }, W: { name: 'Wing', cats: ['pts', 'reb'], line: 'Get buckets. Scoring first.' }, B: { name: 'Big', cats: ['reb', 'pts'], line: 'Own the paint. Boards and points.' } };
+const COLLEGES = ['Duke', 'North Carolina', 'Kentucky', 'Kansas', 'UCLA', 'Michigan State', 'Georgetown', 'Syracuse', 'Indiana', 'Louisville', 'Arizona', 'UConn', 'Villanova', 'Michigan', 'Texas', 'Gonzaga', 'Memphis', 'Florida', 'Ohio State', 'Wake Forest', "St. John's", 'UNLV', 'Cal', 'Marquette', 'Oregon', 'Baylor', 'LSU', 'Alabama', 'Georgia Tech', 'Cincinnati'];
+const CHECK = [['C', 'College'], ['D', 'Draft'], ['22', 'Ages 22–24'], ['25', '25–27'], ['28', '28–30'], ['31', '31–33'], ['34', '34–36'], ['R', 'Retire'], ['H', 'Hall']];
+
+let D = null, PANEL = {}, NAMES = {}, G = null;
+// seeded random, so a career can be replayed from its link
+const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 };
+let R = Math.random;
+const pick = a => a[Math.floor(R() * a.length)];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const seasonOf = y => { const s = `${y}-${String(y + 1).slice(2)}`; return D.seasons.includes(s) ? s : D.seasons[D.seasons.length - 1] };
+const real = y => D.seasons.includes(`${y}-${String(y + 1).slice(2)}`);
+const TEAMS = y => D.teams[seasonOf(y)];                       // [name, wins, losses, 2 champion / 1 finals / 0], best record first
+const rowOf = (y, n) => TEAMS(y).find(t => t[0] === n);
+const rec = t => `${t[1]}–${t[2]}`;
+
+/* a season: where your number would have ranked on that season's real leaderboard */
+function seasonLine(y, t, age, usage) {
+  const s = seasonOf(y), ageF = age < 25 ? .86 : age < 31 ? 1 : age < 34 ? .86 : .66, out = { y, s, real: real(y) };
+  for (const c of ['pts', 'reb', 'ast']) {
+    const L = D[c][s], main = POS[G.pos].cats.indexOf(c), weight = main === 0 ? 1 : main === 1 ? .82 : .45;
+    const q = clamp(t * ageF * weight + usage + (R() - .5) * .14, 0, 1);       // 1 = the best in the league that year
+    const rank = Math.round(1 + (1 - q) * (L.length * 1.6));
+    let v; if (rank <= L.length) v = L[rank - 1][2]; else v = +(L[L.length - 1][2] * (.35 + .55 * (L.length * 1.6 - rank + L.length) / (L.length * 1.6))).toFixed(1);
+    out[c] = { v: Math.max(0.8, v), rank: rank <= L.length ? rank : null };
+  }
+  return out;
+}
+const MAIN = () => POS[G.pos].cats[0];
+
+/* the host who reacts: a real line from his own show, picked by what just happened */
+const TOPIC = { draft: ['draft', 'drafted', 'rookie', 'college', 'pick'], money: ['money', 'contract', 'paid', 'check', 'bag', 'max'], ring: ['ring', 'championship', 'title', 'won', 'finals'], trade: ['trade', 'traded', 'team', 'leave', 'left'], stay: ['loyal', 'loyalty', 'stay', 'city', 'home'], big: ['buckets', 'scoring', 'points', 'mvp', 'best', 'goat'], bust: ['bench', 'cut', 'minutes', 'bust', 'hurt', 'injury'], retire: ['retire', 'retired', 'retirement', 'legacy', 'hall', 'last'] };
+function react(topic) {
+  const want = TOPIC[topic] || [], ks = Object.keys(PANEL).filter(k => NAMES[k]);
+  let best = [], bs = -1;
+  for (const k of ks) PANEL[k].forEach(l => { if (G.used.has(l.line)) return; const w = (l.line.toLowerCase().match(/[a-z]+/g) || []);
+    const sc = want.reduce((a, x) => a + ((l.tags || []).includes(x) ? 3 : 0) + (w.includes(x) ? 2 : 0), 0) + R() * .9;
+    if (sc > bs + .01) { bs = sc; best = [k, l] } });
+  if (!best.length) return null; G.used.add(best[1].line); return { k: best[0], ...best[1] };
+}
+function drawHost(h) {
+  const side = $('#side'); if (!h) return;
+  const el = document.createElement('div'); el.className = 'host';
+  el.innerHTML = `<img src="../room/img/h25/${esc(h.k)}.webp" alt=""><div><span class="mono">${esc(NAMES[h.k].name)} · from his show</span><q>${esc(h.line)}</q>
+    <small>Said on ${esc(NAMES[h.k].show || 'a podcast')}. Real words, not about you.</small>${h.v ? `<button type="button">▶ Hear him say it</button>` : ''}</div>`;
+  if (h.v) el.querySelector('button').onclick = () => new Audio('../shows/' + h.v).play().catch(() => {});
+  side.prepend(el); while (side.children.length > 3) side.lastChild.remove();
+}
+
+function rail() {
+  const at = G.step;
+  $('#rail').innerHTML = CHECK.map(([c, l], i) => `<span class="${i < at ? 'done' : i === at ? 'now' : ''}">${c}<small>${l}</small></span>`).join('');
+}
+const M = html => { $('#main').innerHTML = html };
+
+/* steps */
+function sEra() {
+  G = { step: 0, used: new Set(), seasons: [], rings: 0, mvps: 0, stars: 0, teams: [], log: [] }; document.body.dataset.era = ''; rail(); $('#side').innerHTML = '';
+  const champ = e => { let b = null; for (const s of D.seasons) { const y = +s.slice(0, 4); if (y < e.y || y >= e.y + 10) continue; const r = D.pts[s][0]; if (!b || r[2] > b[2]) b = [...r, s] } return b };
+  M(`<div class="card"><span class="mono kick">HOTG · Your career</span><h1 class="disp">Pick your era.</h1>
+    <p>Get drafted, play every season, and see where you'd have ranked against the real league leaders of your time. The numbers are real, from NBA.com.</p>
+    <div class="eras">${ERAS.map(e => { const c = champ(e); return `<button class="era" data-e="${e.id}" style="background:linear-gradient(160deg,var(--a),var(--b))" data-a><span class="mono">Drafted ${e.y}</span><b>${esc(e.name.replace('The ', ''))}</b><small>${esc(e.line)}${c ? `<br><span class="mono">Best scoring season: ${esc(c[0])}, ${c[2]} · ${c[3]}</span>` : ''}</small></button>` }).join('')}</div></div>`);
+  document.querySelectorAll('.era').forEach(b => { const s = getComputedStyle(document.body); document.body.dataset.era = b.dataset.e; const cs = getComputedStyle(document.body); b.style.setProperty('--a', cs.getPropertyValue('--e1')); b.style.setProperty('--b', cs.getPropertyValue('--e2')); document.body.dataset.era = '';
+    b.onclick = () => { G.era = ERAS.find(e => e.id === b.dataset.e); document.body.dataset.era = G.era.id; G.step = 0; sPos() } });
+}
+function sPos() {
+  rail();
+  M(`<div class="card"><span class="mono kick">${esc(G.era.name)} · drafted ${G.era.y}</span><h2 class="disp">What do you play?</h2>
+    <div class="choices three">${Object.entries(POS).map(([k, p]) => `<button class="ch" data-p="${k}"><b>${p.name}</b><small>${p.line}</small></button>`).join('')}</div></div>`);
+  document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { G.pos = b.dataset.p; sCollege() });
+}
+function sCollege() {
+  G.step = 0; rail();
+  const prep = G.era.y < 2006 && G.era.y >= 1974;   // straight from high school was allowed 1975 to 2005
+  const list = [...COLLEGES, ...(prep ? ['Straight from high school'] : []), 'Overseas pro'];
+  M(`<div class="card"><span class="mono kick">Step 1 · College</span><h2 class="disp">Spin your school.</h2>
+    <div class="reel"><div id="reel">${list.map(c => `<div>${esc(c)}</div>`).join('')}</div></div>
+    <button class="cta" id="spin">Spin</button></div>`);
+  $('#spin').onclick = () => {
+    $('#spin').disabled = true; const n = list.length, end = Math.floor(R() * n), turns = 3, tot = turns * n + end;
+    const reel = $('#reel'); reel.innerHTML = Array.from({ length: tot + 1 }, (_, i) => `<div>${esc(list[i % n])}</div>`).join('');
+    reel.animate([{ transform: 'translateY(0)' }, { transform: `translateY(-${tot * 64}px)` }], { duration: 2200, easing: 'cubic-bezier(.15,.75,.2,1)', fill: 'forwards' });
+    G.college = list[end]; setTimeout(() => { G.step = 1; sDraft() }, 2700);
+  };
+}
+function sDraft() {
+  rail();
+  const top = ['Duke', 'North Carolina', 'Kentucky', 'Kansas', 'UCLA', 'Straight from high school'].includes(G.college);
+  G.pickN = clamp(Math.round((top ? 1 : 4) + Math.pow(R(), top ? 1.9 : 1.3) * 56), 1, 60);
+  G.t = clamp(.97 - G.pickN * .0075 + (R() - .5) * .3, .12, 1);   // talent: the pick is a guess, not a promise
+  const now = TEAMS(G.era.y).map(t => t[0]), prev = (real(G.era.y - 1) ? TEAMS(G.era.y - 1) : TEAMS(G.era.y)).filter(t => now.includes(t[0])).reverse();
+  G.team = prev[clamp(Math.floor(G.pickN / 60 * prev.length + (R() - .5) * 6), 0, prev.length - 1)][0]; G.teams.push(G.team);
+  G.log.push(['Draft', `${G.era.y}: No. ${G.pickN} pick, ${G.team}, out of ${G.college}.`]);
+  M(`<div class="card"><span class="mono kick">Step 2 · Draft night ${G.era.y}</span>
+    <h2 class="disp">With the ${G.pickN}${['th', 'st', 'nd', 'rd'][(G.pickN % 100 > 10 && G.pickN % 100 < 14) || G.pickN % 10 > 3 ? 0 : G.pickN % 10]} pick, the ${esc(G.team)} select…</h2>
+    <p>You. ${G.pos === 'B' ? 'A big' : G.pos === 'G' ? 'A guard' : 'A wing'} out of ${esc(G.college)}. ${G.pickN <= 5 ? 'The city expects a franchise player.' : G.pickN <= 30 ? 'First round. Earn your minutes.' : 'Second round. Nothing is guaranteed.'}</p>
+    <button class="cta" id="go">Play ages 22–24</button></div>`);
+  drawHost(react('draft'));
+  $('#go').onclick = () => block(0);
+}
+const AGES = [22, 25, 28, 31, 34];
+function block(i, choice) {
+  G.step = 2 + i; rail();
+  const age0 = AGES[i], y0 = G.era.y + (age0 - 22);
+  const usage = choice === 'money' ? .06 : choice === 'contender' ? -.05 : 0;
+  const lines = []; let rings = 0;
+  for (let k = 0; k < 3; k++) {
+    const y = y0 + k, ln = seasonLine(y, G.t, age0 + k, usage); lines.push(ln); G.seasons.push(ln);
+    const r = ln[MAIN()].rank;
+    if (r && r <= 12) G.stars++;
+    if (r && r <= 2 && G.t > .8 && R() < .45) { G.mvps++; ln.mvp = 1 }
+    const tr = rowOf(y, G.team); if (!tr && TEAMS(y).length) { G.team = pick(TEAMS(y))[0] }   // the franchise moved or folded: you go elsewhere
+    const row = rowOf(y, G.team) || [G.team, 41, 41, 0], wp = row[1] / Math.max(1, row[1] + row[2]); ln.team = row;
+    const chance = (row[3] === 2 ? .72 : row[3] === 1 ? .3 : Math.pow(wp, 4) * .25) + G.t * .06;
+    if (R() < chance) { G.rings++; rings++; ln.ring = 1 }
+    G.t = clamp(G.t + (age0 < 28 ? (R() - .35) * .08 : (R() - .6) * .08), .1, 1);
+  }
+  const avg = c => (lines.reduce((a, l) => a + l[c].v, 0) / 3).toFixed(1);
+  const best = lines.reduce((b, l) => (l[MAIN()].rank || 999) < (b[MAIN()].rank || 999) ? l : b, lines[0]);
+  const c = MAIN(), L = D[c][best.s], rk = best[c].rank;
+  const near = rk ? L.slice(Math.max(0, rk - 3), rk + 2).map((r, j) => [Math.max(0, rk - 3) + j + 1, r]) : L.slice(0, 3).map((r, j) => [j + 1, r]);
+  const lab = { pts: 'points', reb: 'rebounds', ast: 'assists' }[c];
+  let board = near.map(([n, r]) => n === rk ? '' : `<li><i>${n}</i><span>${esc(r[0])} <small>${esc(r[1])}</small></span><em>${r[2]}</em></li>`);
+  const you = `<li class="you"><i>${rk || '—'}</i><span>You <small>${esc(G.team)}</small></span><em>${best[c].v}</em></li>`;
+  if (rk) board.splice(near.findIndex(([n]) => n === rk), 1, you); else board.push(you);
+  const evs = lines.filter(l => l.ring || l.mvp).map(l => `${l.s}: ${l.ring ? `Champion with the ${l.team[0]} (${rec(l.team)}${l.real ? ', real record' : ''})` : ''}${l.ring && l.mvp ? ' and ' : ''}${l.mvp ? 'MVP' : ''}`);
+  G.log.push([`Ages ${age0}–${age0 + 2}`, `${avg('pts')} pts, ${avg('reb')} reb, ${avg('ast')} ast with the ${G.team}.${evs.length ? ' ' + evs.join('. ') + '.' : ''}`]);
+  const last = i === AGES.length - 1;
+  M(`<div class="card"><span class="mono kick">Ages ${age0}–${age0 + 2} · ${lines[0].s} to ${lines[2].s} · ${esc(G.team)}</span>
+    <h2 class="disp">${rk && rk <= 3 ? 'One of the best in the league.' : rk && rk <= 12 ? 'An All-Star.' : rk ? 'A real rotation player.' : 'Fighting for minutes.'}</h2>
+    <div class="stat"><div><b>${avg('pts')}</b><span>Points</span></div><div><b>${avg('reb')}</b><span>Rebounds</span></div><div><b>${avg('ast')}</b><span>Assists</span></div></div>
+    <span class="mono">Your best year, ${best.s}: ${lab} per game, on that season's real leaderboard${best.real ? '' : ' (that season hasn\'t been played yet, so this is the 2024–25 board)'}</span>
+    <ol class="board">${board.join('')}</ol>
+    ${evs.length ? `<p style="margin-top:14px"><b>${evs.join(' · ')}</b></p>` : ''}
+    ${last ? `<div class="row"><button class="cta" id="next">Retire</button></div>` : offers(i)}</div>`);
+  drawHost(react(rings ? 'ring' : rk && rk <= 5 ? 'big' : rk ? 'trade' : 'bust'));
+  if (last) $('#next').onclick = sRetire;
+  else document.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+    const o = b.dataset.o; if (o !== 'stay') { G.team = b.dataset.t; G.teams.push(G.team) }
+    G.log.push(['Decision', o === 'stay' ? `Stayed with the ${G.team}.` : `Signed with the ${G.team} (${o === 'money' ? 'the money' : 'a contender'}).`]);
+    if (i === 3) return sFarewell();
+    block(i + 1, o) });
+}
+function offers(i) {
+  // the offers come in the summer: teams are judged by the season that just ended
+  const yNext = G.era.y + AGES[i + 1] - 22, last = TEAMS(yNext - 1), names = TEAMS(yNext).map(t => t[0]);
+  const ok = last.filter(t => names.includes(t[0]) && t[0] !== G.team);
+  const b = pick(ok.slice(0, 5)), a = pick(ok.slice(-8).filter(t => t !== b));
+  const cur = names.includes(G.team) ? G.team : pick(names); G.team = cur; const cr = rowOf(yNext - 1, cur);
+  const ls = seasonOf(yNext - 1);
+  return `<p style="margin-top:16px"><b>Your contract is up.</b> Three offers, with each team's record in ${ls}:</p><div class="choices three">
+    <button class="ch" data-o="money" data-t="${esc(a[0])}"><span class="mono">The money · ${rec(a)}</span><b>${esc(a[0])}</b><small>The biggest offer. A bad team, all the shots you want.</small></button>
+    <button class="ch" data-o="contender" data-t="${esc(b[0])}"><span class="mono">The contender · ${rec(b)}</span><b>${esc(b[0])}</b><small>Less money, fewer shots, a real chance at a ring.</small></button>
+    <button class="ch" data-o="stay" data-t="${esc(cur)}"><span class="mono">Stay${cr ? ' · ' + rec(cr) : ''}</span><b>${esc(cur)}</b><small>Loyalty. The city loves you.</small></button></div>`;
+}
+function sFarewell() {
+  G.step = 6; rail();
+  M(`<div class="card"><span class="mono kick">Age 34</span><h2 class="disp">One more run?</h2><p>Your body says maybe. Your agent says there's one more contract out there.</p>
+    <div class="choices two"><button class="ch" id="f1"><span class="mono">Farewell ride</span><b>Three more years</b><small>Every arena gives you a tribute video. Your numbers will dip.</small></button>
+    <button class="ch" id="f2"><span class="mono">Clean exit</span><b>Retire now</b><small>Go out on your terms, before the league catches up.</small></button></div></div>`);
+  drawHost(react('retire'));
+  $('#f1').onclick = () => block(4, 'stay'); $('#f2').onclick = sRetire;
+}
+function sRetire() {
+  G.step = 8; rail();
+  const c = MAIN(), best = G.seasons.reduce((b, l) => (l[c].rank || 999) < (b[c].rank || 999) ? l : b, G.seasons[0]);
+  const avg = k => (G.seasons.reduce((a, l) => a + l[k].v, 0) / G.seasons.length).toFixed(1);
+  const score = G.rings * 2 + G.mvps * 3 + G.stars;
+  const verdict = score >= 16 ? 'First-ballot Hall of Famer' : score >= 10 ? 'Hall of Famer' : score >= 5 ? 'Fan favourite, not a Hall of Famer' : 'Journeyman';
+  const lab = { pts: 'scoring', reb: 'rebounding', ast: 'assists' }[c];
+  G.result = { era: G.era.id, pos: G.pos, college: G.college, pick: G.pickN, teams: [...new Set(G.teams)], yrs: G.seasons.length, rings: G.rings, mvps: G.mvps, stars: G.stars, ppg: avg('pts'), rpg: avg('reb'), apg: avg('ast'), best: [best.s, best[c].rank, best[c].v, c], verdict };
+  const link = location.origin + location.pathname + '#c=' + btoa(unescape(encodeURIComponent(JSON.stringify(G.result))));
+  history.replaceState(null, '', link);
+  final(G.result, link, true);
+  drawHost(react('retire'));
+}
+function final(r, link, mine) {
+  document.body.dataset.era = r.era; const era = ERAS.find(e => e.id === r.era);
+  if (!G) G = { step: 8, used: new Set() }; G.step = 9; rail();
+  const lab = { pts: 'scoring', reb: 'rebounding', ast: 'assists' }[r.best[3]];
+  const text = `My HOTG career (${era.name}): No. ${r.pick} pick out of ${r.college}. ${r.yrs} seasons, ${r.ppg}/${r.rpg}/${r.apg}, ${r.rings} ring${r.rings === 1 ? '' : 's'}, ${r.mvps} MVP${r.mvps === 1 ? '' : 's'}. ${r.verdict}.`;
+  M(`<div class="card final"><span class="mono kick">${esc(era.name)} · ${POS[r.pos].name} · ${esc(r.college)}</span>
+    <h1 class="disp">${esc(r.verdict)}</h1>
+    <span class="verdict">No. ${r.pick} pick · ${r.yrs} seasons · ${r.rings} ring${r.rings === 1 ? '' : 's'} · ${r.mvps} MVP${r.mvps === 1 ? '' : 's'}</span>
+    <div class="stat"><div><b>${r.ppg}</b><span>Points</span></div><div><b>${r.rpg}</b><span>Rebounds</span></div><div><b>${r.apg}</b><span>Assists</span></div></div>
+    <p>Best year: ${esc(r.best[0])}, ${r.best[2]} a game, ${r.best[1] ? `No. ${r.best[1]} in the league in ${lab}` : `outside the top ${lab} list`}. Teams: ${r.teams.map(esc).join(', ')}.</p>
+    <div class="row">${mine ? `<button class="cta" id="share">Send it to the group chat</button>` : ''}<button class="cta ${mine ? 'line' : ''}" id="again" style="${mine ? 'color:#fff;border-color:#fff' : ''}">${mine ? 'Play another' : 'Play your own career'}</button></div>
+    <p class="note" style="color:#d9d2c6">Every season is measured against that season's real league leaders, and your teams play their real records (NBA.com). Your career is a simulation.</p></div>
+    ${mine ? `<div class="card" style="margin-top:16px"><span class="mono kick">Your career, start to finish</span><div class="log" style="margin-top:10px">${G.log.map(([a, b]) => `<div><b>${esc(a)}</b>${esc(b)}</div>`).join('')}</div></div>` : ''}`);
+  if (mine) $('#share').onclick = async () => { try { if (navigator.share) await navigator.share({ title: 'My HOTG career', text, url: link }); else { await navigator.clipboard.writeText(text + ' ' + link); $('#share').textContent = 'Copied. Paste it in the chat.' } } catch {} };
+  $('#again').onclick = () => { history.replaceState(null, '', location.pathname); sEra() };
+}
+
+Promise.all(['data.json?v=1105b', '../shows/panel.json?v=1104k', '../shows/shows.json', '../room/img/h25/bodies.json'].map(f => fetch(f).then(r => r.json()).catch(() => ({})))).then(([d, p, shows]) => {
+  D = d; PANEL = p || {};
+  const slug = n => n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const B0 = { 'Baron Davis': 'baron', 'Stephen Jackson': 'jackson', 'Matt Barnes': 'barnes', 'Jason Richardson': 'jrich', 'Paul Pierce': 'pierce', 'Tony Allen': 'tallen', 'Blake Griffin': 'blake', 'Kevin Garnett': 'kg', 'Gilbert Arenas': 'gil', 'Nick Young': 'nick' };
+  for (const s of (Array.isArray(shows) ? shows : [])) for (const h of s.hosts) { const k = B0[h.name] || (h.name === "Shaquille O'Neal" ? 'shaquille-o-neal' : slug(h.name)); if (PANEL[k] && !NAMES[k]) NAMES[k] = { name: h.name, show: s.name } }
+  for (const [n, k] of Object.entries(B0)) if (PANEL[k] && !NAMES[k]) NAMES[k] = { name: n, show: k === 'baron' ? 'The Locker Room' : null };
+  const m = location.hash.match(/#c=(.+)/);
+  if (m) { try { const r = JSON.parse(decodeURIComponent(escape(atob(m[1])))); G = null; final(r, location.href, false); return } catch {} }
+  sEra();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>t3d</title>
+<script type="importmap">{"imports":{"three":"/hero/vendor/three.module.min.js"}}</script>
+<style>html,body{margin:0;background:#000}#stage{position:relative;width:100vw;height:100vh}#stage canvas{display:block}</style>
+</head><body><div id="stage"></div>
+<script type="module">
+import { createTable } from './table3d.js';
+const P = ['baron','blake','barnes','jackson','kg','pierce','gil','nick','jrich','tallen'].map(k => ({ k, body: k, head: k }));
+window.T = await createTable(document.getElementById('stage'), { players: P, lineup: ['baron','gil','nick','jackson','barnes','pierce'], bench: ['blake','kg','jrich','tallen'], onPick: k => console.log('pick', k), phone: innerWidth < 700 });
+window.ready = true;
+</script></body></html>

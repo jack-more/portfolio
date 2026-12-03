@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Posterized · HOTG</title>
+<meta name="description" content="Put your boy under the dunk and send it to the group chat.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+/* Posterized: a genjutsu for the group chat. Your friend's face goes on the bobblehead getting dunked on; a real player's head (or yours) dunks.
+   Everything happens on the device: the photo is never uploaded anywhere. */
+:root{--bg:#0e0d0b;--card:#f4efe1;--ink:#1b1a17;--mute:#6f6a60;--line:rgba(27,26,23,.18);--hot:#c8642b;
+  --disp:'Archivo',system-ui,sans-serif;--type:'Courier Prime',ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--card);font:400 15px/1.45 var(--type);-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:22px;padding:20px;min-height:100svh;align-items:start}
+h1{margin:0 0 4px;font:900 clamp(40px,4.4vw,68px)/.86 var(--disp);font-stretch:70%;text-transform:uppercase;letter-spacing:-.005em}
+.sub{margin:0 0 16px;color:#cfc7ba}
+.stage{position:relative;width:min(100%,calc((100svh - 130px) * 1.768));aspect-ratio:2688/1520;border-radius:8px;overflow:hidden;background:#000;container-type:inline-size;user-select:none}
+.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hd{position:absolute;transform:translate(-50%,-100%);transform-origin:50% 100%}
+.hd img{display:block;width:100%;height:auto;transform-origin:50% 92%;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 .5cqw .7cqw rgba(0,0,0,.5))}
+.hd--d img{animation-delay:-1.1s}
+@keyframes bob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.slot{position:absolute;transform:translate(-50%,-100%);display:grid;place-items:center;aspect-ratio:.82;border:3px dashed #f4efe1;border-radius:50%;background:rgba(0,0,0,.35);
+  color:#f4efe1;font:700 clamp(11px,1.1cqw,16px)/1.15 var(--type);text-align:center;padding:8px;cursor:pointer}
+.slot:hover{background:rgba(0,0,0,.55)}
+.cap{position:absolute;left:0;right:0;bottom:0;background:var(--card);color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:1.1cqw 1.6cqw;font:700 clamp(12px,1.6cqw,26px)/1.15 var(--type)}
+.cap span:last-child{font:900 clamp(12px,1.6cqw,26px)/1 var(--disp);font-stretch:80%;letter-spacing:.04em}
+.panel{background:var(--card);color:var(--ink);border-radius:12px;padding:18px;display:grid;gap:18px}
+.step{display:grid;gap:9px}
+.step>b{font:900 19px/1 var(--disp);font-stretch:80%;text-transform:uppercase;display:flex;gap:8px;align-items:baseline}
+.step>b i{font:700 12px/1 var(--type);font-style:normal;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:7px}
+.pick{cursor:pointer;border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 12px 7px 7px;display:flex;align-items:center;gap:7px;font-size:14px}
+.pick img{width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:#ddd}
+.pick[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.pick--txt{padding:8px 13px}
+.field{display:grid;gap:5px;font-size:13px;color:var(--mute)}
+.field input[type=text]{border:1px solid var(--line);background:#fffaf0;border-radius:8px;padding:10px 12px;font-size:16px;color:var(--ink)}
+.up{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;border:2px dashed var(--ink);border-radius:10px;padding:14px;font-weight:700;background:#fffaf0}
+.up:hover{background:#fff}
+.up input{position:absolute;width:1px;height:1px;opacity:0}
+.go{cursor:pointer;border:0;border-radius:999px;background:var(--hot);color:#fff;font:900 20px/1 var(--disp);font-stretch:85%;text-transform:uppercase;padding:16px 18px;letter-spacing:.02em}
+.go:disabled{opacity:.45;cursor:default}
+.note{margin:0;font-size:12px;color:var(--mute)}
+.out{display:none;gap:12px}
+.out.on{display:grid}
+.out img{width:100%;border-radius:8px;border:1px solid var(--line)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts button,.acts a{cursor:pointer;border:1px solid var(--ink);background:transparent;border-radius:999px;padding:10px 14px;font-weight:700;text-decoration:none;color:var(--ink)}
+.acts button.main{background:var(--ink);color:var(--card)}
+/* crop */
+.crop{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px}
+.crop.on{display:flex}
+.crop__box{background:var(--card);color:var(--ink);border-radius:12px;padding:16px;display:grid;gap:12px;width:min(380px,100%)}
+.crop__box b{font:900 20px/1 var(--disp);font-stretch:80%;text-transform:uppercase}
+.crop canvas{width:100%;height:auto;aspect-ratio:400/480;border-radius:8px;background:#222;touch-action:none;cursor:grab}
+.crop input[type=range]{width:100%}
+@media (max-width:860px){.app{grid-template-columns:1fr;padding:14px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <section>
+    <h1>Posterized</h1>
+    <p class="sub">Put your boy under the dunk. Send it to the chat.</p>
+    <div class="stage" id="stage"></div>
+  </section>
+
+  <aside class="panel" aria-label="Make it">
+    <div class="step"><b><i>01</i>Who's getting dunked on</b>
+      <label class="up" id="up">Add his face<input type="file" id="file" accept="image/*"></label>
+      <label class="field">His name<input type="text" id="name" maxlength="24" placeholder="Your boy" autocomplete="off"></label>
+    </div>
+    <div class="step"><b><i>02</i>Who's dunking</b>
+      <div class="row" id="dunkers"></div>
+    </div>
+    <div class="step"><b><i>03</i>The dunk</b>
+      <div class="row" id="scenes"></div>
+    </div>
+    <button class="go" id="go" type="button" disabled>Posterize him</button>
+    <p class="note">The photo stays on your phone. Nothing is uploaded.</p>
+    <div class="out" id="out">
+      <img id="res" alt="Your posterized picture">
+      <div class="acts"><button class="main" type="button" id="send">Send to the chat</button><button type="button" id="copy">Copy</button><a id="dl" download="posterized.jpg" href="#">Save</a></div>
+    </div>
+  </aside>
+</main>
+
+<div class="crop" id="crop" role="dialog" aria-modal="true" aria-label="Line up his face">
+  <div class="crop__box">
+    <b>Line up his face</b>
+    <canvas id="cv" width="400" height="480"></canvas>
+    <label class="field">Zoom<input type="range" id="zoom" min="1" max="4" step="0.01" value="1.4"></label>
+    <div class="acts"><button class="main" type="button" id="use">Use this face</button><button type="button" id="cancel">Cancel</button></div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const HEADS = '../../room/img/heads/';
+/* real headshots (NBA.com / ESPN), internal until licensed. 'me' is the player's own upload. */
+const DUNKERS = [['baron', 'Baron Davis'], ['blake', 'Blake Griffin'], ['jrich', 'Jason Richardson'], ['nick', 'Nick Young'], ['gil', 'Gilbert Arenas'], ['kg', 'Kevin Garnett'], ['me', 'Me']];
+/* slot = [cx %, cy %, blank-head diameter as % of width]; heads sit on the blank bobblehead heads */
+const SCENES = [
+  { k: 'dunk-b', t: 'Over the top', line: (a, b) => `${a} got posterized by ${b}.`, d: [44.4, 16.9, 9.5], v: [66.2, 65.9, 8.6] },
+  { k: 'dunk-c', t: 'Put on the floor', line: (a, b) => `${b} put ${a} on the floor.`, d: [54.5, 10.9, 10.7], v: [71.1, 67.2, 10.5] },
+];
+const K = 1.45, WH = 2688 / 1520;
+let st = { scene: 0, dunker: 'baron', face: null, me: null, picking: 'face' };
+const img = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src });
+
+/* ---------- the live stage ---------- */
+function place([cx, cy, d], k = K) { const dh = d * WH; return `left:${cx}%;top:${(cy + dh * .58).toFixed(2)}%;width:${(d * k).toFixed(2)}%` }
+function name() { return $('#name').value.trim() || 'Your boy' }
+function who() { return st.dunker === 'me' ? 'me' : DUNKERS.find(d => d[0] === st.dunker)[1] }
+function draw() {
+  const S = SCENES[st.scene], dsrc = st.dunker === 'me' ? st.me : HEADS + st.dunker + '.webp';
+  $('#stage').innerHTML = `<img src="${S.k}.webp" alt="Two bobblehead figures in a toy arena: one dunking, one getting dunked on">` +
+    (dsrc ? `<div class="hd hd--d" style="${place(S.d)}"><img src="${dsrc}" alt=""></div>` : `<button class="slot" type="button" data-pick="me" style="${place(S.d, 1.2)}">Add your face</button>`) +
+    (st.face ? `<div class="hd" style="${place(S.v, 1.55)}"><img src="${st.face}" alt=""></div>` : `<button class="slot" type="button" data-pick="face" style="${place(S.v, 1.25)}">Add his face</button>`) +
+    `<div class="cap"><span>${esc(S.line(name(), who()))}</span><span>HOTG</span></div>`;
+  $('#dunkers').innerHTML = DUNKERS.map(([k, n]) => `<button class="pick${k === 'me' ? ' pick--txt' : ''}" type="button" data-d="${k}" aria-pressed="${k === st.dunker}">${k === 'me' ? '' : `<img src="${HEADS}${k}.webp" alt="">`}${esc(n)}</button>`).join('');
+  $('#scenes').innerHTML = SCENES.map((s, i) => `<button class="pick pick--txt" type="button" data-s="${i}" aria-pressed="${i === st.scene}">${esc(s.t)}</button>`).join('');
+  $('#go').disabled = !st.face || (st.dunker === 'me' && !st.me);
+  $('#up').firstChild.textContent = st.face ? 'Change his face' : 'Add his face';
+}
+$('#stage').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (b) { st.picking = b.dataset.pick; $('#file').click() } });
+$('#dunkers').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; st.dunker = b.dataset.d; if (st.dunker === 'me' && !st.me) { st.picking = 'me'; $('#file').click() } draw() });
+$('#scenes').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) { st.scene = +b.dataset.s; draw() } });
+$('#name').addEventListener('input', () => { const c = $('.cap span'); if (c) c.textContent = SCENES[st.scene].line(name(), who()) });
+$('#up').addEventListener('click', () => { st.picking = 'face' });
+
+/* ---------- crop: drag to line up the face in an oval, then cut it out as a sticker ---------- */
+const cv = $('#cv'), cx = cv.getContext('2d');
+let src = null, pos = { x: 0, y: 0 }, drag = null;
+const OV = { x: 200, y: 232, rx: 150, ry: 186 };
+function paint() {
+  const z = +$('#zoom').value, s = Math.max(cv.width / src.width, cv.height / src.height) * z;
+  cx.clearRect(0, 0, cv.width, cv.height);
+  cx.drawImage(src, cv.width / 2 - src.width * s / 2 + pos.x, cv.height / 2 - src.height * s / 2 + pos.y, src.width * s, src.height * s);
+  cx.save(); cx.fillStyle = 'rgba(0,0,0,.55)'; cx.beginPath(); cx.rect(0, 0, cv.width, cv.height); cx.ellipse(OV.x, OV.y, OV.rx, OV.ry, 0, 0, Math.PI * 2); cx.fill('evenodd');
+  cx.strokeStyle = '#f4efe1'; cx.lineWidth = 3; cx.setLineDash([8, 6]); cx.beginPath(); cx.ellipse(OV.x, OV.y, OV.rx, OV.ry, 0, 0, Math.PI * 2); cx.stroke(); cx.restore();
+}
+$('#file').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const u = URL.createObjectURL(f); src = await img(u); pos = { x: 0, y: 0 }; $('#zoom').value = 1.2;
+  $('#crop').classList.add('on'); paint(); e.target.value = '';
+});
+$('#zoom').addEventListener('input', () => src && paint());
+cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, p: { ...pos } }; cv.setPointerCapture(e.pointerId) });
+cv.addEventListener('pointermove', e => { if (!drag) return; const r = cv.width / cv.getBoundingClientRect().width; pos = { x: drag.p.x + (e.clientX - drag.x) * r, y: drag.p.y + (e.clientY - drag.y) * r }; paint() });
+cv.addEventListener('pointerup', () => { drag = null });
+$('#cancel').addEventListener('click', () => $('#crop').classList.remove('on'));
+$('#use').addEventListener('click', () => {
+  // cut the oval out of the un-shaded photo, with a white sticker edge
+  const z = +$('#zoom').value, s = Math.max(cv.width / src.width, cv.height / src.height) * z, pad = 10;
+  const o = document.createElement('canvas'); o.width = OV.rx * 2 + pad * 2; o.height = OV.ry * 2 + pad * 2; const g = o.getContext('2d');
+  g.fillStyle = '#fff'; g.beginPath(); g.ellipse(o.width / 2, o.height / 2, OV.rx + pad - 2, OV.ry + pad - 2, 0, 0, Math.PI * 2); g.fill();
+  g.save(); g.beginPath(); g.ellipse(o.width / 2, o.height / 2, OV.rx, OV.ry, 0, 0, Math.PI * 2); g.clip();
+  g.drawImage(src, cv.width / 2 - src.width * s / 2 + pos.x - (OV.x - OV.rx) + pad, cv.height / 2 - src.height * s / 2 + pos.y - (OV.y - OV.ry) + pad, src.width * s, src.height * s); g.restore();
+  st[st.picking === 'me' ? 'me' : 'face'] = o.toDataURL('image/png');
+  $('#crop').classList.remove('on'); $('#out').classList.remove('on'); draw();
+});
+
+/* ---------- the picture for the chat ---------- */
+async function render() {
+  const S = SCENES[st.scene], W = 1600, H = Math.round(W / WH), CAP = 110;
+  const c = document.createElement('canvas'); c.width = W; c.height = H + CAP; const g = c.getContext('2d');
+  g.drawImage(await img(S.k + '.webp'), 0, 0, W, H);
+  const put = async (srcUrl, [cx, cy, d], k) => {
+    const h = await img(srcUrl), w = d / 100 * W * k, hh = h.height * w / h.width, bottom = cy / 100 * H + d / 100 * W * .58;
+    g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 18; g.shadowOffsetY = 8; g.drawImage(h, cx / 100 * W - w / 2, bottom - hh, w, hh); g.restore();
+  };
+  await put(st.dunker === 'me' ? st.me : HEADS + st.dunker + '.webp', S.d, K);
+  await put(st.face, S.v, 1.55);
+  g.fillStyle = '#f4efe1'; g.fillRect(0, H, W, CAP);
+  g.fillStyle = '#1b1a17'; g.font = '700 40px "Courier Prime", monospace'; g.textBaseline = 'middle';
+  g.fillText(S.line(name(), who()), 36, H + CAP / 2, W - 260);
+  g.font = '900 44px Archivo, sans-serif'; g.textAlign = 'right'; g.fillText('HOTG', W - 36, H + CAP / 2);
+  return c;
+}
+let blob = null;
+$('#go').addEventListener('click', async () => {
+  const c = await render(); blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .9));
+  const u = URL.createObjectURL(blob); $('#res').src = u; $('#dl').href = u; $('#out').classList.add('on');
+  $('#send').hidden = !(navigator.canShare && navigator.canShare({ files: [new File([blob], 'posterized.jpg', { type: 'image/jpeg' })] }));
+  $('#out').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+$('#send').addEventListener('click', async () => {
+  try { await navigator.share({ files: [new File([blob], 'posterized.jpg', { type: 'image/jpeg' })], text: `${SCENES[st.scene].line(name(), who())} Make yours on HOTG.` }) } catch {}
+});
+$('#copy').addEventListener('click', async () => {
+  try { const c = await render(), png = await new Promise(r => c.toBlob(r, 'image/png')); await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]); $('#copy').textContent = 'Copied' }
+  catch { $('#copy').textContent = 'Use Save instead' }
+});
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>HOTG · The eras</title>
+<meta name="description" content="History of the Game, the way you'd have followed it: the paper, the magazine, the computer, the phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+/* The eras frame: one device per decade fills the screen; the dial on top is the only thing that isn't the device.
+   70s-90s print/, 2000s xp/ (the flip phone on phones), 2010s-2020s phone/. Who you can ask in each era: roster.js. */
+:root{--bar:36px;--ink:#efe9df;--mute:#8d867b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b0a09;color:var(--ink);font:500 13px/1 'Geist',system-ui,sans-serif;overflow:hidden}
+.dial{position:fixed;inset:0 0 auto;height:var(--bar);display:flex;align-items:center;gap:18px;padding:0 12px;background:#0b0a09;border-bottom:1px solid rgba(239,233,223,.1);z-index:5}
+.dial a.home{color:var(--ink);text-decoration:none;font-weight:600;letter-spacing:.01em}
+.dial nav{display:flex;gap:2px;margin:0 auto;position:relative}
+.dial button{all:unset;cursor:pointer;padding:9px 12px;color:var(--mute);border-radius:6px;position:relative}
+.dial button:hover{color:var(--ink)}
+.dial button[aria-current=true]{color:var(--ink)}
+.dial button[aria-current=true]::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:#e8552b}
+.dial .who{color:var(--mute);white-space:nowrap;margin-right:96px}
+.dial .who b{color:var(--ink);font-weight:500}
+.dev{position:fixed;inset:var(--bar) 0 0;background:#000}
+.dev iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .45s ease}
+.dev iframe.on{opacity:1}
+/* the games button lives in the dial here, not over the device */
+.hp-tix{top:4px!important;bottom:auto!important;right:8px!important;padding:5px 12px 5px 6px!important;font-size:13px!important;box-shadow:none!important}
+.hp-tix i{width:18px!important;height:18px!important}
+.hp-menu{top:44px!important;bottom:auto!important}
+@media (max-width:700px){
+  .dial{gap:6px;padding:0 6px}
+  .dial a.home,.dial .who{display:none}
+  .dial nav{margin:0 auto 0 0}
+  .dial button{padding:9px 8px}
+  .dial button[aria-current=true]::after{left:8px;right:8px}
+}
+</style>
+</head>
+<body>
+<header class="dial">
+  <a class="home" href="../../">HOTG</a>
+  <nav aria-label="Era" id="eras"></nav>
+  <span class="who" id="who"></span>
+</header>
+<main class="dev" id="dev"></main>
+<script src="roster.js"></script>
+<script>
+// 80s and 90s magazines are off the dial until they're rebuilt (29 Oct); print/?era=80s|90s still loads directly.
+const ERAS = ['70s', '2000s', '2010s', '2020s'];
+const SHORT = { '70s': '70s', '80s': '80s', '90s': '90s', '2000s': '00s', '2010s': '10s', '2020s': '20s' };
+const SRC = e => (['70s', '80s', '90s'].includes(e) ? 'print/' : e === '2000s' ? 'xp/' : 'phone/') + '?era=' + e;
+const dev = document.getElementById('dev'), nav = document.getElementById('eras');
+let era = new URLSearchParams(location.search).get('era'); if (!ERAS.includes(era)) era = '2000s';
+let cur = null;
+function show(e, push) {
+  era = e;
+  nav.innerHTML = ERAS.map(x => `<button type="button" data-e="${x}" aria-current="${x === e}">${SHORT[x]}</button>`).join('');
+  const r = window.HOTG_ROSTER[e]; document.getElementById('who').innerHTML = `Ask <b>${r.name}</b>`;
+  document.title = `HOTG · ${e}`;
+  const f = document.createElement('iframe'); f.src = SRC(e); f.title = `HOTG in the ${e}`; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write; web-share';
+  f.addEventListener('load', () => { f.classList.add('on'); const old = cur; cur = f; if (old && old !== f) setTimeout(() => old.remove(), 500); try { f.contentWindow.focus() } catch {} }, { once: true });
+  dev.append(f);
+  if (push) { const u = new URL(location.href); u.searchParams.set('era', e); history.replaceState(null, '', u) }
+}
+nav.addEventListener('click', ev => { const b = ev.target.closest('[data-e]'); if (b && b.dataset.e !== era) show(b.dataset.e, true) });
+document.addEventListener('keydown', ev => { if (ev.target.closest('input,textarea')) return; const i = ERAS.indexOf(era);
+  if (ev.key === ']' && i < ERAS.length - 1) show(ERAS[i + 1], true); if (ev.key === '[' && i > 0) show(ERAS[i - 1], true) });
+show(era);
+</script>
+<script src="../play.js"></script>
+</body>
+</html>
