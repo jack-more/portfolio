@@ -46,8 +46,6 @@ button{font:inherit;color:inherit}
   background:var(--grain),linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 45%),radial-gradient(ellipse 48% 44% at var(--px) var(--py),var(--pool,rgba(0,0,0,.2)),rgba(0,0,0,0));
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.62),inset 0 0 3px 1px rgba(255,255,255,.4),inset 0 0 30px 4px rgba(255,255,255,.3);transition:box-shadow .35s,background-color .35s}
 .pm.clear .gl{background:var(--grain),linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 40%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 3px 1px rgba(255,255,255,.35),inset 0 0 26px 3px rgba(255,255,255,.22)}
-.pm.frost{-webkit-backdrop-filter:blur(18px) saturate(1.45) brightness(1.06);backdrop-filter:blur(18px) saturate(1.45) brightness(1.06)}
-.pm.frost .gl{background:var(--grain),linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.34))}
 .pm.shade::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(0,52,110,.56),rgba(0,52,110,.26) 45%,rgba(0,52,110,0) 78%);pointer-events:none}
 .pm.hov .gl{background-color:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),inset 0 0 4px 2px rgba(255,255,255,.7),inset 0 0 46px 10px rgba(255,255,255,.45)}
 .pm.open .gl{background-color:rgba(255,255,255,.36);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),inset 0 0 4px 2px rgba(255,255,255,.7),inset 0 0 60px 14px rgba(255,255,255,.5)}
@@ -190,7 +188,7 @@ const STATS = [['$50M+','in ad spend managed'],['$10K→$1.2M+','a month in sale
 
 // ---------- the wall, top to bottom: each stretch has its own light ----------
 const ZONES = [
-  { id:'hero', kind:'hero', nav:'Ballast', deep:'#0A4F86', base:'#2F7FBF', light:[] },
+  { id:'hero', kind:'hero', nav:'Ballast', deep:'#B84A06', base:'#F8A24A', light:['#FFB347','#F6900D','#FFD08A','#FFC069','#F7A04A','#FFCF7A'] },
   { id:'services', kind:'buy', nav:'Services', deep:'#2A1C9E', base:'#ACA1FA', light:['#C4BAFF','#A596FF','#DCD5FF','#AE9FFF','#BBCDFF','#D4BBFF'] },
   { id:'sko', kind:'proof', deep:'#1A56C9', nav:'DTC wellness', base:'#7CC3F5', light:['#A9E6FF','#6FAEF5','#D6F4FF','#7FB2F2','#8FD6FF','#EAF9FF'],
     k:'Proof of work · Creative + paid social', title:'DTC wellness', s:'Name under NDA.', r:'$10K to $1.2M+ a month in sales',
@@ -239,7 +237,7 @@ const LAY = {
     book:[{t:1,r:[0,0,.6,.62]},{r:[.6,0,.4,.31]},{i:0,r:[.6,.31,.4,.31]},{r:[0,.62,.3,.38]},{i:1,r:[.3,.62,.3,.38]},{r:[.6,.62,.4,.38]}]
   },
   m: {
-    hero:[{h:1,r:[0,0,1,.43]},{fld:1,r:[0,.43,1,.21]},{st:1,r:[0,.64,1,.15]},{st:0,r:[0,.79,.5,.21]},{st:2,r:[.5,.79,.5,.21]}],
+    hero:[{h:1,r:[0,0,1,.68]},{st:1,r:[0,.68,1,.14]},{st:0,r:[0,.82,.5,.18]},{st:2,r:[.5,.82,.5,.18]}],
     sko:[{t:1,r:[0,0,1,.19]},{ad:0,r:[0,.19,1,.26]},{ad:1,r:[0,.45,.34,.35]},{ad:2,r:[.34,.45,.33,.35]},{ad:3,r:[.67,.45,.33,.35]},{i:0,r:[0,.8,.5,.2]},{i:1,r:[.5,.8,.5,.2]}],
     toyota:TOY_M, studios:[{t:1,r:[0,0,1,.15]},{ad:0,r:[0,.15,1,.25]},{ad:1,r:[0,.4,.5,.17]},{ad:2,r:[.5,.4,.5,.17]},{ad:3,r:[0,.57,1,.2]},{i:0,r:[0,.77,.5,.23]},{i:1,r:[.5,.77,.5,.23]}],
     hotg:[{t:1,r:[0,0,1,.16]},{ad:0,r:[0,.16,1,.26]},{ad:1,r:[0,.42,.5,.42]},{ad:2,r:[.5,.42,.5,.21]},{ad:3,r:[.5,.63,.5,.21]},{i:0,r:[0,.84,.5,.16]},{i:1,r:[.5,.84,.5,.16]}],
@@ -284,7 +282,7 @@ function heights(){
 const rectOf = (z,r) => { const x=Math.round(X0+r[0]*WI), y=Math.round(z.top+r[1]*z.h);
   return {x, y, w:Math.round(X0+(r[0]+r[2])*WI)-x, h:Math.round(z.top+(r[1]+r[3])*z.h)-y}; };
 const put = (el,R) => { el.style.left=R.x+'px'; el.style.top=R.y+'px'; el.style.width=R.w+'px'; el.style.height=R.h+'px'; };
-function placeScene(){ geo(); put(scene,{x:X0,y:B+F,w:WI,h:HB}); scene.querySelector('.plate').style.top=Math.round(HB*(mode==='m'?.64:.72))+'px'; }
+function placeScene(){ geo(); const h=Math.round(HB*(mode==='m'?.68:.72)); put(scene,{x:X0,y:B+F,w:WI,h}); scene.querySelector('.plate').style.top=h+'px'; }
 
 // ---------- palm shadows (after the ZUMA renderer), fixed to the wall ----------
 function leaf(ctx,x,y,ang,len,wid){const c=Math.cos(ang),s=Math.sin(ang),tx=x+c*len,ty=y+s*len,px=-s*wid,py=c*wid;
@@ -311,7 +309,7 @@ function build(){
   stop(); geo(); heights();
   wall.style.height=wallH+'px'; placeScene();
   [Ll,Lg,Lf,Lk,Lu].forEach(l=>l.innerHTML=''); panes=[]; gG=[]; gU=[]; frE=[];
-  const ext=Math.round(H*.4);
+  const ext=Math.round(H*.22);
   ZONES.forEach((z,zi) => {
     const deep=hex(z.deep), base=hex(z.base), hot=hex(z.light[0]||z.base);
     z.vars=`--pool:${rgb(deep,.3)};--hot:${rgb(mix(hot,[255,255,255],.1),.8)};--hotA:${rgb(mix(hot,[255,255,255],.4),.55)};--hotB:${rgb(hot,.3)}`;
@@ -343,8 +341,8 @@ function pane(z,zi,e,g,u){
   m.style.setProperty('--px',(25+Math.random()*50)+'%'); m.style.setProperty('--py',(30+Math.random()*50)+'%');
   let media='', words='';
   if(e.h){ m.classList.add('clear','shade');
-    words=`<div class="ty top hero"><img class="lockup" src="/lockup.png?v=5" width="1400" height="591" alt="Ballast"><h1>Your partner in performance marketing + growth.</h1></div>`; }
-  else if(e.fld){ m.classList.add('clear'); if(mode==='m') words=`<div class="ty"><a class="go hot" href="/#book">Book a call →</a></div>`; }
+    words=`<div class="ty top hero"><img class="lockup" src="/lockup.png?v=5" width="1400" height="591" alt="Ballast"><h1>Your partner in performance marketing + growth.</h1>${mode==='m'?'<a class="go hot" href="/#book">Book a call →</a>':''}</div>`; }
+  else if(e.fld){ m.classList.add('clear'); }
   else if(e.st!=null){ m.classList.add('frost'); const s=STATS[e.st]; words=`<div class="ty stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`; }
   else if(e.hc){ m.classList.add('frost'); words=`<div class="ty"><a class="go" href="/#book">Book a call →</a><a class="lk" href="#sko">Work ↓</a></div>`; }
   else if(e.bt){ words=`<div class="ty top"><h2>Services</h2><p class="s">Here’s what you’re paying for</p></div>`; }
