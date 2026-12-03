@@ -136,13 +136,14 @@ button{font:inherit;color:inherit}
 .pu .x{right:10px;width:36px;font:500 18px Geist}
 
 /* the homepage's floating pill nav */
-.nav{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:rgba(254,253,248,.93);-webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3);border-radius:999px;box-shadow:0 0 18px 10px rgba(255,255,255,.72),0 0 48px 22px rgba(255,255,255,.28)}
+.nav{position:fixed;left:50%;top:18px;transform:translateX(-50%);transition:transform .35s ease,opacity .35s ease;background:rgba(254,253,248,.93);-webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3);border-radius:999px;box-shadow:0 0 18px 10px rgba(255,255,255,.72),0 0 48px 22px rgba(255,255,255,.28)}
 .nav__links{display:flex;gap:clamp(22px,3.2vw,46px);padding:13px clamp(22px,2.6vw,34px)}
 .nav__links a{position:relative;font:500 15px/1 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:#0A0D18;padding:6px 2px;text-decoration:none}
 .nav__links a::before,.nav__links a::after{content:"";position:absolute;width:5px;height:5px;opacity:0;transition:opacity .15s}
 .nav__links a::before{left:-7px;top:-5px;border-left:1.5px solid #B6E61E;border-top:1.5px solid #B6E61E}
 .nav__links a::after{right:-7px;bottom:-5px;border-right:1.5px solid #B6E61E;border-bottom:1.5px solid #B6E61E}
 .nav__links a:hover::before,.nav__links a:hover::after,.nav__links a:focus-visible::before,.nav__links a:focus-visible::after,.nav__links a.on::before,.nav__links a.on::after{opacity:1}
+.nav.away{transform:translate(-50%,calc(-100% - 30px));opacity:0}
 @media (max-width:760px){.nav{top:12px}.nav__links{gap:18px;padding:11px 18px}.nav__links a{font-size:13px;letter-spacing:.04em}}
 .lockup{display:block;width:clamp(140px,11vw,210px);height:auto;margin-bottom:clamp(16px,2.6vh,28px);filter:drop-shadow(0 6px 22px rgba(6,28,96,.45))}
 .plate{position:absolute;left:0;right:0;bottom:0;pointer-events:none}
@@ -466,6 +467,10 @@ function onScroll(){ if(sr) return; sr=requestAnimationFrame(()=>{ sr=0;
   const hot=hex(z.light[0]||z.base); document.documentElement.style.setProperty('--hot',rgb(mix(hot,[255,255,255],.1),.8));
 }); }
 addEventListener('scroll',onScroll,{passive:true});
+// the nav steps out of the way while you read down the page, and comes back when you scroll up
+{ const nv=document.querySelector('.nav'); let ly=scrollY;
+  addEventListener('scroll',()=>{ const y=scrollY, d=y-ly; if(Math.abs(d)<6) return;
+    nv.classList.toggle('away', d>0 && y>H*.5 && !nv.matches(':focus-within')); ly=y; },{passive:true}); }
 addEventListener('keydown',e=>{ if(e.key==='Escape') stop(); });
 addEventListener('pointermove',e=>{ if(e.pointerType==='touch') return;
   spot.style.transform=`translate(${e.clientX}px,${e.clientY}px) translate(-50%,-50%)`;
