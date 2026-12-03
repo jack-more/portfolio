@@ -39,6 +39,9 @@ header nav a.cta{background:var(--orange);color:#fff}
 .w .scr{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .5s ease .1s;background:var(--deep)}
 .w .scr video,.w .scr iframe{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;display:block}
 .w .scr video{width:100%;height:100%;object-fit:cover}
+.w .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s,transform 3.2s ease-out}
+.w .scr img.cur{opacity:1;transform:scale(1)}
+.w .scr img.contain{object-fit:contain;padding:12%}
 .w .scr .tint{position:absolute;inset:0;background:var(--mid);mix-blend-mode:soft-light;opacity:.7;pointer-events:none}
 .w .scr .lit{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 45%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),inset 0 0 26px rgba(255,255,255,.25);pointer-events:none}
 .w.on .scr{opacity:1}.w.ad.on .cue{opacity:0}
@@ -51,6 +54,8 @@ header nav a.cta{background:var(--orange);color:#fff}
 .ty .v{font:800 clamp(17px,1.9vw,24px)/1.1 Geist,sans-serif;letter-spacing:-.02em}
 .ty .s{font:400 14px/1.35 Geist,sans-serif;color:rgba(21,22,27,.75);max-width:36ch}
 .pn[data-shape=tall] .ty h2{font-size:clamp(26px,3vw,40px)}
+.pn[data-shape=hotg] .ty h2{font-size:clamp(30px,3.8vw,50px)}
+@media (max-width:759px){.pn[data-shape=hotg] .ty h2{font-size:26px}}
 .ty .d{font:500 13px "Geist Mono",monospace;color:var(--deep)}
 .ty.out{opacity:0;transform:translateY(6px)}
 .ty.info{opacity:0;transform:translateY(8px)}
@@ -86,10 +91,23 @@ const LAYOUT = {
             {ad:1, r:[0,.505,1,.2475]}, {ad:2, r:[0,.7525,1,.2475]} ], bars:[[0,.505,.62]] } },
   tall: { d: { ar: 1180/620, r: [ {t:1, r:[0,0,.4,.2]}, {r:[.4,0,.2,.2]}, {r:[.6,0,.2,.2]}, {r:[.8,0,.2,.2]},
             {ad:0, r:[0,.2,.2,.8]}, {ad:1, r:[.2,.2,.2,.8]}, {ad:2, r:[.4,.2,.2,.8]}, {ad:3, r:[.6,.2,.2,.8]}, {ad:4, r:[.8,.2,.2,.8]} ], bars:[[.4,.2,.6]] },
-          m: { ar: 358/776, r: [ {t:1, r:[0,0,.5,.18]}, {r:[.5,0,.5,.18]}, {ad:0, r:[0,.18,.5,.41]}, {ad:1, r:[.5,.18,.5,.41]}, {ad:2, r:[0,.59,.5,.41]}, {ad:3, r:[.5,.59,.5,.41]} ], bars:[[.5,.59,.5]] } }
+          m: { ar: 358/776, r: [ {t:1, r:[0,0,.5,.18]}, {r:[.5,0,.5,.18]}, {ad:0, r:[0,.18,.5,.41]}, {ad:1, r:[.5,.18,.5,.41]}, {ad:2, r:[0,.59,.5,.41]}, {ad:3, r:[.5,.59,.5,.41]} ], bars:[[.5,.59,.5]] } },
+  // HOTG: every pane takes its own bloom colour (c indexes the panel's tiles)
+  hotg: { d: { ar: 1180/640, r: [ {t:1, c:0, r:[0,0,.34,.5]}, {ad:0, c:2, r:[.34,0,.46,.5]}, {ad:1, c:1, r:[.8,0,.2,1]},
+            {c:3, r:[0,.5,.2,.5]}, {c:1, r:[.2,.5,.2,.5]}, {ad:2, c:0, r:[.4,.5,.2,.5]}, {ad:3, c:3, r:[.6,.5,.2,.5]} ], bars:[[0,.5,.8]] },
+          m: { ar: 358/743, r: [ {t:1, c:0, r:[0,0,1,.1507]}, {ad:0, c:2, r:[0,.1507,1,.2706]}, {ad:1, c:1, r:[0,.4213,.5,.4307]},
+            {ad:2, c:0, r:[.5,.4213,.5,.2153]}, {ad:3, c:3, r:[.5,.6366,.5,.2154]}, {c:3, r:[0,.852,.5,.148]}, {c:1, r:[.5,.852,.5,.148]} ], bars:[[0,.4213,1]] } }
 };
 
 const PANELS = [
+  { id:'hotg', pal:['#FFF0C4','#EDBE4A','#4A3216'], shape:'hotg', behind:'palm', seed:5, bseed:12, fa:.6,
+    tiles:[['#FFF0C4','#EDBE4A','#8A6410'],['#FFD6D6','#F0566A','#8E1424'],['#D3DAFF','#6577E6','#1C2A80'],['#CDF2D6','#3FBC66','#0F5E28']],
+    k:'Brand · show · merch', title:'History of the Game', short:'HOTG', s:'A basketball media company: the look, the live show, the shop and the game.',
+    info:[['What we did','Brand identity, live show graphics, merch and the app'],['Where it lives','On air, in the shop, on your phone']],
+    ads:[{src:'/work/sports/hotg-live.mp4',poster:'/work/sports/hotg-live-poster.webp',silent:1,t:'Live show graphics',d:'On-air lower thirds'},
+         {img:['/work/sports/hotg-live.webp'],fit:'contain',t:'The app',d:'Fan cards, levels, XP'},
+         {img:['hotg-tees','hotg-ringer','hotg-jacket','hotg-cap','hotg-pin'].map(n=>'/work/sports/'+n+'.webp?v=3'),t:'Merch',d:'Tees, ringers, jackets, caps, pins'},
+         {img:['/work/sports/hotg-seal.webp?v=3','/work/sports/hotg-mark.webp'],t:'Game seals',d:'Knicks vs Pacers, East Finals 2025'}] },
   { id:'toyota', pal:['#FFDCC6','#FF7B2E','#A23E05'], shape:'wide', behind:'palm', seed:11, bseed:4,
     k:'Paid media · National', title:'Toyota', s:'Asian American and African American drivers, nationwide.',
     info:[['Result','4× ROAS, held at scale'],['What we did','Paid media, national'],['Who it reached','Asian American + African American segments']],
@@ -128,18 +146,22 @@ function paint(P, el, lay){
   const W=Math.round(el.clientWidth*dpr*sk), H=Math.round(el.clientHeight*dpr*sk);
   const cv=el.querySelector('.base'); cv.width=W; cv.height=H;
   const ctx=cv.getContext('2d'), img=ctx.createImageData(W,H), px=img.data, R=rng(P.seed), G=rng(99), rim=5*dpr*sk*1.4;
-  lay.r.forEach(t=>{
+  const panes=el.querySelectorAll('.w');
+  lay.r.forEach((t,i)=>{
+    const tp=P.tiles&&t.c!=null?P.tiles[t.c].map(hex):null, tL=tp?tp[0]:L, tbase=tp?mix(tp[0],tp[1],.5):base;
+    const tdeep=tp?mix(tp[1],tp[2],.42):deepPool, tlight=tp?mix(tp[0],tbase,.35):lightPool;
+    if(tp&&panes[i]){panes[i].style.setProperty('--mid',css(tbase));panes[i].style.setProperty('--deep',css(tp[2]));}
     const a=Math.round(t.r[0]*W), b=Math.round((t.r[0]+t.r[2])*W), y0=Math.round(t.r[1]*H), y1=Math.round((t.r[1]+t.r[3])*H);
     const w=b-a,h=y1-y0; const cx=(a+b)/2+(R()-.5)*w*.3, cy=(y0+y1)/2+(R()-.5)*h*.3, rx=w*(.26+R()*.16), ry=h*(.26+R()*.16);
-    const pool=R()<.75?deepPool:lightPool, s=.55+R()*.35;
+    const pool=R()<.75?tdeep:tlight, s=.55+R()*.35;
     for(let y=y0;y<y1;y++){const vt=(y-y0)/h;for(let x=a;x<b;x++){const qx=(x-cx)/rx,qy=(y-cy)/ry;
-      let col=mix(base,pool,s*Math.exp(-(qx*qx*qx*qx+qy*qy*qy*qy)*.9)); col=mix(col,L,.22*(1-vt));
-      const e=Math.min(x-a,b-1-x,y-y0,y1-1-y); col=mix(col,L,.38*Math.exp(-e/rim));
+      let col=mix(tbase,pool,s*Math.exp(-(qx*qx*qx*qx+qy*qy*qy*qy)*.9)); col=mix(col,tL,.22*(1-vt));
+      const e=Math.min(x-a,b-1-x,y-y0,y1-1-y); col=mix(col,tL,.38*Math.exp(-e/rim));
       const o=(y*W+x)*4,gr=(G()-.5)*8; px[o]=col[0]+gr;px[o+1]=col[1]+gr;px[o+2]=col[2]+gr;px[o+3]=255;}}
   });
-  ctx.putImageData(img,0,0); fronds(ctx,W,H,P,D,1);
+  ctx.putImageData(img,0,0); fronds(ctx,W,H,P,D,P.fa||1);
   // glass: the same fronds again, laid over a playing ad so it still sits inside the lightbox; the ink bars in front of everything
-  const gv=el.querySelector('.glass'); gv.width=W; gv.height=H; const g=gv.getContext('2d'); fronds(g,W,H,P,D,.8);
+  const gv=el.querySelector('.glass'); gv.width=W; gv.height=H; const g=gv.getContext('2d'); fronds(g,W,H,P,D,.8*(P.fa||1));
   g.globalCompositeOperation='source-over'; g.fillStyle='#15161B'; const th=Math.max(3,Math.round(H*.014));
   lay.bars.forEach(([x,y,w])=>g.fillRect(Math.round(x*W),Math.round(y*H-th/2),Math.round(w*W),th));
   el.style.setProperty('--mid',css(base)); el.style.setProperty('--deep',css(D));
@@ -158,7 +180,7 @@ function build(){
       const b=document.createElement(t.ad!=null&&P.ads[t.ad]?'button':'div'); b.className='w'+(b.tagName==='BUTTON'?' ad':'');
       if(b.tagName==='BUTTON'){b.type='button';b.setAttribute('aria-label','Play '+(P.ads[t.ad].c?P.ads[t.ad].c+' ':'')+P.ads[t.ad].t);}
       Object.assign(b.style,{left:t.r[0]*100+'%',top:t.r[1]*100+'%',width:t.r[2]*100+'%',height:t.r[3]*100+'%'});
-      if(t.t) b.innerHTML=`<div class="ty rest ${mode==='m'?'':'top'}"><span class="k">${esc(P.k)}</span><h2>${esc(P.title)}</h2>${mode==='d'?`<p class="s">${esc(P.s)}</p>`:''}</div><div class="ty info top" data-f="title"></div>`;
+      if(t.t) b.innerHTML=`<div class="ty rest ${mode==='m'?'':'top'}"><span class="k">${esc(P.k)}</span><h2>${esc(mode==='m'&&P.short||P.title)}</h2>${mode==='d'?`<p class="s">${esc(P.s)}</p>`:''}</div><div class="ty info top" data-f="title"></div>`;
       else if(b.tagName==='BUTTON') b.innerHTML=`<div class="scr"></div><span class="cue"><i>▶</i><span>${esc(P.ads[t.ad].t)}</span></span>`;
       else { const f=P.info[slot++]; if(f) b.innerHTML=`<div class="ty info" data-f="${slot-1}"><span class="k">${esc(f[0])}</span><span class="v">${esc(f[1])}</span></div>`; }
       if(b.tagName==='BUTTON') b.addEventListener('click',()=>play(P,el,b,P.ads[t.ad]));
@@ -173,7 +195,7 @@ function build(){
 }
 
 function stop(el){
-  el.classList.remove('playing'); el.querySelectorAll('.w.on').forEach(w=>{w.classList.remove('on');const s=w.querySelector('.scr');setTimeout(()=>{if(!w.classList.contains('on'))s.innerHTML='';},500);});
+  el.classList.remove('playing'); el.querySelectorAll('.w.on').forEach(w=>{w.classList.remove('on');clearInterval(w._tm);const s=w.querySelector('.scr');setTimeout(()=>{if(!w.classList.contains('on'))s.innerHTML='';},500);});
   el.querySelectorAll('.ty.rest').forEach(t=>t.classList.remove('out')); el.querySelectorAll('.ty.info').forEach(t=>t.classList.remove('in'));
   if(live===el) live=null;
 }
@@ -181,12 +203,18 @@ function stop(el){
 function play(P,el,w,ad){
   if(w.classList.contains('on')) return;
   if(live&&live!==el) stop(live);
-  el.querySelectorAll('.w.on').forEach(o=>{o.classList.remove('on');o.querySelector('.scr').innerHTML='';});
+  el.querySelectorAll('.w.on').forEach(o=>{o.classList.remove('on');clearInterval(o._tm);o.querySelector('.scr').innerHTML='';});
   live=el; el.classList.add('playing'); w.classList.add('on');
   const scr=w.querySelector('.scr'), snd=el.querySelector('.snd');
-  if(ad.v){
-    scr.innerHTML=`<video src="/work/health/ads/${ad.v}.mp4" poster="/work/health/ads/${ad.v}.webp" autoplay muted loop playsinline></video><div class="tint"></div><div class="lit"></div>`;
-    snd.classList.add('has'); snd.textContent='Sound on';
+  if(ad.v||ad.src){
+    const src=ad.src||`/work/health/ads/${ad.v}.mp4`, poster=ad.poster||`/work/health/ads/${ad.v}.webp`;
+    scr.innerHTML=`<video src="${src}" poster="${poster}" autoplay muted loop playsinline></video><div class="tint"></div><div class="lit"></div>`;
+    snd.classList.toggle('has',!ad.silent); snd.textContent='Sound on';
+  } else if(ad.img){
+    // stills: a slow crossfade through the set
+    scr.innerHTML=ad.img.map((u,i)=>`<img src="${u}" alt="" class="${i?'':'cur'}${ad.fit?' '+ad.fit:''}">`).join('')+'<div class="tint"></div><div class="lit"></div>';
+    snd.classList.remove('has'); let n=0; const ims=scr.querySelectorAll('img');
+    if(ims.length>1) w._tm=setInterval(()=>{ims[n].classList.remove('cur');n=(n+1)%ims.length;ims[n].classList.add('cur');},2400);
   } else {
     // a 16:9 player sized to cover its pane, whatever the pane's shape
     const W=w.clientWidth,H=w.clientHeight,k=Math.max(W/16,H/9)*1.02;
