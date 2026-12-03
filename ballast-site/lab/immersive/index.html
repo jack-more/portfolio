@@ -47,7 +47,8 @@ button{font:inherit;color:inherit}
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.62),inset 0 0 3px 1px rgba(255,255,255,.4),inset 0 0 30px 4px rgba(255,255,255,.3);transition:box-shadow .35s,background-color .35s}
 .pm.clear .gl{background:var(--grain),linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 40%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 3px 1px rgba(255,255,255,.35),inset 0 0 26px 3px rgba(255,255,255,.22)}
 .pm.frost{-webkit-backdrop-filter:blur(18px) saturate(1.45) brightness(1.06);backdrop-filter:blur(18px) saturate(1.45) brightness(1.06)}
-.pm.frost .gl{background:var(--grain),linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.14))}
+.pm.frost .gl{background:var(--grain),linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.34))}
+.pm.shade::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(0,52,110,.56),rgba(0,52,110,.26) 45%,rgba(0,52,110,0) 78%);pointer-events:none}
 .pm.hov .gl{background-color:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),inset 0 0 4px 2px rgba(255,255,255,.7),inset 0 0 46px 10px rgba(255,255,255,.45)}
 .pm.open .gl{background-color:rgba(255,255,255,.36);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),inset 0 0 4px 2px rgba(255,255,255,.7),inset 0 0 60px 14px rgba(255,255,255,.5)}
 .pm .lamp{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;mix-blend-mode:screen;
@@ -128,20 +129,20 @@ button{font:inherit;color:inherit}
 .pu .x{position:absolute;top:10px;height:36px;border-radius:999px;border:0;background:rgba(255,255,255,.78);color:var(--txt);cursor:pointer;pointer-events:auto;font:500 12px "Geist Mono",monospace}
 .pu .x{right:10px;width:36px;font:500 18px Geist}
 
-/* the band across the top of the room */
-header{position:fixed;left:0;right:0;top:0;height:var(--B,64px);display:flex;align-items:center;gap:18px;padding:0 calc(var(--M,26px) + 6px);background:var(--ink)}
-header img{height:34px;width:auto;display:block}
-nav{display:flex;gap:2px;margin-left:auto}
-nav a{font:500 12px "Geist Mono",monospace;color:rgba(255,255,255,.55);text-decoration:none;padding:8px 11px;border-radius:999px;display:flex;align-items:center;gap:7px;transition:color .3s,background .3s}
-nav a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c,#fff);opacity:.5}
-nav a.on{color:#fff;background:rgba(255,255,255,.08)}nav a.on::before{opacity:1}
-.book{white-space:nowrap;flex:none;font:700 13px "Ballast Tech",Geist,sans-serif;color:#fff;text-decoration:none;padding:10px 16px;border-radius:999px;background:linear-gradient(90deg,#F76A08,#F6900D)}
-.where{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;display:none;font:500 12px "Geist Mono",monospace;color:rgba(255,255,255,.7);margin-left:auto}
-#bar{position:absolute;left:var(--M,26px);right:var(--M,26px);bottom:6px;height:2px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
-#bar i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:rgba(255,255,255,.55)}
-@media (max-width:900px){nav{display:none}.where{display:block}header img{height:28px}
+/* the homepage's floating pill nav */
+.nav{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:rgba(254,253,248,.93);-webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3);border-radius:999px;box-shadow:0 0 18px 10px rgba(255,255,255,.72),0 0 48px 22px rgba(255,255,255,.28)}
+.nav__links{display:flex;gap:clamp(22px,3.2vw,46px);padding:13px clamp(22px,2.6vw,34px)}
+.nav__links a{position:relative;font:500 15px/1 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:#0A0D18;padding:6px 2px;text-decoration:none}
+.nav__links a::before,.nav__links a::after{content:"";position:absolute;width:5px;height:5px;opacity:0;transition:opacity .15s}
+.nav__links a::before{left:-7px;top:-5px;border-left:1.5px solid #B6E61E;border-top:1.5px solid #B6E61E}
+.nav__links a::after{right:-7px;bottom:-5px;border-right:1.5px solid #B6E61E;border-bottom:1.5px solid #B6E61E}
+.nav__links a:hover::before,.nav__links a:hover::after,.nav__links a:focus-visible::before,.nav__links a:focus-visible::after,.nav__links a.on::before,.nav__links a.on::after{opacity:1}
+@media (max-width:760px){.nav{top:12px}.nav__links{gap:18px;padding:11px 18px}.nav__links a{font-size:13px;letter-spacing:.04em}}
+.lockup{display:block;width:clamp(140px,11vw,210px);height:auto;margin-bottom:clamp(16px,2.6vh,28px);filter:drop-shadow(0 6px 22px rgba(6,28,96,.45))}
+.plate{position:absolute;left:0;right:0;bottom:0;pointer-events:none}
+@media (max-width:900px){
   .ty h2{font-size:clamp(28px,8.4vw,42px)}.ty h1{font-size:clamp(32px,9.2vw,50px)}.ty.grp h2{font-size:clamp(28px,8.4vw,40px)}
-  .ty .s{font-size:14px}.ty .v{font-size:15px}.ty .r{font-size:16px}.ty.stat b{font-size:clamp(26px,8vw,38px)}.ty{padding:14px 16px}.ty.stat span{margin-top:6px}.ty .k{margin-bottom:8px}.ty .v{font-size:14.5px}.svc .nm{font-size:22px}.svc .dt{font-size:13.5px}}
+  .ty .s{font-size:14px}.ty .v{font-size:15px}.ty .r{font-size:16px}.ty.stat b{font-size:clamp(26px,8vw,38px)}.ty.hero{padding-top:62px}.lockup{width:112px;margin-bottom:12px}.ty{padding:14px 16px}.ty.stat span{margin-top:6px}.ty .k{margin-bottom:8px}.ty .v{font-size:14.5px}.svc .nm{font-size:22px}.svc .dt{font-size:13.5px}}
 @media (prefers-reduced-motion:reduce){.zl i,.Lf canvas{animation:none}.ty{transition:none!important}}
 </style>
 </head>
@@ -149,13 +150,13 @@ nav a.on{color:#fff;background:rgba(255,255,255,.08)}nav a.on::before{opacity:1}
 <div id="wall">
   <div class="L Ll" id="Ll"></div>
   <div id="spot"></div>
-  <div class="L Ls"><div id="scene"><img class="scene__bg" src="/hero/poppies.webp" width="2400" height="1339" alt="California poppies in bloom under a blue sky"></div></div>
+  <div class="L Ls"><div id="scene"><img class="scene__bg" src="/hero/poppies.webp" width="2400" height="1339" alt="California poppies in bloom under a blue sky"><div class="plate"></div></div></div>
   <div class="L Lg" id="Lg"></div>
   <div class="L Lf" id="Lf"></div>
   <div class="L Lk" id="Lk"></div>
   <div class="L Lu" id="Lu"></div>
 </div>
-<header><img src="/lockup.png" alt="Ballast"><nav id="nav"></nav><span class="where" id="where"></span><a class="book" href="/#book">Book a call</a><div id="bar"><i></i></div></header>
+<header class="nav"><nav class="nav__links" id="nav"><a href="#sko" data-k="2">Work</a><a href="#hotg" data-k="5">Sports</a><a href="#services" data-k="1">Services</a><a href="/notes/">Notes</a></nav></header>
 <script>
 (() => {
 'use strict';
@@ -190,8 +191,8 @@ const STATS = [['$50M+','in ad spend managed'],['$10K→$1.2M+','a month in sale
 // ---------- the wall, top to bottom: each stretch has its own light ----------
 const ZONES = [
   { id:'hero', kind:'hero', nav:'Ballast', deep:'#0A4F86', base:'#2F7FBF', light:[] },
-  { id:'services', kind:'buy', nav:'Services', deep:'#2A1C9E', base:'#6A5CF0', light:['#9C8BFF','#5B3DF5','#C9BEFF','#3423C2','#7FA6FF','#B48BFF'] },
-  { id:'sko', kind:'proof', deep:'#1A56C9', nav:'DTC wellness', base:'#5FB4F2', light:['#9FE3FF','#2E7DF0','#D6F4FF','#1A56C9','#6CCBFF','#EAF9FF'],
+  { id:'services', kind:'buy', nav:'Services', deep:'#2A1C9E', base:'#ACA1FA', light:['#C4BAFF','#A596FF','#DCD5FF','#AE9FFF','#BBCDFF','#D4BBFF'] },
+  { id:'sko', kind:'proof', deep:'#1A56C9', nav:'DTC wellness', base:'#7CC3F5', light:['#A9E6FF','#6FAEF5','#D6F4FF','#7FB2F2','#8FD6FF','#EAF9FF'],
     k:'Proof of work · Creative + paid social', title:'DTC wellness', s:'Name under NDA.', r:'$10K to $1.2M+ a month in sales',
     info:[['Result','$10K to $1.2M+ a month in sales'],['What we did','Creative, creators and paid social on TikTok + Meta']],
     ads:[{src:ADS+'sko-hero.mp4',poster:ADS+'sko-hero.webp',t:'Hero film',d:'Launch spot'},
@@ -200,24 +201,24 @@ const ZONES = [
          {src:ADS+'sko-sophie-35k.mp4',poster:ADS+'sko-sophie-35k.webp',t:'35,000 orders',d:'Creator · social proof'},
          {src:ADS+'sko-founder-1.mp4',poster:ADS+'sko-founder-1.webp',t:'Founder-led',d:'TikTok winner'},
          {src:ADS+'sko-ai-spot.mp4',poster:ADS+'sko-ai-spot.webp',t:'AI spot',d:'TikTok winner'}] },
-  { id:'toyota', kind:'proof', deep:'#B83A06', nav:'Toyota', base:'#FF8F4A', light:['#FF7B2E','#FFC296','#E0450A','#FFDDBF','#FF9A55','#C23A05'],
+  { id:'toyota', kind:'proof', deep:'#B83A06', nav:'Toyota', base:'#FF8F4A', light:['#FF8A45','#FFC296','#F57A3A','#FFDDBF','#FFA265','#F2864A'],
     k:'Paid media · National', title:'Toyota', s:'Asian American and African American drivers, nationwide.', r:'4× ROAS, held at scale',
     info:[['Result','4× ROAS, held at scale'],['Who it reached','Asian American + African American segments']],
     ads:[{yt:'Y_IuBEtfzGM',poster:'/work/brands/toyota-4runner.webp',t:'4Runner'},{yt:'GHA2DH2kEb0',poster:'/work/brands/toyota-tacoma.webp',t:'Tacoma'},
          {yt:'YwdFISPk86E',poster:'/work/brands/toyota-imagine.webp',t:'Camry · Corolla'},{yt:'WotAnYua7-k',poster:'/work/brands/toyota-helping.webp',t:'Tundra · Tacoma'}] },
-  { id:'studios', kind:'proof', deep:'#8A1460', nav:'Studios', base:'#E0569F', light:['#FF5FB8','#B3247A','#FFB3DE','#7A1255','#FF86C8','#F04E9A'],
+  { id:'studios', kind:'proof', deep:'#8A1460', nav:'Studios', base:'#F08CC4', light:['#FF8CCB','#F27AB8','#FFC6E6','#EC6FAE','#FFA3D6','#F78DC2'],
     k:'Distribution', title:'Studios + streamers', short:'Studios', s:'Trailers and promos for Netflix, Disney, Universal and Peacock.',
     info:[['What we did','Trailer and promo distribution on paid social and video'],['For','Netflix, Disney, Universal, Peacock, NBC, STARZPLAY']],
     ads:[{yt:'oqxAJKy0ii4',t:'Squid Game',c:'Netflix'},{yt:'TcMBFSGVi1c',t:'Avengers: Endgame',c:'Disney'},{yt:'HZ7PAyCDwEg',t:'Hobbs & Shaw',c:'Universal'},{yt:'WUydwrPAY-M',t:'Dr. Death',c:'Peacock'}] },
-  { id:'hotg', kind:'proof', deep:'#A3172B', nav:'HOTG', base:'#E9A24E', light:['#F5C400','#F0566A','#EDBE4A','#D7263D','#FFD86B','#FF8A3D'],
+  { id:'hotg', kind:'proof', deep:'#A3172B', nav:'HOTG', base:'#E9A24E', light:['#F5C400','#F57C8A','#EDBE4A','#F06A78','#FFD86B','#FF9A55'],
     k:'Brand · show · merch', title:'History of the Game', short:'HOTG', s:'A basketball media company: the look, the live show, the shop and the app.',
     info:[['What we did','Brand identity, live show graphics, merch and the app'],['Where it lives','On air, in the shop, on your phone']],
     ads:[{src:'/work/sports/hotg-live.mp4',poster:'/work/sports/hotg-live-poster.webp',silent:1,t:'Live show graphics',d:'On-air lower thirds'},
          {img:['/work/sports/hotg-live.webp'],fit:'contain',t:'The app',d:'Fan cards, levels, XP'},
          {img:['hotg-tees','hotg-ringer','hotg-jacket','hotg-cap','hotg-pin'].map(n=>'/work/sports/'+n+'.webp?v=3'),t:'Merch',d:'Tees, ringers, jackets, caps, pins'},
          {img:['/work/sports/hotg-seal.webp?v=3','/work/sports/hotg-mark.webp'],t:'Game seals',d:'Knicks vs Pacers, East Finals 2025'}] },
-  { id:'book', kind:'book', deep:'#C24400', nav:'Book', base:'#F8902F', light:['#F76A08','#F6900D','#FFC069','#E04E00','#FFB347','#FF6A3D'],
-    title:'Book', s:'30 minutes with Jack · Pacific time',
+  { id:'book', kind:'book', deep:'#C24400', nav:'Book', base:'#F8902F', light:['#F88430','#F6A03D','#FFC069','#F5822E','#FFB347','#FF8A5A'],
+    title:'Don’t book a call unless you like sales', s:'30 minutes with Jack · Pacific time',
     info:[['Worked with','Toyota, Starbucks, Netflix, Disney, Universal, Peacock, STARZPLAY'],['Based in','Los Angeles, working everywhere']] }
 ];
 ZONES.forEach(z => { if (z.id==='studios') z.ads.forEach(a => a.poster='/work/yt/'+a.yt+'.webp'); });
@@ -238,7 +239,7 @@ const LAY = {
     book:[{t:1,r:[0,0,.6,.62]},{r:[.6,0,.4,.31]},{i:0,r:[.6,.31,.4,.31]},{r:[0,.62,.3,.38]},{i:1,r:[.3,.62,.3,.38]},{r:[.6,.62,.4,.38]}]
   },
   m: {
-    hero:[{h:1,r:[0,0,1,.46]},{fld:1,r:[0,.46,1,.17]},{st:1,r:[0,.63,1,.16]},{st:0,r:[0,.79,.5,.21]},{st:2,r:[.5,.79,.5,.21]}],
+    hero:[{h:1,r:[0,0,1,.43]},{fld:1,r:[0,.43,1,.21]},{st:1,r:[0,.64,1,.15]},{st:0,r:[0,.79,.5,.21]},{st:2,r:[.5,.79,.5,.21]}],
     sko:[{t:1,r:[0,0,1,.19]},{ad:0,r:[0,.19,1,.26]},{ad:1,r:[0,.45,.34,.35]},{ad:2,r:[.34,.45,.33,.35]},{ad:3,r:[.67,.45,.33,.35]},{i:0,r:[0,.8,.5,.2]},{i:1,r:[.5,.8,.5,.2]}],
     toyota:TOY_M, studios:[{t:1,r:[0,0,1,.15]},{ad:0,r:[0,.15,1,.25]},{ad:1,r:[0,.4,.5,.17]},{ad:2,r:[.5,.4,.5,.17]},{ad:3,r:[0,.57,1,.2]},{i:0,r:[0,.77,.5,.23]},{i:1,r:[.5,.77,.5,.23]}],
     hotg:[{t:1,r:[0,0,1,.16]},{ad:0,r:[0,.16,1,.26]},{ad:1,r:[0,.42,.5,.42]},{ad:2,r:[.5,.42,.5,.21]},{ad:3,r:[.5,.63,.5,.21]},{i:0,r:[0,.84,.5,.16]},{i:1,r:[.5,.84,.5,.16]}],
@@ -258,17 +259,16 @@ const grpOf = vi => vi<5?0:vi<9?1:2;
 const wall=$('#wall'), Ll=$('#Ll'), Lg=$('#Lg'), Lf=$('#Lf'), Lk=$('#Lk'), Lu=$('#Lu'), scene=$('#scene'), spot=$('#spot');
 const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
 if (matchMedia('(hover:none)').matches) document.documentElement.classList.add('touch');
-$('#nav').innerHTML = ZONES.map((z,i)=>({z,i})).filter(o=>o.i>0&&o.z.id!=='book').map(({z,i}) => `<a href="#${z.id}" data-k="${i}" style="--c:${z.light[0]}">${esc(z.nav)}</a>`).join('');
 document.addEventListener('click', e => { const a=e.target.closest('a[href^="#"]'); if(!a) return; const k=ZONES.findIndex(z=>'#'+z.id===a.getAttribute('href')); if(k<0) return; e.preventDefault(); go(k); });
 { const g=document.createElement('canvas'); g.width=g.height=140; const x=g.getContext('2d'), d=x.createImageData(140,140);
   for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=16;}
   x.putImageData(d,0,0); document.documentElement.style.setProperty('--grain',`url(${g.toDataURL()})`); }
 
 // ---------- geometry ----------
-let W, H, mode, B, M, F, X0, WI, HB, wallH;
+let W, H, mode, B, M, F, NAV, X0, WI, HB, wallH;
 function geo(){
   W=innerWidth; H=innerHeight; mode = W/H < 1 || W < 700 ? 'm' : 'd';
-  B = mode==='m'?56:64; M = mode==='m'?10:26; F = mode==='m'?5:8;
+  B = mode==='m'?10:26; M = B; F = mode==='m'?5:8; NAV = mode==='m'?66:80;
   X0=M+F; WI=W-2*X0; HB=Math.max(420,H-B-M-2*F);
   const rs=document.documentElement.style; rs.setProperty('--B',B+'px'); rs.setProperty('--M',M+'px');
 }
@@ -284,7 +284,7 @@ function heights(){
 const rectOf = (z,r) => { const x=Math.round(X0+r[0]*WI), y=Math.round(z.top+r[1]*z.h);
   return {x, y, w:Math.round(X0+(r[0]+r[2])*WI)-x, h:Math.round(z.top+(r[1]+r[3])*z.h)-y}; };
 const put = (el,R) => { el.style.left=R.x+'px'; el.style.top=R.y+'px'; el.style.width=R.w+'px'; el.style.height=R.h+'px'; };
-function placeScene(){ geo(); put(scene,{x:X0,y:B+F,w:WI,h:HB}); }
+function placeScene(){ geo(); put(scene,{x:X0,y:B+F,w:WI,h:HB}); scene.querySelector('.plate').style.top=Math.round(HB*(mode==='m'?.64:.72))+'px'; }
 
 // ---------- palm shadows (after the ZUMA renderer), fixed to the wall ----------
 function leaf(ctx,x,y,ang,len,wid){const c=Math.cos(ang),s=Math.sin(ang),tx=x+c*len,ty=y+s*len,px=-s*wid,py=c*wid;
@@ -315,16 +315,17 @@ function build(){
   ZONES.forEach((z,zi) => {
     const deep=hex(z.deep), base=hex(z.base), hot=hex(z.light[0]||z.base);
     z.vars=`--pool:${rgb(deep,.3)};--hot:${rgb(mix(hot,[255,255,255],.1),.8)};--hotA:${rgb(mix(hot,[255,255,255],.4),.55)};--hotB:${rgb(hot,.3)}`;
-    // the light behind this stretch, fading in over the one above
-    const zl=document.createElement('div'); zl.className='zl'; const top=zi?z.top-ext:0, bot=z.top+z.h+F+ext/2;
-    put(zl,{x:0,y:top,w:W,h:bot-top}); zl.style.background=z.base;
-    if(zi){ const m=`linear-gradient(transparent,#000 ${ext}px)`; zl.style.maskImage=m; zl.style.webkitMaskImage=m; }
-    if(z.light.length){ const chunks=Math.max(1,Math.round(z.h/HB)), per=mode==='m'?4:6;
-      for(let c=0;c<chunks;c++) for(let i=0;i<per;i++){ const b=document.createElement('i'), col=hex(z.light[(i+c*2)%z.light.length]);
-        b.style.left=BL[i][0]+'%'; b.style.top=((z.top-top)+(c+BL[i][1]/100)*z.h/chunks)+'px';
+    // the light behind this stretch, in screen-sized pieces (one huge layer is more than a phone's GPU will draw);
+    // the first piece fades in over the stretch above
+    const top=zi?z.top-ext:0, bot=z.top+z.h+F+ext/2, step=Math.round(H), per=mode==='m'?4:6;
+    for(let y=top, c=0; y<bot; c++){ const first=c===0, h=Math.min(bot-y, first&&zi ? ext+step : step);
+      const zl=document.createElement('div'); zl.className='zl'; put(zl,{x:0,y,w:W,h}); zl.style.background=z.base;
+      if(first&&zi){ const m=`linear-gradient(transparent,#000 ${ext}px)`; zl.style.maskImage=m; zl.style.webkitMaskImage=m; }
+      if(z.light.length) for(let i=0;i<per;i++){ const b=document.createElement('i'), col=hex(z.light[(i+c*2)%z.light.length]);
+        b.style.left=BL[i][0]+'%'; b.style.top=(BL[i][1]*.01*h)+'px';
         b.style.background=`radial-gradient(closest-side,${rgb(col,.95)},${rgb(col,.55)} 45%,${rgb(col,0)})`;
-        b.style.setProperty('--d',(16+i*5)+'s'); b.style.animationDelay=(-i*4-c*3)+'s'; zl.appendChild(b); } }
-    Ll.appendChild(zl);
+        b.style.setProperty('--d',(16+i*5)+'s'); b.style.animationDelay=(-i*4-c*3)+'s'; zl.appendChild(b); }
+      Ll.appendChild(zl); y+=h; }
     // panes
     const g=document.createElement('div'), u=document.createElement('div'); g.className=u.className='zg'; g.style.cssText=u.style.cssText=z.vars;
     Lg.appendChild(g); Lu.appendChild(u); gG.push(g); gU.push(u);
@@ -341,9 +342,9 @@ function pane(z,zi,e,g,u){
   m.className='pm'; w.className='pu'; put(m,R); put(w,R);
   m.style.setProperty('--px',(25+Math.random()*50)+'%'); m.style.setProperty('--py',(30+Math.random()*50)+'%');
   let media='', words='';
-  if(e.h){ m.classList.add('clear');
-    words=`<div class="ty top hero"><h1>Your partner in performance marketing + growth.</h1>${mode==='m'?'<a class="go hot" href="/#book">Book a call →</a>':''}</div>`; }
-  else if(e.fld){ m.classList.add('clear');  }
+  if(e.h){ m.classList.add('clear','shade');
+    words=`<div class="ty top hero"><img class="lockup" src="/lockup.png?v=5" width="1400" height="591" alt="Ballast"><h1>Your partner in performance marketing + growth.</h1></div>`; }
+  else if(e.fld){ m.classList.add('clear'); if(mode==='m') words=`<div class="ty"><a class="go hot" href="/#book">Book a call →</a></div>`; }
   else if(e.st!=null){ m.classList.add('frost'); const s=STATS[e.st]; words=`<div class="ty stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`; }
   else if(e.hc){ m.classList.add('frost'); words=`<div class="ty"><a class="go" href="/#book">Book a call →</a><a class="lk" href="#sko">Work ↓</a></div>`; }
   else if(e.bt){ words=`<div class="ty top"><h2>Services</h2><p class="s">Here’s what you’re paying for</p></div>`; }
@@ -423,14 +424,13 @@ function play(p){
 }
 
 // ---------- the camera: scrolling pans down the wall ----------
-function go(k){ const z=ZONES[k]; scrollTo({top:k?z.top-B-F:0,behavior:reduce?'auto':'smooth'}); }
+function go(k){ const z=ZONES[k]; scrollTo({top:k?z.top-NAV:0,behavior:reduce?'auto':'smooth'}); }
 let cur=-1, sr=0;
 function onScroll(){ if(sr) return; sr=requestAnimationFrame(()=>{ sr=0;
   const c=scrollY+H*.45; let k=0; ZONES.forEach((z,i)=>{ if(c>=z.top-F) k=i; });
-  $('#bar i').style.transform=`scaleX(${Math.min(1,scrollY/Math.max(1,wallH-H))})`;
   if(k===cur) return; cur=k; const z=ZONES[k];
-  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',+a.dataset.k===k));
-  $('#where').textContent = k ? z.nav : '';
+  const sec = k>=5&&k<6 ? 5 : k>=2&&k<5 ? 2 : k===1 ? 1 : -1;
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',+a.dataset.k===sec));
   const hot=hex(z.light[0]||z.base); document.documentElement.style.setProperty('--hot',rgb(mix(hot,[255,255,255],.1),.8));
 }); }
 addEventListener('scroll',onScroll,{passive:true});
@@ -445,7 +445,7 @@ addEventListener('resize',()=>{ if(Math.abs(innerWidth-lw)<2&&Math.abs(innerHeig
   placeScene(); clearTimeout(rt); rt=setTimeout(()=>{ lw=innerWidth; lh=innerHeight; const f=scrollY/Math.max(1,wallH); build(); scrollTo(0,f*wallH); cur=-1; onScroll(); },150); });
 
 build();
-const hk=ZONES.findIndex(z=>'#'+z.id===location.hash); if(hk>0) requestAnimationFrame(()=>scrollTo(0,ZONES[hk].top-B-F));
+const hk=ZONES.findIndex(z=>'#'+z.id===location.hash); if(hk>0) requestAnimationFrame(()=>scrollTo(0,ZONES[hk].top-NAV));
 document.fonts && document.fonts.ready.then(fit);
 })();
 </script>
