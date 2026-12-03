@@ -7,13 +7,13 @@
 <meta name="theme-color" content="#07080D">
 <title>Ballast Night</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Elsie+Swash+Caps&family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="preload" as="image" href="/hero/poppies.webp" fetchpriority="high">
 <script type="importmap">{"imports":{"three":"/hero/vendor/three.module.min.js"}}</script>
 <style>
 @font-face{font-family:"Ballast Tech";src:url(BallastTech-Bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"Ballast Tech";src:url(BallastTech-BoldItalic.woff2) format("woff2");font-weight:700;font-style:italic;font-display:swap}
-:root{--ink:#07080D;--fr:#1B1612;--txt:#0A0D18;--paper:#F3EDE1;--pin:#221C17;--ep:"Elsie Swash Caps",Georgia,serif}
+:root{--ink:#07080D;--fr:#1B1612;--txt:#0A0D18;--paper:#F3EDE1;--pin:#221C17}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--ink)}
 body{color:#fff;font:400 16px/1.45 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-x:hidden}
@@ -25,7 +25,7 @@ button{font:inherit;color:inherit}
 #wall{position:relative;width:100%;overflow:hidden}
 .L{position:absolute;left:0;top:0;width:100%;height:100%}
 .Lg,.Lf,.Lk,.Lu{pointer-events:none}
-.zl{position:absolute;left:0;width:100%;overflow:hidden}
+.zl{position:absolute;left:0;width:100%}
 .zl i{position:absolute;width:80vmax;height:80vmax;border-radius:50%;animation:drift var(--d,22s) ease-in-out infinite alternate;will-change:transform}
 @keyframes drift{from{transform:translate(-50%,-50%) translate(-7vw,-5vh)}to{transform:translate(-50%,-50%) translate(7vw,6vh)}}
 #spot{position:fixed;left:0;top:0;width:64vmax;height:64vmax;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .4s;mix-blend-mode:screen;will-change:transform;
@@ -87,7 +87,7 @@ button{font:inherit;color:inherit}
 .pu.on .cue{opacity:0}
 .ty{position:absolute;inset:0;padding:clamp(16px,2.2vw,34px);display:flex;flex-direction:column;justify-content:flex-end;color:var(--txt)}
 .ty.top{justify-content:flex-start}
-.ty .k{font:400 clamp(16px,1.15vw,19px)/1.2 var(--ep);color:rgba(10,13,24,.78);margin-bottom:clamp(10px,1vw,16px)}
+.ty .k{font:500 12px "Geist Mono",monospace;letter-spacing:.02em;color:rgba(10,13,24,.74);margin-bottom:clamp(10px,1vw,16px)}
 .ty h1,.ty h2{font:italic 700 clamp(36px,4.6vw,82px)/1 "Ballast Tech",Geist,sans-serif;letter-spacing:-.015em;padding-bottom:.08em}
 .ty h1{font-size:clamp(40px,5.6vw,96px);color:#fff;text-shadow:0 1px 2px rgba(0,40,90,.25),0 2px 30px rgba(0,50,110,.35)}
 .ty.hero .k{align-self:flex-start;color:#fff;background:rgba(0,60,120,.32);padding:5px 10px;border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -112,25 +112,25 @@ button{font:inherit;color:inherit}
 .zg.playing .ty.rest{opacity:0;transform:translateY(-6px)}
 .zg.playing .ty.play{opacity:1;transform:none}
 
-/* Services: type on paper, glass only as light */
-.pm.paper{background:var(--paper);box-shadow:inset 0 0 60px rgba(70,45,20,.07)}
+/* Services: one open sheet of paper for the words; glass in blocks around it, bars only between glass */
+.pm.paper{background:var(--paper)}
 .pm.paper::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.7;pointer-events:none}
 .pm.paper .gl,.pm.paper .lamp,.pm.paper .scr{display:none}
-.pm.glow .gl{background:var(--grain),radial-gradient(ellipse 62% 58% at 50% 52%,rgba(255,255,255,.8),rgba(255,255,255,.28) 55%,rgba(255,255,255,0) 88%),linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 45%)}
-.ty.paper{color:var(--pin)}
-.ty.paper h2{color:var(--pin)}
-.ty.paper .s{color:rgba(34,28,23,.74)}
-.ty.paper .ep{font:400 clamp(24px,2vw,36px)/1.15 var(--ep);color:var(--pin);margin-top:clamp(10px,1vw,16px)}
-.ty.paper .s.big{color:var(--pin)}
+.pm.lg .gl{background:var(--grain),radial-gradient(ellipse 58% 52% at var(--px) var(--py),var(--pool),rgba(0,0,0,0) 78%),linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 40%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 0 0 12px 3px rgba(255,255,255,.6),inset 0 0 44px 10px rgba(255,255,255,.28)}
+.ty.paper,.ty.paper h2{color:var(--pin)}
+.ty.paper .lead{margin-top:clamp(10px,1vw,16px);font:400 clamp(20px,1.6vw,28px)/1.3 Geist,sans-serif;color:var(--pin);max-width:30ch}
 .ty.paper .go{background:var(--pin);box-shadow:0 8px 24px rgba(34,28,23,.22)}
-.grpl{position:absolute;inset:0;padding:clamp(22px,2.4vw,42px);color:var(--pin);overflow:hidden}
-.grpl h3{font:400 clamp(40px,3.3vw,60px)/1 var(--ep)}
-.grpl .gs{margin-top:10px;font:400 clamp(15px,1.05vw,17px)/1.45 Geist,sans-serif;color:rgba(34,28,23,.7);max-width:40ch}
-.grpl ul{list-style:none;margin-top:clamp(20px,2.2vw,34px);display:grid;gap:clamp(18px,1.7vw,26px)}
-.grpl li{border-top:1px solid rgba(34,28,23,.16);padding-top:clamp(14px,1.2vw,18px)}
-.grpl b{display:block;font:700 clamp(21px,1.55vw,27px)/1.08 "Ballast Tech",Geist,sans-serif;letter-spacing:-.01em}
-.grpl .l{display:block;margin-top:6px;font:500 clamp(15px,1.02vw,17px)/1.4 Geist,sans-serif}
-.grpl .d{display:block;margin-top:5px;font:400 clamp(14.5px,.96vw,16px)/1.5 Geist,sans-serif;color:rgba(34,28,23,.72);max-width:60ch;text-wrap:pretty}
+.ty.paper .note{margin-top:12px;font-size:clamp(14px,1vw,16px);color:rgba(34,28,23,.62)}
+.svl{position:absolute;inset:0;padding:clamp(30px,3.4vw,64px) clamp(22px,3.4vw,64px) clamp(36px,4vw,72px);color:var(--pin)}
+.svl .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(32px,4vw,80px)}
+.svl h3{font:italic 700 clamp(30px,2.6vw,46px)/1 "Ballast Tech",Geist,sans-serif;letter-spacing:-.015em}
+.svl .gs{margin-top:10px;font:400 clamp(15px,1.05vw,17px)/1.45 Geist,sans-serif;color:rgba(34,28,23,.66)}
+.svl ul{list-style:none;margin-top:clamp(22px,2.2vw,34px);display:grid;gap:clamp(20px,1.8vw,28px)}
+.svl li{border-top:1px solid rgba(34,28,23,.14);padding-top:clamp(14px,1.2vw,18px)}
+.svl b{display:block;font:700 clamp(20px,1.45vw,26px)/1.1 "Ballast Tech",Geist,sans-serif;letter-spacing:-.01em}
+.svl .l{display:block;margin-top:6px;font:500 clamp(15px,1.02vw,17px)/1.4 Geist,sans-serif}
+.svl .d{display:block;margin-top:5px;font:400 clamp(14.5px,.96vw,16px)/1.5 Geist,sans-serif;color:rgba(34,28,23,.7);text-wrap:pretty}
 
 .pu .x{position:absolute;top:10px;height:36px;border-radius:999px;border:0;background:rgba(255,255,255,.78);color:var(--txt);cursor:pointer;pointer-events:auto;font:500 12px "Geist Mono",monospace}
 .pu .x{right:10px;width:36px;font:500 18px Geist}
@@ -148,7 +148,7 @@ button{font:inherit;color:inherit}
 .plate{position:absolute;left:0;right:0;bottom:0;pointer-events:none}
 @media (max-width:900px){
   .ty h2{font-size:clamp(28px,8.4vw,42px)}.ty h1{font-size:clamp(32px,9.2vw,50px)}.ty.grp h2{font-size:clamp(28px,8.4vw,40px)}
-  .ty .s{font-size:14px}.ty .v{font-size:15px}.ty .r{font-size:16px}.ty.stat b{font-size:clamp(26px,8vw,38px)}.ty.hero{padding-top:62px}.lockup{width:112px;margin-bottom:12px}.ty{padding:14px 16px}.ty.stat span{margin-top:6px}.ty .k{margin-bottom:8px}.ty .v{font-size:14.5px}.grpl{padding:22px 18px 26px}.grpl h3{font-size:40px}.ty.paper .ep{font-size:24px}}
+  .ty .s{font-size:14px}.ty .v{font-size:15px}.ty .r{font-size:16px}.ty.stat b{font-size:clamp(26px,8vw,38px)}.ty.hero{padding-top:62px}.lockup{width:112px;margin-bottom:12px}.ty{padding:14px 16px}.ty.stat span{margin-top:6px}.ty .k{margin-bottom:8px}.ty .v{font-size:14.5px}.svl{padding:30px 18px 40px}.svl .cols{grid-template-columns:1fr;gap:52px}.svl h3{font-size:34px}.ty.paper .lead{font-size:19px}}
 @media (prefers-reduced-motion:reduce){.zl i,.Lf canvas{animation:none}.ty{transition:none!important}}
 </style>
 </head>
@@ -234,9 +234,6 @@ const TOY_M = [{t:1,r:[0,0,1,.17]},{ad:0,r:[0,.17,1,.27]},{ad:1,r:[0,.44,.5,.18]
 const LAY = {
   d: {
     hero:[{h:1,r:[0,0,.58,.72]},{fld:1,r:[.58,0,.42,.72]},{st:0,r:[0,.72,.2,.28]},{st:1,r:[.2,.72,.27,.28]},{st:2,r:[.47,.72,.2,.28]},{hc:1,r:[.67,.72,.33,.28]}],
-    services:[{bt:1,r:[0,0,.44,.2]},{gw:1,r:[.44,0,.18,.2]},{bc:1,r:[.62,0,.38,.2]},
-      {gl:0,r:[0,.2,.36,.8]},{gl:1,r:[.36,.2,.34,.62]},{gw:1,r:[.36,.82,.34,.18]},
-      {gl:2,r:[.7,.2,.3,.42]},{gw:1,r:[.7,.62,.3,.2]},{pp:1,r:[.7,.82,.3,.18]}],
     sko:[{t:1,r:[0,0,.28,.5]},{ad:0,r:[.28,0,.5,.6]},{ad:1,r:[.78,0,.22,1]},{i:0,r:[0,.5,.28,.25]},{i:1,r:[0,.75,.28,.25]},{ad:2,r:[.28,.6,.125,.4]},{ad:3,r:[.405,.6,.125,.4]},{ad:4,r:[.53,.6,.125,.4]},{ad:5,r:[.655,.6,.125,.4]}],
     toyota:[{t:1,r:[0,0,.3,.5]},{ad:0,r:[.3,0,.4,.5]},{i:0,r:[.7,0,.3,.25]},{i:1,r:[.7,.25,.3,.25]},{ad:1,r:[0,.5,.4,.5]},{ad:2,r:[.4,.5,.3,.5]},{ad:3,r:[.7,.5,.3,.5]}],
     studios:[{ad:0,r:[0,0,.4,.5]},{ad:1,r:[.4,0,.3,.5]},{t:1,r:[.7,0,.3,.5]},{ad:2,r:[0,.5,.3,.5]},{i:0,r:[.3,.5,.3,.25]},{i:1,r:[.3,.75,.3,.25]},{ad:3,r:[.6,.5,.4,.5]}],
@@ -251,19 +248,37 @@ const LAY = {
     book:[{t:1,r:[0,0,1,.52]},{i:0,r:[0,.52,1,.2]},{r:[0,.72,.5,.28]},{i:1,r:[.5,.72,.5,.28]}]
   }
 };
-// on a phone, Services is one column, measured in pixels: paper rows sized to their words, thin glass between
+// Services is laid out in pixels, like the Casa Loewe poster: a paper header between blocks of glass,
+// every service on one open sheet of paper, then a band of lit glass with brown bars and slots of paper
 let need={};
-function buyPhone(){
-  const rows=[[{bt:1,key:'bt'},need.bt||60],[{bc:1,key:'bc'},need.bc||60],[{gw:1},110]];
-  GRP.forEach((g,gi)=>{ if(gi) rows.push([{gw:1},70]); rows.push([{gl:gi,key:'g'+gi},need['g'+gi]||60]); });
-  const tot=rows.reduce((a,r)=>a+r[1],0); let y=0;
-  return { h:tot, items:rows.map(([e,h])=>{ const o={...e,r:[0,y/tot,1,h/tot]}; y+=h; return o; }) };
+function buyLay(){
+  const d=mode==='d', it=[], bars=[], R=rng(11), TH=d?[22,10,16,7,26,12]:[12,6,9,4,14,7];
+  const hh=d?Math.max(need.bt||0,Math.round(HB*.42)):(need.bt||220), lh=need.ls||900, gh=d?Math.round(HB*.56):300, y2=hh+lh;
+  const g=(x,y,w,h)=>it.push({gw:1,pool:R()<.55,px:[x,y,w,h]});
+  if(d){ const sw=.07, bx=.68;
+    [0,1].forEach(c=>[[0,.28],[.28,.7],[.7,1]].forEach(([a,b])=>g(c*sw/2,a*hh,sw/2,(b-a)*hh)));
+    it.push({bt:1,key:'bt',px:[sw,0,bx-sw,hh]});
+    [0,1,2].forEach(c=>[[0,.6],[.6,1]].forEach(([a,b])=>g(bx+c*(1-bx)/3,a*hh,(1-bx)/3,(b-a)*hh)));
+  } else { const sw=.15;
+    [[0,.36],[.36,.72],[.72,1]].forEach(([a,b])=>g(0,a*hh,sw,(b-a)*hh));
+    it.push({bt:1,key:'bt',px:[sw,0,1-sw,hh]}); }
+  it.push({gl:'all',key:'ls',px:[0,hh,1,lh]});
+  const C=d?[[0,.37],[.37,.62],[.62,.78],[.78,.89],[.89,1]]:[[0,.46],[.46,.74],[.74,1]];
+  const CUT=d?[[.3,.64],[.2,.62,.92],[.42,.62,.7,.92],[.26,.62,.7,.92],[.5,.62,.7,.92]]:[[.42],[.3,.72],[.5,.62,.9]];
+  const PS=d?[[],[.92],[.62,.92],[.62,.92],[.62,.92]]:[[],[],[.5,.9]], pap=(ci,a)=>PS[ci].some(v=>Math.abs(v-a)<.01);
+  C.forEach(([x0,x1],ci)=>{ const cs=[0,...CUT[ci],1];
+    for(let k=0;k<cs.length-1;k++){ const a=cs[k], b=cs[k+1], P=pap(ci,a);
+      if(P) it.push({pp:1,px:[x0,y2+a*gh,x1-x0,(b-a)*gh]}); else g(x0,y2+a*gh,x1-x0,(b-a)*gh);
+      // a brown bar where one piece of glass sits on another, not every time and never the same weight twice in a row
+      if(k&&!P&&!pap(ci,cs[k-1])&&(ci+k)%3!==1){ const t=TH[(ci*2+k)%TH.length]; bars.push({x:x0,y:y2+a*gh-t/2,w:x1-x0,h:t}); } }
+    const t=TH[(ci*3+1)%TH.length]; bars.push({x:x0,y:y2,w:x1-x0,h:t}); });
+  const tot=hh+lh+gh;
+  return { h:tot, bars, items:it.map(o=>({...o,r:[o.px[0],o.px[1]/tot,o.px[2],o.px[3]/tot]})) };
 }
-// grow Services until every paper cell holds its words
-function measureBuy(){ const zi=ZONES.findIndex(z=>z.kind==='buy'), z=ZONES[zi]; let ch=false;
-  panes.filter(p=>p.zi===zi&&p.e.key!==undefined||p.zi===zi&&mode==='d'&&p.e.gl!=null).forEach(p=>{ const el=p.u.firstElementChild; if(!el||!el.lastElementChild) return; const lc=el.lastElementChild, c=lc.offsetTop+lc.offsetHeight+parseFloat(getComputedStyle(el).paddingBottom)+(el.classList.contains('ty')?10:0);
-    if(mode==='d'){ const zh=Math.ceil(c/p.e.r[3])+4; if(zh>z.h+2){ need.d=Math.max(need.d||0,zh); ch=true; } }
-    else { const want=Math.ceil(c)+2; if(want>(need[p.e.key]||60)+1){ need[p.e.key]=want; ch=true; } } });
+function measureBuy(){ const zi=ZONES.findIndex(z=>z.kind==='buy'); let ch=false;
+  panes.filter(p=>p.zi===zi&&p.e.key).forEach(p=>{ const el=p.u.firstElementChild; if(!el||!el.lastElementChild) return; const lc=el.lastElementChild;
+    const c=Math.ceil(lc.offsetTop+lc.offsetHeight+parseFloat(getComputedStyle(el).paddingBottom))+4;
+    if(Math.abs(c-(need[p.e.key]||0))>3){ need[p.e.key]=c; ch=true; } });
   return ch; }
 function layout(){ need={}; build(); for(let i=0;i<4&&measureBuy();i++) build(); }
 const grpOf = vi => vi<5?0:vi<9?1:2;
@@ -288,7 +303,7 @@ function geo(){
 function heights(){
   let y=B+F;
   ZONES.forEach(z => {
-    if(z.kind==='buy'){ if(mode==='m'){ const p=buyPhone(); z.h=p.h; z.items=p.items; } else { z.h=Math.round(Math.max(HB*1.6,1100,need.d||0)); z.items=LAY.d.services; } }
+    if(z.kind==='buy'){ const p=buyLay(); z.h=p.h; z.items=p.items; z.bars=p.bars; }
     else { z.h=HB; z.items=LAY[mode][z.id]; }
     z.top=y; y+=z.h+F;
   });
@@ -363,12 +378,11 @@ function pane(z,zi,e,g,u){
   else if(e.fld){ m.classList.add('clear'); }
   else if(e.st!=null){ m.classList.add('frost'); const s=STATS[e.st]; words=`<div class="ty stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`; }
   else if(e.hc){ m.classList.add('frost'); words=`<div class="ty"><a class="go" href="/#book">Book a call →</a><a class="lk" href="#sko">Work ↓</a></div>`; }
-  else if(e.bt){ m.classList.add('paper'); words=`<div class="ty top paper"><h2>Services</h2><p class="ep">Here’s what you’re paying for</p></div>`; }
-  else if(e.bc){ m.classList.add('paper'); words=`<div class="ty ${mode==='m'?'top':''} cta paper"><p class="s big">Book 30 minutes with Jack · Pacific time</p><a class="go" href="/#book">Book a call →</a></div>`; }
-  else if(e.gl!=null){ m.classList.add('paper'); const G=GRP[e.gl];
-    words=`<div class="grpl"><h3>${esc(G.t)}</h3><p class="gs">${esc(G.s)}</p><ul>${SVC.filter((v,vi)=>grpOf(vi)===e.gl).map(v=>`<li><b>${esc(v[1])}</b><span class="l">${esc(v[2])}</span><span class="d">${esc(v[3])}</span></li>`).join('')}</ul></div>`; }
+  else if(e.bt){ m.classList.add('paper'); words=`<div class="ty top paper"><h2>Services</h2><p class="lead">Here’s what you’re paying for</p><a class="go" href="/#book">Book a call →</a><p class="s note">30 minutes with Jack · Pacific time</p></div>`; }
+  else if(e.gl==='all'){ m.classList.add('paper');
+    words=`<div class="svl"><div class="cols">${GRP.map((G,gi)=>`<section><h3>${esc(G.t)}</h3><p class="gs">${esc(G.s)}</p><ul>${SVC.filter((v,vi)=>grpOf(vi)===gi).map(v=>`<li><b>${esc(v[1])}</b><span class="l">${esc(v[2])}</span><span class="d">${esc(v[3])}</span></li>`).join('')}</ul></section>`).join('')}</div></div>`; }
   else if(e.pp){ m.classList.add('paper'); }
-  else if(e.gw){ m.classList.add('glow'); m.style.setProperty('--px','50%'); m.style.setProperty('--py','50%'); }
+  else if(e.gw){ m.classList.add('lg'); if(!e.pool) m.style.setProperty('--pool','rgba(0,0,0,0)'); }
   else if(e.t){
     const title = mode==='m'&&z.short ? z.short : z.title;
     words=`<div class="ty rest ${mode==='d'?'top':''} ${z.kind==='book'?'cta':''}">${z.k?`<span class="k">${esc(z.k)}</span>`:''}<h2>${esc(title)}</h2>${z.r&&mode==='d'?`<span class="r">${esc(z.r)}</span>`:''}${mode==='d'||z.kind==='book'?`<p class="s">${esc(z.s)}</p>`:''}${z.kind==='book'?'<a class="go" href="/#book">Book a call →</a>':''}</div>${z.ads?'<div class="ty play top" data-f="title"></div>':''}`; }
@@ -402,14 +416,9 @@ function frame(){
   add('',{x:bx0,y:by0,w:F,h:by1-by0}); add('',{x:bx1-F,y:by0,w:F,h:by1-by0});
   ZONES.forEach((z,zi)=>{ if(zi) add('',{x:X0,y:z.top-F,w:WI,h:F}); });
   // transoms where one pane sits on another, hairline mullions side by side
-  const th=mode==='m'?3:5, TH=mode==='m'?[6,10,4,8,12,5]:[9,15,6,12,18,8];
+  const th=mode==='m'?3:5;
   ZONES.forEach((z,zi)=>{ const rs=panes.filter(p=>p.zi===zi).map(p=>p.R);
-    if(z.kind==='buy'){ // bars of different weights, one weight per line
-      const ys=[...new Set(rs.map(a=>a.y+a.h).filter(y=>y<z.top+z.h-2))].sort((a,b)=>a-b), xs=[...new Set(rs.map(a=>a.x+a.w).filter(x=>x<X0+WI-2))].sort((a,b)=>a-b);
-      rs.forEach(a=>rs.forEach(b=>{ if(a===b) return;
-        const y=a.y+a.h; if(Math.abs(y-b.y)<=2){ const x0=Math.max(a.x,b.x), x1=Math.min(a.x+a.w,b.x+b.w), t=TH[ys.indexOf(y)%TH.length]; if(x1-x0>4) add('',{x:x0-1,y:Math.round(y-t/2),w:x1-x0+2,h:t}); }
-        const x=a.x+a.w; if(Math.abs(x-b.x)<=2){ const y0=Math.max(a.y,b.y), y1=Math.min(a.y+a.h,b.y+b.h), t=TH[(xs.indexOf(x)+3)%TH.length]; if(y1-y0>4) add('',{x:Math.round(x-t/2),y:y0-1,w:t,h:y1-y0+2}); } }));
-      return; }
+    if(z.kind==='buy'){ z.bars.forEach(b=>{ const x=Math.round(X0+b.x*WI); add('',{x,y:Math.round(z.top+b.y),w:Math.round(X0+(b.x+b.w)*WI)-x,h:Math.round(b.h)},'#4A2716'); }); return; }
     rs.forEach(a=>rs.forEach(b=>{ if(a===b) return;
       const y=a.y+a.h; if(Math.abs(y-b.y)<=2){ const x0=Math.max(a.x,b.x), x1=Math.min(a.x+a.w,b.x+b.w); if(x1-x0>4) add('',{x:x0,y:Math.round(y-th/2),w:x1-x0,h:th}); }
       const x=a.x+a.w; if(Math.abs(x-b.x)<=2){ const y0=Math.max(a.y,b.y), y1=Math.min(a.y+a.h,b.y+b.h); if(y1-y0>4) add('',{x:x-1,y:y0,w:2,h:y1-y0},'rgba(17,19,27,.6)'); } })); });
@@ -469,7 +478,7 @@ addEventListener('resize',()=>{ if(Math.abs(innerWidth-lw)<2&&Math.abs(innerHeig
 
 layout();
 const hk=ZONES.findIndex(z=>'#'+z.id===location.hash); if(hk>0) requestAnimationFrame(()=>scrollTo(0,ZONES[hk].top-NAV));
-document.fonts && document.fonts.ready.then(()=>{ const f=scrollY/Math.max(1,wallH); if(measureBuy()){ build(); for(let i=0;i<4&&measureBuy();i++) build(); scrollTo(0,f*wallH); } fit(); });
+document.fonts && document.fonts.ready.then(()=>{ const f=scrollY/Math.max(1,wallH); if(measureBuy()){ build(); for(let i=0;i<3&&measureBuy();i++) build(); scrollTo(0,f*wallH); } fit(); });
 })();
 </script>
 <script type="module" src="/hero/field3d.js"></script>
