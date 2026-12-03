@@ -391,7 +391,7 @@ function pane(z,zi,e,g,u){
   else if(e.fld){ m.classList.add('clear'); }
   else if(e.st!=null){ m.classList.add('frost'); const s=STATS[e.st]; words=`<div class="ty stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`; }
   else if(e.hc){ m.classList.add('frost'); words=`<div class="ty"><a class="go" href="/#book">Book a call →</a><a class="lk" href="#sko">Work ↓</a></div>`; }
-  else if(e.bt){ m.classList.add('paper'); words=`<div class="ty top paper"><h2 class="big">Services</h2><p class="lead">Here’s what you’re paying for</p><a class="go" href="/#book">Book a call →</a><p class="s note">30 minutes with Jack · Pacific time</p></div>`; }
+  else if(e.bt){ m.classList.add('paper'); words=`<div class="ty top paper"><h2 class="big">Services</h2><a class="go" href="/#book">Book a call →</a><p class="s note">30 minutes with Jack · Pacific time</p></div>`; }
   else if(e.bar!=null){ m.classList.add('bar'); if(e.bar>=0) words=`<div class="bn">${esc(SVC[e.bar][1])}</div>`; }
   else if(e.gw){ const H=HUE[e.hue]; m.classList.add('lg');
     if(e.gh!=null){ const G=GRP[e.gh]; words=`<div class="gt"><h3>${esc(G.t)}</h3><p class="gs">${esc(G.s)}</p></div>`; }
