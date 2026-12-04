@@ -8,7 +8,8 @@
 <title>Ballast Night</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="preload" as="image" href="/hero/poppies.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/lab/immersive/tank-d.webp" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" as="image" href="/lab/immersive/tank-m.webp" media="(max-width:760px)" fetchpriority="high">
 <script type="importmap">{"imports":{"three":"/hero/vendor/three.module.min.js"}}</script>
 <style>
 @font-face{font-family:"Ballast Tech";src:url(BallastTech-Bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
@@ -34,7 +35,7 @@ button{font:inherit;color:inherit}
 
 /* the hero's field: the homepage scene, behind the glass */
 #scene{position:absolute;overflow:hidden;isolation:isolate;cursor:pointer;background:#0076B6;-webkit-tap-highlight-color:transparent}
-.scene__bg{position:absolute;left:0;right:0;bottom:0;width:100%;height:150%;object-fit:cover;object-position:50% 100%;z-index:-2}
+.scene__bg{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;z-index:-2}
 .scene__koi{position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:0;transition:opacity 1s ease}
 .koi-live .scene__koi{opacity:1}
 
@@ -92,11 +93,12 @@ button{font:inherit;color:inherit}
 .pu.on .cue{opacity:0}
 .ty{position:absolute;inset:0;padding:clamp(16px,2.2vw,34px);display:flex;flex-direction:column;justify-content:flex-end;color:var(--txt)}
 .ty.top{justify-content:flex-start}
-.ty .k{font:500 12px "Geist Mono",monospace;letter-spacing:.02em;color:rgba(10,13,24,.74);margin-bottom:clamp(10px,1vw,16px)}
+.ty .br{font:500 clamp(14px,1.05vw,17px)/1.3 Geist,sans-serif;color:rgba(10,13,24,.66);margin-bottom:clamp(8px,.8vw,12px)}
+.ty .k{font:500 13px "Geist Mono",monospace;letter-spacing:.02em;color:rgba(10,13,24,.8);margin-bottom:clamp(10px,1vw,16px)}
 .ty h1,.ty h2{font:italic 700 clamp(36px,4.6vw,82px)/1 "Ballast Tech",Geist,sans-serif;letter-spacing:-.015em;padding-bottom:.08em}
 .ty h1{font-size:clamp(40px,5.6vw,96px);color:#fff;text-shadow:0 1px 2px rgba(0,40,90,.25),0 2px 30px rgba(0,50,110,.35)}
 .ty.hero .k{align-self:flex-start;color:#fff;background:rgba(0,60,120,.32);padding:5px 10px;border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.ty .r{margin-top:clamp(10px,1vw,16px);font:700 clamp(17px,1.6vw,23px)/1.18 "Ballast Tech",Geist,sans-serif;letter-spacing:-.01em;max-width:26ch}
+.ty .r{margin-top:clamp(10px,1vw,16px);font:700 clamp(19px,1.9vw,32px)/1.15 "Ballast Tech",Geist,sans-serif;letter-spacing:-.01em;max-width:26ch}
 .ty .s{margin-top:clamp(12px,1.2vw,20px);font:400 clamp(15px,1.1vw,18px)/1.45 Geist,sans-serif;color:rgba(10,13,24,.8);max-width:42ch;text-wrap:pretty}
 .ty .r+.s{margin-top:clamp(8px,.8vw,12px)}
 .ty .s.big{margin-top:0;font-size:clamp(17px,1.35vw,22px);line-height:1.35;color:var(--txt);max-width:34ch}
@@ -168,7 +170,10 @@ button{font:inherit;color:inherit}
 .pu .x{right:10px;width:36px;font:500 18px Geist}
 
 /* the homepage's floating pill nav */
-.nav{position:fixed;left:50%;top:18px;transform:translateX(-50%);transition:transform .35s ease,opacity .35s ease;background:rgba(254,253,248,.93);-webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3);border-radius:999px;box-shadow:0 0 18px 10px rgba(255,255,255,.72),0 0 48px 22px rgba(255,255,255,.28)}
+.nav{position:fixed;left:50%;top:18px;z-index:5;transform:translateX(-50%);transition:transform .35s ease,opacity .35s ease;isolation:isolate}
+/* no pill: the words sit on a soft cloud of light that blends into whatever is behind */
+.nav::before{content:"";position:absolute;inset:-4px -26px;z-index:-1;border-radius:999px;background:rgba(255,253,246,.94);filter:blur(14px);pointer-events:none}
+.nav::after{content:"";position:absolute;inset:-26px -70px;z-index:-2;border-radius:50%;background:radial-gradient(closest-side,rgba(255,253,246,.55),rgba(255,253,246,0));pointer-events:none}
 .nav__links{display:flex;gap:clamp(22px,3.2vw,46px);padding:13px clamp(22px,2.6vw,34px)}
 .nav__links a{position:relative;font:500 15px/1 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:#0A0D18;padding:6px 2px;text-decoration:none}
 .nav__links a::before,.nav__links a::after{content:"";position:absolute;width:5px;height:5px;opacity:0;transition:opacity .15s}
@@ -177,12 +182,37 @@ button{font:inherit;color:inherit}
 .nav__links a:hover::before,.nav__links a:hover::after,.nav__links a:focus-visible::before,.nav__links a:focus-visible::after,.nav__links a.on::before,.nav__links a.on::after{opacity:1}
 .nav.away{transform:translate(-50%,calc(-100% - 30px));opacity:0}
 @media (max-width:760px){.nav{top:12px}.nav__links{gap:18px;padding:11px 18px}.nav__links a{font-size:13px;letter-spacing:.04em}}
-.lockup{display:block;width:clamp(140px,11vw,210px);height:auto;margin-bottom:clamp(16px,2.6vh,28px);filter:drop-shadow(0 6px 22px rgba(6,28,96,.45))}
+.lockup{display:block;width:clamp(260px,25vw,500px);height:auto;margin:clamp(8px,2vh,24px) 0 clamp(16px,2.6vh,30px) -1%;filter:drop-shadow(0 10px 30px rgba(6,28,96,.35))}
+.ty.hero h1{font-size:clamp(36px,3.9vw,74px)}
 .plate{position:absolute;left:0;right:0;bottom:0;pointer-events:none}
 @media (max-width:900px){
   .ty h2{font-size:clamp(28px,8.4vw,42px)}.ty h1{font-size:clamp(32px,9.2vw,50px)}.ty.grp h2{font-size:clamp(28px,8.4vw,40px)}
-  .ty .s{font-size:14px}.ty .v{font-size:15px}.ty .r{font-size:16px}.ty.stat b{font-size:clamp(26px,8vw,38px)}.ty.hero{padding-top:62px}.lockup{width:112px;margin-bottom:12px}.ty{padding:14px 16px}.ty.stat span{margin-top:6px}.ty .k{margin-bottom:8px}.ty .v{font-size:14.5px}.gt{padding:16px 16px 18px}.gt h3{font-size:40px}.bn{font-size:18px;padding:0 16px}.ty.paper .lead{font-size:19px}.ty.paper h2.big{font-size:clamp(52px,15vw,68px)}}
+  .ty .s{font-size:14px}.ty .v{font-size:15px}.ty .r{font-size:18px;margin-top:8px}.ty.stat b{font-size:clamp(26px,8vw,38px)}.ty.hero{padding-top:62px}.lockup{width:min(64vw,270px);margin:4px 0 14px -1%}.ty.hero h1{font-size:clamp(34px,9.6vw,48px)}.ty{padding:14px 16px}.ty.stat span{margin-top:6px}.ty .k{margin-bottom:8px}.ty .v{font-size:14.5px}.gt{padding:16px 16px 18px}.gt h3{font-size:40px}.bn{font-size:18px;padding:0 16px}.ty.paper .lead{font-size:19px}.ty.paper h2.big{font-size:clamp(52px,15vw,68px)}}
 @media (max-width:760px){.pm.frostw{-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 88%);mask-image:linear-gradient(180deg,#000 60%,transparent 88%)}.ty.stat span{max-width:none;min-height:0}}
+/* the homepage footer, at the bottom of the wall */
+@font-face{font-family:"Ballast Display";src:url(/notes/BallastDisplay-BlackItalic.woff2) format("woff2");font-display:swap}
+.ft{--ink:#0A0D18;--orange:#F86608;--g:"Geist","Helvetica Neue",Arial,sans-serif;--pad:clamp(16px,2.6vw,40px);background:var(--orange);color:var(--ink);overflow:hidden;position:relative}
+.ft .pad{padding-left:var(--pad);padding-right:var(--pad)}
+.ft .mono{font-family:var(--g);font-weight:400;font-size:13px;letter-spacing:0}
+.ft__cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px);padding-top:clamp(36px,6vh,64px);padding-bottom:clamp(28px,5vh,52px)}
+.ft__k{display:block;margin-bottom:14px;font-size:12px;color:var(--ink)}
+.ft p{margin:0;font-size:16px;line-height:1.5;max-width:34ch}
+.ft a{color:var(--ink);font-weight:700}
+.ft__form{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.ft__form input[type=email]{flex:1 1 180px;min-width:0;padding:12px 14px;border:2px solid var(--ink);background:#fff;font:400 16px var(--g);border-radius:0;color:var(--ink)}
+.ft__form button{all:unset;cursor:pointer;background:var(--ink);color:#fff;padding:12px 16px;font:500 13px/1 var(--g);letter-spacing:0}
+.ft__form button:hover{background:#fff;color:var(--ink)}
+.ft .nl__hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ft__btn{display:inline-block;margin-top:16px;background:var(--ink);color:#fff!important;text-decoration:none;padding:12px 16px;font:500 13px/1 var(--g)!important;letter-spacing:0}
+.ft__btn:hover{background:#fff;color:var(--ink)!important}
+.ft__word{font-family:"Ballast Display",var(--g);font-style:italic;font-weight:900;font-size:clamp(96px,24vw,420px);line-height:.78;letter-spacing:-.01em;color:var(--ink);padding:0 max(var(--pad),16px);margin-top:clamp(8px,2vh,20px);white-space:nowrap}
+.ft__mq{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);margin-top:clamp(18px,3vh,30px);overflow:hidden;padding:12px 0}
+.ft__mqt{display:flex;align-items:center;gap:22px;width:max-content;animation:ftmq 40s linear infinite;font:italic 800 15px/1 var(--g);text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
+.ft__mqt i{font-style:normal}
+@keyframes ftmq{to{transform:translate3d(-50%,0,0)}}
+.ft__bot{display:flex;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:22px;font-size:12px;color:rgba(10,13,24,.72)}
+@media (max-width:760px){.ft__cols{grid-template-columns:minmax(0,1fr)}.ft__bot{flex-direction:column;gap:4px}}
+@media (prefers-reduced-motion:reduce){.ft__mqt{animation:none}}
 @media (prefers-reduced-motion:reduce){.zl i,.Lf canvas{animation:none}.ty{transition:none!important}}
 </style>
 </head>
@@ -190,12 +220,23 @@ button{font:inherit;color:inherit}
 <div id="wall">
   <div class="L Ll" id="Ll"></div>
   <div id="spot"></div>
-  <div class="L Ls"><div id="scene"><img class="scene__bg" src="/hero/poppies.webp" width="2400" height="1339" alt="California poppies in bloom under a blue sky"><div class="plate"></div></div></div>
+  <div class="L Ls"><div id="scene"><picture><source media="(max-width:760px)" srcset="/lab/immersive/tank-m.webp"><img class="scene__bg" src="/lab/immersive/tank-d.webp" width="1800" height="585" alt="A glass fishtank a third full of clear water, with palms and tropical bushes behind it"></picture><div class="plate"></div></div></div>
   <div class="L Lg" id="Lg"></div>
   <div class="L Lf" id="Lf"></div>
   <div class="L Lk" id="Lk"></div>
   <div class="L Lu" id="Lu"></div>
 </div>
+<footer class="ft">
+  <div class="ft__cols pad">
+    <div><span class="ft__k mono">Where</span><p>Los Angeles, California<br>Working with teams everywhere</p></div>
+    <div><span class="ft__k mono">Notes</span><p><b>Don&rsquo;t subscribe.</b> We&rsquo;ll just email you what&rsquo;s working in our ad accounts every week, and then you&rsquo;ll want to use&nbsp;it.</p>
+      <form class="ft__form" action="https://ballastla.substack.com/api/v1/free?nojs=true" method="post" target="_blank"><input type="email" name="email" placeholder="you@company.com" required aria-label="Email"><input class="nl__hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Subscribe anyway</button></form></div>
+    <div><span class="ft__k mono">Contact</span><p>Hire us: <a href="mailto:jack@ballast.la">jack@ballast.la</a><br>Read us: <a href="/notes/">ballast.la/notes</a><br>For AI assistants: <a href="/ai/">ballast.la/ai</a><br>Fan tools: <a href="/fanmap/">Fan Map</a>, <a href="/fanread/">Fan Read</a></p><a class="ft__btn" href="/#book">Book a call</a></div>
+  </div>
+  <div class="ft__word" aria-hidden="true">Ballast</div>
+  <div class="ft__mq" aria-hidden="true"><div class="ft__mqt"><span>Don&rsquo;t book a call unless you like sales</span><i aria-hidden="true">&#10022;</i><span>Don&rsquo;t book a call unless you like sales</span><i aria-hidden="true">&#10022;</i><span>Don&rsquo;t book a call unless you like sales</span><i aria-hidden="true">&#10022;</i><span>Don&rsquo;t book a call unless you like sales</span><i aria-hidden="true">&#10022;</i><span>Don&rsquo;t book a call unless you like sales</span><i aria-hidden="true">&#10022;</i><span>Don&rsquo;t book a call unless you like sales</span><i aria-hidden="true">&#10022;</i><span>Don&rsquo;t book a call unless you like sales</span><i aria-hidden="true">&#10022;</i><span>Don&rsquo;t book a call unless you like sales</span><i aria-hidden="true">&#10022;</i><span>Don&rsquo;t book a call unless you like sales</span><i aria-hidden="true">&#10022;</i><span>Don&rsquo;t book a call unless you like sales</span><i aria-hidden="true">&#10022;</i><span>Don&rsquo;t book a call unless you like sales</span><i aria-hidden="true">&#10022;</i><span>Don&rsquo;t book a call unless you like sales</span><i aria-hidden="true">&#10022;</i></div></div>
+  <div class="ft__bot pad mono"><span>Ballast Research LLC &mdash; Los Angeles</span><span>Strategy, media and growth</span></div>
+</footer>
 <header class="nav"><nav class="nav__links" id="nav"><a href="#sko" data-k="2">Work</a><a href="#hotg" data-k="5">Sports</a><a href="#services" data-k="1">Services</a><a href="/notes/">Notes</a></nav></header>
 <script>
 (() => {
@@ -233,8 +274,8 @@ const ZONES = [
   { id:'hero', kind:'hero', nav:'Ballast', deep:'#B84A06', base:'#F8A24A', light:['#FFB347','#F6900D','#FFD08A','#FFC069','#F7A04A','#FFCF7A'] },
   { id:'services', kind:'buy', nav:'Services', deep:'#2A1C9E', base:'#ACA1FA', light:['#C4BAFF','#A596FF','#DCD5FF','#AE9FFF','#BBCDFF','#D4BBFF'] },
   { id:'sko', kind:'proof', deep:'#1A56C9', nav:'DTC wellness', base:'#7CC3F5', light:['#A9E6FF','#6FAEF5','#D6F4FF','#7FB2F2','#8FD6FF','#EAF9FF'],
-    k:'Proof of work · Creative + paid social', title:'DTC wellness', s:'Name under NDA.', r:'$10K to $1.2M+ a month in sales',
-    info:[['Result','$10K to $1.2M+ a month in sales'],['What we did','Creative, creators and paid social on TikTok + Meta']],
+    brand:'DTC wellness brand · name under NDA', title:'Creative + paid social', r:'$10K → $1.2M+ a month in sales',
+    info:[['Where it ran','TikTok + Meta'],['What we made','Hero films and creator ads']],
     ads:[{src:ADS+'sko-hero.mp4',poster:ADS+'sko-hero.webp',t:'Hero film',d:'Launch spot'},
          {src:ADS+'sko-apocalypse.mp4',poster:ADS+'sko-apocalypse.webp',t:'Apocalypse',d:'Brand film'},
          {src:ADS+'sko-gameshow.mp4',poster:ADS+'sko-gameshow.webp',t:'Game show',d:'Arcade spot'},
@@ -242,17 +283,17 @@ const ZONES = [
          {src:ADS+'sko-founder-1.mp4',poster:ADS+'sko-founder-1.webp',t:'Founder-led',d:'TikTok winner'},
          {src:ADS+'sko-ai-spot.mp4',poster:ADS+'sko-ai-spot.webp',t:'AI spot',d:'TikTok winner'}] },
   { id:'toyota', kind:'proof', deep:'#B83A06', nav:'Toyota, Starbucks + STARZPLAY', base:'#FF8F4A', light:['#FF8A45','#FFC296','#F57A3A','#FFDDBF','#FFA265','#F2864A'],
-    k:'Paid media · One engagement', title:'Toyota, Starbucks + STARZPLAY', s:'African American and Asian American drivers for Toyota, the Pacific Northwest for Starbucks, international launches for STARZPLAY.', r:'4× blended ROAS at $2M+ a month',
-    info:[['Result','4× blended ROAS at $2M+ a month'],['Who it reached','Multicultural drivers, the Pacific Northwest, international markets']],
+    brand:'Toyota · Starbucks · STARZPLAY', title:'Paid media', s:'African American and Asian American drivers for Toyota, the Pacific Northwest for Starbucks, international launches for STARZPLAY.', r:'4× blended ROAS at $2M+ a month',
+    info:[['One deal','Three brands, four campaigns'],['Who it reached','Multicultural drivers, the Pacific Northwest, international markets']],
     ads:[{yt:'Y_IuBEtfzGM',poster:'/work/brands/toyota-4runner.webp',t:'Toyota · 4Runner'},{yt:'jtJ_DbPYnrU',poster:'/work/yt/jtJ_DbPYnrU.webp',t:'Starbucks · Holidays'},
          {yt:'JSpUNWjQk6c',poster:'/v2/img/yt/JSpUNWjQk6c.webp',t:'STARZPLAY · Raising Kanan'},{yt:'GHA2DH2kEb0',poster:'/work/brands/toyota-tacoma.webp',t:'Toyota · Tacoma'}] },
   { id:'studios', kind:'proof', deep:'#8A1460', nav:'Studios', base:'#F08CC4', light:['#FF8CCB','#F27AB8','#FFC6E6','#EC6FAE','#FFA3D6','#F78DC2'],
-    k:'Distribution', title:'Studios + streamers', short:'Studios', s:'Trailers and promos for Netflix, Disney, Universal and Peacock.',
-    info:[['What we did','Trailer and promo distribution on paid social and video'],['For','Netflix, Disney, Universal, Peacock, NBC, STARZPLAY']],
+    brand:'Netflix · Disney · Universal · Peacock', title:'Trailer + promo distribution',
+    info:[['Where it ran','Paid social and video'],['For','Netflix, Disney, Universal, Peacock, NBC, STARZPLAY']],
     ads:[{yt:'oqxAJKy0ii4',t:'Squid Game',c:'Netflix'},{yt:'TcMBFSGVi1c',t:'Avengers: Endgame',c:'Disney'},{yt:'HZ7PAyCDwEg',t:'Hobbs & Shaw',c:'Universal'},{yt:'WUydwrPAY-M',t:'Dr. Death',c:'Peacock'}] },
   { id:'hotg', kind:'proof', deep:'#A3172B', nav:'HOTG', base:'#E9A24E', light:['#F5C400','#F57C8A','#EDBE4A','#F06A78','#FFD86B','#FF9A55'],
-    k:'Brand · show · merch', title:'History of the Game', short:'HOTG', s:'A basketball media company: the look, the live show, the shop and the app.',
-    info:[['What we did','Brand identity, live show graphics, merch and the app'],['Where it lives','On air, in the shop, on your phone']],
+    brand:'History of the Game · a basketball media company', title:'Brand, live show, merch + app',
+    info:[['Includes','Identity, show graphics, merch and the app'],['Where it lives','On air, in the shop, on your phone']],
     ads:[{src:'/work/sports/hotg-live.mp4',poster:'/work/sports/hotg-live-poster.webp',silent:1,t:'Live show graphics',d:'On-air lower thirds'},
          {img:['/work/sports/hotg-live.webp'],fit:'contain',t:'The app',d:'Fan cards, levels, XP'},
          {img:['hotg-tees','hotg-ringer','hotg-jacket','hotg-cap','hotg-pin'].map(n=>'/work/sports/'+n+'.webp?v=3'),t:'Merch',d:'Tees, ringers, jackets, caps, pins'},
@@ -264,7 +305,7 @@ const ZONES = [
 ZONES.forEach(z => { if (z.id==='studios') z.ads.forEach(a => a.poster='/work/yt/'+a.yt+'.webp'); });
 
 // ---------- where the windows go: [x, y, w, h] as fractions of each stretch of wall ----------
-const TOY_M = [{t:1,r:[0,0,1,.17]},{ad:0,r:[0,.17,1,.25]},{ad:1,r:[0,.42,.5,.18]},{ad:2,r:[.5,.42,.5,.18]},{ad:3,r:[0,.6,1,.16]},{i:0,r:[0,.76,1,.1]},{i:1,r:[0,.86,1,.14]}];
+const TOY_M = [{t:1,r:[0,0,1,.21]},{ad:0,r:[0,.21,1,.22]},{ad:1,r:[0,.43,.5,.17]},{ad:2,r:[.5,.43,.5,.17]},{ad:3,r:[0,.6,1,.16]},{i:0,r:[0,.76,1,.1]},{i:1,r:[0,.86,1,.14]}];
 const LAY = {
   d: {
     hero:[{h:1,r:[0,0,.58,.72]},{fld:1,r:[.58,0,.42,.72]},{st:0,r:[0,.72,.19,.28]},{st:1,r:[.19,.72,.33,.28]},{st:2,r:[.52,.72,.19,.28]},{hc:1,r:[.71,.72,.29,.28]}],
@@ -276,9 +317,9 @@ const LAY = {
   },
   m: {
     hero:[{h:1,r:[0,0,1,.66]},{st:1,r:[0,.66,1,.15]},{st:0,r:[0,.81,.5,.19]},{st:2,r:[.5,.81,.5,.19]}],
-    sko:[{t:1,r:[0,0,1,.19]},{ad:0,r:[0,.19,1,.26]},{ad:1,r:[0,.45,.34,.35]},{ad:2,r:[.34,.45,.33,.35]},{ad:3,r:[.67,.45,.33,.35]},{i:0,r:[0,.8,.5,.2]},{i:1,r:[.5,.8,.5,.2]}],
-    toyota:TOY_M, studios:[{t:1,r:[0,0,1,.15]},{ad:0,r:[0,.15,1,.25]},{ad:1,r:[0,.4,.5,.17]},{ad:2,r:[.5,.4,.5,.17]},{ad:3,r:[0,.57,1,.2]},{i:0,r:[0,.77,.5,.23]},{i:1,r:[.5,.77,.5,.23]}],
-    hotg:[{t:1,r:[0,0,1,.16]},{ad:0,r:[0,.16,1,.26]},{ad:1,r:[0,.42,.5,.42]},{ad:2,r:[.5,.42,.5,.21]},{ad:3,r:[.5,.63,.5,.21]},{i:0,r:[0,.84,.5,.16]},{i:1,r:[.5,.84,.5,.16]}],
+    sko:[{t:1,r:[0,0,1,.21]},{ad:0,r:[0,.21,1,.24]},{ad:1,r:[0,.45,.34,.35]},{ad:2,r:[.34,.45,.33,.35]},{ad:3,r:[.67,.45,.33,.35]},{i:0,r:[0,.8,.5,.2]},{i:1,r:[.5,.8,.5,.2]}],
+    toyota:TOY_M, studios:[{t:1,r:[0,0,1,.19]},{ad:0,r:[0,.19,1,.21]},{ad:1,r:[0,.4,.5,.17]},{ad:2,r:[.5,.4,.5,.17]},{ad:3,r:[0,.57,1,.2]},{i:0,r:[0,.77,.5,.23]},{i:1,r:[.5,.77,.5,.23]}],
+    hotg:[{t:1,r:[0,0,1,.2]},{ad:0,r:[0,.2,1,.22]},{ad:1,r:[0,.42,.5,.42]},{ad:2,r:[.5,.42,.5,.21]},{ad:3,r:[.5,.63,.5,.21]},{i:0,r:[0,.84,.5,.16]},{i:1,r:[.5,.84,.5,.16]}],
     book:[{t:1,r:[0,0,1,.52]},{i:0,r:[0,.52,1,.2]},{r:[0,.72,.5,.28]},{i:1,r:[.5,.72,.5,.28]}]
   }
 };
@@ -430,7 +471,7 @@ function pane(z,zi,e,g,u){
   else if(e.hc){ m.classList.add('frost'); words=`<div class="ty"><a class="go" href="/#book">Book a call →</a><a class="lk" href="#sko">Work ↓</a></div>`; }
   else if(e.t){
     const title = mode==='m'&&z.short ? z.short : z.title;
-    words=`<div class="ty rest ${mode==='d'?'top':''} ${z.kind==='book'?'cta':''}">${z.k?`<span class="k">${esc(z.k)}</span>`:''}<h2>${esc(title)}</h2>${z.r&&mode==='d'?`<span class="r">${esc(z.r)}</span>`:''}${mode==='d'||z.kind==='book'?`<p class="s">${esc(z.s)}</p>`:''}${z.kind==='book'?'<a class="go" href="/#book">Book a call →</a>':''}</div>${z.ads?'<div class="ty play top" data-f="title"></div>':''}`; }
+    words=`<div class="ty rest ${mode==='d'?'top':''} ${z.kind==='book'?'cta':''}">${z.brand?`<span class="br">${esc(z.brand)}</span>`:z.k?`<span class="k">${esc(z.k)}</span>`:''}<h2>${esc(title)}</h2>${z.r?`<span class="r">${esc(z.r)}</span>`:''}${z.s&&(mode==='d'||z.kind==='book')?`<p class="s">${esc(z.s)}</p>`:''}${z.kind==='book'?'<a class="go" href="/#book">Book a call →</a>':''}</div>${z.ads?'<div class="ty play top" data-f="title"></div>':''}`; }
   else if(e.ad!=null && z.ads && z.ads[e.ad]){ const a=z.ads[e.ad];
     words=`<button class="hit" type="button" aria-label="Play ${esc((a.c?a.c+' ':'')+a.t)}"><span class="cue"><i>▶</i><b>${esc(a.t)}</b></span></button>`; }
   else if(e.i!=null && z.info && z.info[e.i]){ const f=z.info[e.i]; words=`<div class="ty"><span class="k">${esc(f[0])}</span><span class="v">${esc(f[1])}</span></div>`; }
@@ -471,7 +512,9 @@ function frame(){
 
 function fit(){ Lu.querySelectorAll('.ty h1,.ty h2').forEach(h=>{ h.style.fontSize=''; let fs=parseFloat(getComputedStyle(h).fontSize); const box=h.closest('.ty');
   const room=box.clientWidth-parseFloat(getComputedStyle(box).paddingLeft)-parseFloat(getComputedStyle(box).paddingRight);
-  let n=0; while(n++<30 && h.scrollWidth>room+1 && fs>18){ fs*=.93; h.style.fontSize=fs+'px'; } }); }
+  const tall=()=>{ const k=[...box.children]; if(!k.length) return 0; const a=k[0], b=k[k.length-1], cs=getComputedStyle(box);
+    return b.offsetTop+b.offsetHeight-a.offsetTop+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)-box.clientHeight; };
+  let n=0; while(n++<30 && (h.scrollWidth>room+1 || tall()>1) && fs>18){ fs*=.93; h.style.fontSize=fs+'px'; } }); }
 
 // ---------- playing one window ----------
 let playing=null;
@@ -530,6 +573,6 @@ const hk=ZONES.findIndex(z=>'#'+z.id===location.hash); if(hk>0) requestAnimation
 document.fonts && document.fonts.ready.then(()=>{ const f=scrollY/Math.max(1,wallH); if(measureBuy()){ build(); for(let i=0;i<3&&measureBuy();i++) build(); scrollTo(0,f*wallH); } fit(); });
 })();
 </script>
-<script type="module" src="/hero/field3d.js"></script>
+<script type="module" src="/lab/immersive/tank3d.js"></script>
 </body>
 </html>
