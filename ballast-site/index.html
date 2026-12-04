@@ -416,6 +416,11 @@ html{font-synthesis:none}
 .ty h2{font-family:"Hanalei Fill",serif!important;-webkit-text-stroke:0!important;color:#1B120B!important;letter-spacing:.07em!important}.ty h2::before{display:none!important}
 .svcb h2,.svcb .bars div,.svcb .gp{font-family:"Hanalei Fill",serif!important;letter-spacing:.08em!important}.svcb h2{color:#1B120B!important}
 @media (max-width:760px){.bt-band{--tile:118px!important;padding:22px 0 26px!important}.bt-rule{margin-bottom:18px!important}.bt-rule.b{margin:18px 0 0!important}.bt-track{gap:16px!important}}
+/* services header: one tight sign, subline fills the right */
+.svcb .hd{align-items:center!important;padding:clamp(12px,1.1vw,18px) 18px clamp(10px,1vw,16px)!important;gap:28px!important}
+.svcb h2{font-size:clamp(46px,4.2vw,76px)!important;line-height:1!important;position:relative;z-index:1;padding:0!important}
+.svcb .hd p{position:relative;z-index:1;margin:0;max-width:34ch;text-align:right;font:900 clamp(17px,1.45vw,25px)/1.12 "Londrina Solid","Lilita One",sans-serif;color:#1B120B}
+.svcb.m .hd{align-items:flex-start!important;gap:8px!important;padding:16px 18px 18px!important}.svcb.m .hd p{text-align:left;font-size:19px}
 @keyframes aurora{to{--au:360deg}}
 @keyframes ctaglow{from{filter:brightness(1)}to{filter:brightness(1.08) saturate(1.1)}}
 @media (prefers-reduced-motion:reduce){.ty .go,.svcb .go,.bk .btn,.ft__form button,.ty .go::before,.svcb .go::before,.bk .btn::before,.ft__form button::before{animation:none!important}.ty .go::after,.svcb .go::after,.bk .btn::after,.ft__form button::after{display:none}}
@@ -599,7 +604,7 @@ function measureBuy(){ const b=Lu.querySelector('.svcb'); if(!b||mode==='d') ret
 let svcOpen=5;
 function svcBlock(z){
   const b=document.createElement('div'); b.className='svcb'+(mode==='m'?' m':''); put(b,{x:X0,y:z.top,w:WI,h:z.h});
-  b.innerHTML=`<div class="hd"><h2>Services</h2></div><div class="bars">${GRP.map((G,gi)=>`<div data-g="${gi}">${esc(G.t)}</div>`).join('')}</div><div class="row"></div><div class="fill"></div>`;
+  b.innerHTML=`<div class="hd"><h2>Services</h2><p>Thirteen services, one team. Strategy, growth and brand, run together.</p></div><div class="bars">${GRP.map((G,gi)=>`<div data-g="${gi}">${esc(G.t)}</div>`).join('')}</div><div class="row"></div><div class="fill"></div>`;
   const row=b.querySelector('.row');
   SVC.forEach((v,i)=>{ const gi=grpOf(i); if(i===0||grpOf(i-1)!==gi) row.insertAdjacentHTML('beforeend',`<div class="gp" aria-hidden="true">${esc(GRP[gi].t)}</div>`);
     row.insertAdjacentHTML('beforeend',`<button class="st s${gi}" type="button" aria-expanded="false"><span class="v">${esc(v[1])}</span><span class="o"><b>${esc(v[1])}</b><span>${esc(v[2])}</span><i>${esc(v[3])}</i></span></button>`); });
