@@ -27,13 +27,13 @@ const ITEMS = [
   { img: 'obj-bill', size: .4, depth: .004, curl: .1, rough: .9, shower: 6, float: .5 },
   { glb: 'item-lgg2.glb', size: .3, env: .2 },
   { glb: 'item-coffee.glb', size: .32 },
-  { img: 'obj-btc', size: .3, depth: .02, rough: .45, shower: 4 },
-  { img: 'obj-eth', size: .3, depth: .02, rough: .45, shower: 4 },
+  { img: 'obj-btc', size: .3, coin: { t: .085, c: '#E8A33A' }, rough: .3, shower: 4 },
+  { img: 'obj-eth', size: .3, coin: { t: .085, c: '#CDD3DF' }, rough: .26, shower: 4 },
   { glb: 'item-m3.glb', size: .95 },
   { glb: 'item-hint.glb', size: .32, float: .5, lie: true },
   { glb: 'item-samba.glb', size: .45, sink: .6 },
   { glb: 'item-vial.glb', size: .22, shower: 3 },
-  { img: 'obj-dalgona', size: .28, depth: .022, rough: .5 },
+  { img: 'obj-dalgona', size: .28, coin: { t: .1, c: '#D3913F', candy: true }, rough: .72 },
   { img: 'obj-baseball', size: .2, sphere: true, rough: .65, float: .55 },
 ];
 
@@ -262,6 +262,19 @@ function boot() {
       if (!s.equirect) for (let i = 0; i < P.count; i++) uv.setXY(i, P.getX(i) + .5, .5 - P.getZ(i));
       s.parts = [[geo, new THREE.MeshStandardMaterial({ map: tex, roughness: s.rough || .6, metalness: 0 })]]; s.ext = new THREE.Vector3(.5, .5, .5); s.ball = true;
     });
+    if (s.coin) return loadTex(s.img + '.webp').then(tex => {   // a real disc: thick body, rim and bevel turned on a lathe, the picture on its faces
+      const r = .5, T = s.coin.t, candy = s.coin.candy, F = candy ? .8 : .84, fy = candy ? T / 2 : T * .34;
+      const prof = candy ? [[F * r, T / 2], [r * .93, T * .42], [r, T * .14], [r, -T * .14], [r * .93, -T * .42], [F * r, -T / 2]]
+        : [[F * r, fy], [r * .86, T / 2], [r * .965, T / 2], [r, T * .4], [r, -T * .4], [r * .965, -T / 2], [r * .86, -T / 2], [F * r, -fy]];
+      const body = new THREE.LatheGeometry(prof.reverse().map(([x, y]) => new THREE.Vector2(x, y)), 96);
+      const face = (up) => { const g = new THREE.CircleGeometry(F * r, 96); g.rotateX(up ? -Math.PI / 2 : Math.PI / 2); g.translate(0, up ? fy : -fy, 0); return g; };
+      tex.repeat.set(F, F); tex.offset.set((1 - F) / 2, (1 - F) / 2);
+      const col = new THREE.Color(s.coin.c), metal = candy ? 0 : 1, rough = s.rough || .3;
+      const faceMat = new THREE.MeshStandardMaterial({ map: tex, bumpMap: tex, bumpScale: candy ? 2.5 : 1.6, metalness: metal, roughness: rough });
+      const edgeMat = new THREE.MeshStandardMaterial({ color: col, metalness: metal, roughness: rough + (candy ? .05 : .04) });
+      s.parts = [[body, edgeMat], [face(true), faceMat], [face(false), candy ? edgeMat : faceMat]];
+      s.ext = new THREE.Vector3(r, T / 2, r); s.card = true;
+    });
     return Promise.all([loadTex(s.img + '.webp'), new THREE.ImageLoader().loadAsync(BASE + s.img + '-h.png')]).then(([tex, hm]) => {
       const ar = tex.image.width / tex.image.height, w = Math.min(1, ar), h = Math.min(1, 1 / ar);
       s.parts = [[inflate(hm, s.depth, w, h, s.curl || 0),
@@ -272,7 +285,8 @@ function boot() {
   const upload = s => (s.parts || []).forEach(([, m]) => TEX.forEach(k => m[k] && renderer.initTexture(m[k])));
   const load = s => loadRaw(s).then(() => upload(s));
   const M3 = new THREE.Matrix4();
-  const halfY = (s, q) => { M3.makeRotationFromQuaternion(q); const e = M3.elements; return Math.abs(e[1]) * s.ext.x + Math.abs(e[5]) * s.ext.y + Math.abs(e[9]) * s.ext.z; };
+  const halfA = (s, q, r) => { M3.makeRotationFromQuaternion(q); const e = M3.elements; return Math.abs(e[r]) * s.ext.x + Math.abs(e[r + 4]) * s.ext.y + Math.abs(e[r + 8]) * s.ext.z; };
+  const halfY = (s, q) => halfA(s, q, 1);
 
   let bag = [];
   function nextItem() {
@@ -311,7 +325,7 @@ function boot() {
     const top = CAMH + (CAMZ - z) * S / 2;
     const o = { s, mesh, mats, shadow, x, z, size, rest, spin, w: new THREE.Vector3(rnd(-4, 4), rnd(-4, 4), rnd(-4, 4)),
       y: top + size * .7, vy: 0, vx: rnd(-.1, .1), born: performance.now() + delay * 1000, wet: 0, landed: 0, trail: 0, ph: rnd(0, 6) };
-    o.hy = halfY(s, rest) * size;
+    o.hy = halfY(s, rest) * size; o.hx = halfA(s, rest, 0) * size; o.hz = halfA(s, rest, 2) * size;
     mesh.visible = false; mesh.scale.setScalar(size); world.add(mesh, shadow); objs.push(o);
     while (objs.length > (small() ? 10 : 16)) kill(objs.find(x => x.landed || x.s.float) || objs[0]);
   }
@@ -361,6 +375,15 @@ function boot() {
   }
 
   const q = new THREE.Quaternion(), tmp = new THREE.Quaternion(), axis = new THREE.Vector3(), tilt = new THREE.Quaternion(), Zax = new THREE.Vector3(0, 0, 1);
+  // what a sinking thing comes to rest on: the sand, or the top of whatever has already landed under it
+  function restY(o) {
+    let y = -DEPTH;
+    for (const b of objs) if (b !== o && b.landed && !b.s.float && Math.abs(b.z - o.z) < (b.hz + o.hz) * .8) {
+      const gap = (b.hx + o.hx) * .8, dx = o.x - b.x; if (Math.abs(dx) >= gap) continue;
+      if (!o.landed && o.y - o.hy < b.y + b.hy * .5) { o.x += Math.sign(dx || 1) * (gap - Math.abs(dx)) * .12; continue; }   // already level with it: slide off to the side
+      y = Math.max(y, b.y + b.hy * .92); }
+    return y + o.hy;
+  }
   function step(dt, now) {
     const t = now / 1000;
     for (const o of objs.slice()) {
@@ -384,9 +407,10 @@ function boot() {
           axis.copy(o.w).normalize(); o.spin.multiply(tmp.setFromAxisAngle(axis, o.w.length() * dt));
           o.mesh.quaternion.copy(q.copy(o.spin).slerp(tmp.copy(tilt).multiply(o.rest), k * k * (3 - 2 * k)));
           o.x += o.vx * dt + Math.sin(t * .4 + o.ph) * .02 * dt;
+        } else if (o.landed && o.y > restY(o) + .01) { o.landed = 0; o.vy = 0;
         } else if (!o.landed) {                                              // sink, slowly, turning to how it will lie
           o.vy += (-G * .3 * (s.sink || 1) - 3.2 * o.vy) * dt; o.y += o.vy * dt; o.x += o.vx * dt; o.vx *= Math.exp(-1.5 * dt);
-          const floor = -DEPTH + o.hy, k = clamp(1 - (o.y - floor) / (DEPTH * .9), 0, 1);
+          const floor = restY(o), k = clamp(1 - (o.y - floor) / (DEPTH * .9), 0, 1);
           axis.copy(o.w).normalize(); o.spin.multiply(tmp.setFromAxisAngle(axis, o.w.length() * dt));
           o.mesh.quaternion.copy(q.copy(o.spin).slerp(o.rest, k * k * (3 - 2 * k)));
           if (o.trail > 0) { o.trail -= dt; if (Math.random() < dt * 14) bubbles.add(o.x + rnd(-.3, .3) * o.size, o.y + o.hy * .5, o.z, 0, rnd(.2, .5), 0, 3); }
