@@ -9,7 +9,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from '/hero/vendor/jsm/loaders/GLTFLoader.js';
 import { RoomEnvironment } from '/hero/vendor/jsm/environments/RoomEnvironment.js';
 
-const BASE = '/hero/koi/';
+const BASE = '/hero/koi/', OUT = { src: '/lab/immersive/outside.webp', w: 2600, h: 1200 };
 const FOV = 34, CAMZ = 7, Z0 = 1;                       // tank runs from z = -Z0 (back glass) to z = Z0 (front glass)
 const WL = .655;                                         // the front waterline, as a fraction down the pane
 const S = 2 * Math.tan(FOV / 2 * Math.PI / 180);
@@ -59,177 +59,29 @@ function layer(w, h, r, paint) {
     o.imageSmoothingQuality = 'high'; o.drawImage(s, -PAD, -PAD, c.width, c.height); return out; }
   o.drawImage(c, -PAD, -PAD); return out;
 }
-const mixHex = (a, b, t) => { const p = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)), A = p(a), B = p(b);
-  return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
 
-function paintSky(w, h) {
-  const R = rng(7);
-  return layer(w, h, Math.max(2, w / 200), x => {
-    const g = x.createLinearGradient(0, -PAD, 0, h);
-    g.addColorStop(0, '#0f55d4'); g.addColorStop(.3, '#2c8bf0'); g.addColorStop(.5, '#7cc3fb'); g.addColorStop(.62, '#cdeaff'); g.addColorStop(1, '#e8f5ff');
-    x.fillStyle = g; x.fillRect(-PAD, -PAD, w + PAD * 2, h + PAD * 2);
-    x.fillStyle = 'rgba(255,255,255,.35)';                                       // a few high wisps
-    for (let i = 0; i < 7; i++) { x.beginPath(); x.ellipse(R() * w, h * (.2 + R() * .22), w * (.08 + R() * .12), h * (.008 + R() * .012), -.05, 0, 7); x.fill(); }
-    x.fillStyle = 'rgba(110,160,150,.55)';                                       // a hazy far ridge
-    x.beginPath(); x.moveTo(-PAD, h);
-    for (let i = 0; i <= 40; i++) { const u = i / 40; x.lineTo(-PAD + u * (w + PAD * 2), h * (.47 - .05 * Math.sin(u * 5.2 + 1) - .03 * Math.sin(u * 13))); }
-    x.lineTo(w + PAD, h); x.closePath(); x.fill();
-  });
-}
-
-function palm(x, R, bx, by, tx, ty, len, dark, light) {
-  // trunk: a curve from the bushes to the crown, thick at the foot
-  for (let i = 0; i < 24; i++) {
-    const t0 = i / 24, t1 = (i + 1) / 24, P = t => [bx + (tx - bx) * t + Math.sin(t * Math.PI) * (tx - bx) * .35, by + (ty - by) * t];
-    const [a, b] = [P(t0), P(t1)]; x.strokeStyle = i % 3 ? '#6e5c45' : '#56473a'; x.lineWidth = len * (.09 - .045 * t0); x.lineCap = 'round';
-    x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
-  }
-  const n = 11;
-  for (let k = 0; k < n; k++) {
-    const ang = -Math.PI * (k / (n - 1)) * 1.15 + .08 + (R() - .5) * .2, L = len * (.75 + R() * .35), droop = .55 + R() * .5;
-    const ex = tx + Math.cos(ang) * L, ey = ty + Math.sin(ang) * L * .55 + L * droop * .6;
-    const cx = tx + Math.cos(ang) * L * .55, cy = ty + Math.sin(ang) * L * .7;
-    const at = t => [(1 - t) * (1 - t) * tx + 2 * (1 - t) * t * cx + t * t * ex, (1 - t) * (1 - t) * ty + 2 * (1 - t) * t * cy + t * t * ey];
-    x.strokeStyle = dark; x.lineWidth = len * .025; x.beginPath(); x.moveTo(tx, ty); x.quadraticCurveTo(cx, cy, ex, ey); x.stroke();
-    for (let t = .08; t < 1; t += .045) {                                       // leaflets either side, hanging
-      const [px, py] = at(t), [qx, qy] = at(Math.min(1, t + .02)), dx = qx - px, dy = qy - py, d = Math.hypot(dx, dy) || 1;
-      const nx = -dy / d, ny = dx / d, ll = len * .28 * (1 - t * .7);
-      for (const s of [-1, 1]) {
-        x.strokeStyle = R() < .3 ? light : dark; x.lineWidth = len * .022;
-        x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + nx * s * ll * .6 + dx / d * ll * .3, py + ny * s * ll * .6 + ll * .2, px + nx * s * ll * .8 + dx / d * ll * .5, py + ny * s * ll * .5 + ll * .55); x.stroke();
-      }
-    }
-  }
-}
-
-function paintFoliage(w, h) {
-  const R = rng(11), u = Math.min(w, h * 1.4) / 400;                           // 1 at a ~400 px wide half-res pane
-  const far = layer(w, h, 3.2 * u, x => {
-    palm(x, R, w * .12, h * .62, w * .16, h * .36, 46 * u, 'rgba(60,110,95,.9)', 'rgba(90,140,110,.9)');
-    palm(x, R, w * .52, h * .62, w * .47, h * .4, 40 * u, 'rgba(60,110,95,.9)', 'rgba(90,140,110,.9)');
-    palm(x, R, w * .95, h * .6, w * .9, h * .34, 50 * u, 'rgba(60,110,95,.9)', 'rgba(90,140,110,.9)');
-  });
-  const near = layer(w, h, 2.4 * u, x => {
-    palm(x, R, w * .02, h * .7, w * .2, h * .12, 95 * u, '#1d4a22', '#3f7d33');
-    palm(x, R, w * .8, h * .75, w * .66, h * .2, 82 * u, '#1f4f24', '#4a8a38');
-  });
-  const top = X => h * (.5 + .035 * Math.sin(X / w * 9 + 1) + .02 * Math.sin(X / w * 23));
-  const bush = layer(w, h, 2.3 * u, x => {
-    x.fillStyle = '#163c1b'; x.beginPath(); x.moveTo(-PAD, h + PAD);
-    for (let X = -PAD; X <= w + PAD; X += 4) x.lineTo(X, top(X) + h * .03); x.lineTo(w + PAD, h + PAD); x.closePath(); x.fill();
-    const pal = ['#173f1c', '#215427', '#2d6c2e', '#3f8634', '#5aa23d', '#7fbf4b', '#a6d35c'];
-    for (let i = 0; i < 1400; i++) {                                         // leaf clusters, lighter toward the sun and the top
-      const X = -PAD + R() * (w + PAD * 2), t0 = top(X), Y = t0 - h * .02 + Math.pow(R(), 1.3) * (h + PAD - t0);
-      const lift = 1 - Math.min(1, (Y - t0) / (h * .5)), sunny = X / w * .35;
-      const k = Math.max(0, Math.min(pal.length - 1, Math.round(lift * 4.2 + sunny * 3 + (R() - .5) * 2.4)));
-      const r = (4 + R() * 12) * u;
-      x.fillStyle = pal[k]; x.beginPath(); x.ellipse(X, Y, r * (1 + R() * .6), r * (.6 + R() * .4), R() * 3, 0, 7); x.fill();
-    }
-    for (let i = 0; i < 26; i++) {                                           // big banana / elephant-ear leaves on top
-      const X = -PAD + R() * (w + PAD * 2), Y = top(X) + R() * h * .12, a = -Math.PI / 2 + (R() - .5) * 2.2, L = (26 + R() * 30) * u;
-      x.save(); x.translate(X, Y); x.rotate(a);
-      const g = x.createLinearGradient(0, 0, L, 0); g.addColorStop(0, '#2a6a2c'); g.addColorStop(1, R() < .5 ? '#6db544' : '#4c9638');
-      x.fillStyle = g; x.beginPath(); x.ellipse(L / 2, 0, L / 2, L * .2, 0, 0, 7); x.fill();
-      x.strokeStyle = 'rgba(200,240,150,.45)'; x.lineWidth = 1.2 * u; x.beginPath(); x.moveTo(0, 0); x.lineTo(L, 0); x.stroke(); x.restore();
-    }
-    const fl = ['#e8283a', '#ff5d8f', '#ff8a24', '#ffd23a', '#e8283a', '#ff3d6e'];
-    for (let i = 0; i < 70; i++) {                                           // hibiscus and bougainvillea
-      const X = R() * w, Y = top(X) + h * .02 + R() * h * .2, r = (2.5 + R() * 4) * u, c = fl[Math.floor(R() * fl.length)];
-      x.fillStyle = c; for (let p = 0; p < 5; p++) { const a = p / 5 * 6.283 + R(); x.beginPath(); x.arc(X + Math.cos(a) * r * .7, Y + Math.sin(a) * r * .7, r * .6, 0, 7); x.fill(); }
-      x.fillStyle = '#ffe9a0'; x.beginPath(); x.arc(X, Y, r * .25, 0, 7); x.fill();
-    }
-  });
-  const glow = layer(w, h, 2.2 * u, x => {                                    // out-of-focus highlights where the sun hits leaves
-    x.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < 90; i++) {
-      const X = Math.pow(R(), .7) * w, Y = (R() < .3 ? h * (.1 + R() * .25) : top(X) + R() * h * .25), r = (3 + R() * 10) * u;
-      const g = x.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, 'rgba(240,255,190,.32)'); g.addColorStop(.7, 'rgba(220,255,170,.18)'); g.addColorStop(1, 'rgba(220,255,170,0)');
-      x.fillStyle = g; x.beginPath(); x.arc(X, Y, r, 0, 7); x.fill();
-    }
-  });
-  const out = mk(w, h), o = out.getContext('2d');
-  o.globalAlpha = .85; o.drawImage(far, 0, 0); o.globalAlpha = 1; o.drawImage(near, 0, 0); o.drawImage(bush, 0, 0);
-  o.globalCompositeOperation = 'source-atop'; o.drawImage(glow, 0, 0);
-  return out;
-}
-
-// the inside of the tank: sand, rocks and the plants behind them (still), then the plants that sway
-function paintTank(w, h) {
+// the bottom of the tank: pale fine sand, a few ripples and pebbles, lit from above
+function paintFloor(w, h) {
   const R = rng(23), u = Math.min(w, h * 1.4) / 800;
-  const sandTop = X => h * (SANDV - .004 + .006 * Math.sin(X / w * 7) + .004 * Math.sin(X / w * 19 + 2));
-  const blade = (x, X, Y, H, lean, wd, c0, c1) => {
-    const g = x.createLinearGradient(0, Y, 0, Y - H); g.addColorStop(0, c0); g.addColorStop(1, c1); x.fillStyle = g;
-    x.beginPath(); x.moveTo(X - wd / 2, Y); x.quadraticCurveTo(X - wd / 2 + lean * .25, Y - H * .6, X + lean, Y - H);
-    x.quadraticCurveTo(X + wd / 2 + lean * .25, Y - H * .6, X + wd / 2, Y); x.closePath(); x.fill();
-  };
-  const greens = [['#245c25', '#5fae3e'], ['#2e6e2a', '#8acb52'], ['#1f5022', '#4f9a36'], ['#3a7f2e', '#a6d867']];
-  const vals = (x, x0, x1, n, short) => {
-    for (let i = 0; i < n; i++) {
-      const X = w * (x0 + R() * (x1 - x0)), Y = sandTop(X) + h * (.005 + R() * .02), top = h * (WL + .02);
-      const H = (Y - top) * (short ? .35 + R() * .35 : .55 + R() * .45), [c0, c1] = greens[Math.floor(R() * greens.length)];
-      blade(x, X, Y, H, (R() - .5) * H * .5, (3 + R() * 5) * u, c0, c1);
+  const top = X => h * (SANDV - .003 + .004 * Math.sin(X / w * 7) + .003 * Math.sin(X / w * 19 + 2));
+  return layer(w, h, .5 * u, x => {
+    const g = x.createLinearGradient(0, h * SANDV, 0, h); g.addColorStop(0, '#f4ead3'); g.addColorStop(1, '#e2d1ad');
+    x.fillStyle = g; x.beginPath(); x.moveTo(-PAD, h + PAD); for (let X = -PAD; X <= w + PAD; X += 4) x.lineTo(X, top(X)); x.lineTo(w + PAD, h + PAD); x.closePath(); x.fill();
+    for (let i = 0; i < 40; i++) {                                           // soft ripples in the sand, wider toward the glass
+      const f = R(), Y = top(R() * w) + f * (h - h * SANDV), X = R() * w, L = (60 + f * 160) * u;
+      x.strokeStyle = 'rgba(180,150,105,.16)'; x.lineWidth = (1 + f * 2) * u; x.beginPath(); x.moveTo(X - L, Y); x.quadraticCurveTo(X, Y - (3 + f * 4) * u, X + L, Y); x.stroke();
     }
-  };
-  const stem = (x, X, Y, H) => {
-    const bend = (R() - .5) * .5, at = t => X + Math.sin(t * 2.2) * bend * H * .35;
-    x.strokeStyle = 'rgba(120,70,50,.8)'; x.lineWidth = 1.2 * u; x.beginPath(); x.moveTo(X, Y);
-    for (let t = 0; t <= 1.001; t += .1) x.lineTo(at(t), Y - H * t); x.stroke();
-    for (let t = .1; t < 1; t += .04 + R() * .05) {
-      const px = at(t), py = Y - H * t, sz = (3 + R() * 3.5) * u * (1.1 - t * .4);
-      x.fillStyle = mixHex(t < .45 ? '#4f8f37' : '#c25a3c', t < .45 ? '#8a7a3a' : '#e8708a', R());
-      const s = R() < .5 ? -1 : 1, a = -s * (.5 + R() * .7);
-      x.save(); x.translate(px + s * sz * .7, py); x.rotate(a); x.beginPath(); x.ellipse(0, 0, sz, sz * .32, 0, 0, 7); x.fill(); x.restore();
-    }
-  };
-  const back = layer(w, h, .6 * u, x => {
-    vals(x, .0, .34, 40, true); vals(x, .62, 1, 40, true); vals(x, .3, .7, 18, true);
-    // sand: lighter where it catches the light, grains and pebbles, bigger toward the front glass
-    const g = x.createLinearGradient(0, h * SANDV, 0, h); g.addColorStop(0, '#e3cf9f'); g.addColorStop(1, '#c09f6c');
-    x.fillStyle = g; x.beginPath(); x.moveTo(-PAD, h + PAD); for (let X = -PAD; X <= w + PAD; X += 4) x.lineTo(X, sandTop(X)); x.lineTo(w + PAD, h + PAD); x.closePath(); x.fill();
-    for (let i = 0; i < 5000; i++) { const X = R() * w, t0 = sandTop(X), Y = t0 + R() * (h - t0 + 10);
-      x.fillStyle = R() < .5 ? 'rgba(255,248,225,.35)' : 'rgba(110,85,50,.25)'; x.fillRect(X, Y, u * 1.4, u * 1.4); }
-    const peb = ['#8a8178', '#c9bfae', '#5f5750', '#ede6d6', '#a28466'];
-    for (let i = 0; i < 140; i++) { const X = R() * w, t0 = sandTop(X), f = R(), Y = t0 + f * (h - t0 + 6), r = (1.5 + f * 6 * R() + 1) * u;
-      x.fillStyle = peb[Math.floor(R() * peb.length)]; x.beginPath(); x.ellipse(X, Y, r * 1.3, r * .8, R(), 0, 7); x.fill();
-      x.fillStyle = 'rgba(255,255,255,.25)'; x.beginPath(); x.ellipse(X - r * .3, Y - r * .3, r * .5, r * .3, 0, 0, 7); x.fill(); }
-    // rocks: dark stone, lit from the top
-    for (const [cx, rw, rh] of [[.6, .13, .11], [.87, .17, .15], [.27, .14, .12], [.72, .06, .05]]) {
-      const X = w * cx, Y = sandTop(X) + h * .018, W2 = Math.min(w * rw, h * rw * 2.4) / 2, H2 = h * rh, pts = [];
-      for (let i = 0; i <= 10; i++) { const a = Math.PI + i / 10 * Math.PI, rr = .78 + R() * .3; pts.push([X + Math.cos(a) * W2 * rr, Y + Math.sin(a) * H2 * rr * (i > 2 && i < 8 ? 1 : .8)]); }
-      const gr = x.createLinearGradient(0, Y - H2, 0, Y); gr.addColorStop(0, '#b3ab9c'); gr.addColorStop(.5, '#7b746a'); gr.addColorStop(1, '#45413c');
-      x.fillStyle = gr; x.beginPath(); x.moveTo(pts[0][0], Y);
-      for (let i = 0; i < pts.length - 1; i++) { const m = [(pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2]; x.quadraticCurveTo(pts[i][0], pts[i][1], m[0], m[1]); }
-      x.lineTo(pts[pts.length - 1][0], Y); x.closePath(); x.fill();
-      x.save(); x.clip();
-      for (let k = 0; k < 220; k++) { x.fillStyle = R() < .5 ? 'rgba(255,250,235,.16)' : 'rgba(40,36,32,.2)'; x.beginPath(); x.arc(X + (R() - .5) * W2 * 2, Y - R() * H2, (1 + R() * 4) * u, 0, 7); x.fill(); }
-      x.restore();
-      x.strokeStyle = 'rgba(30,28,26,.35)'; x.lineWidth = 1.2 * u;
-      for (let k = 0; k < 6; k++) { const yy = Y - H2 * (.15 + R() * .6); x.beginPath(); x.moveTo(X - W2 * .6 * R(), yy); x.lineTo(X + W2 * .6 * R(), yy + (R() - .5) * 6 * u); x.stroke(); }
-      const sg = x.createRadialGradient(X, Y, 0, X, Y, W2 * 1.25);                 // sand drifted up against its foot
-      sg.addColorStop(0, 'rgba(214,190,145,1)'); sg.addColorStop(.75, 'rgba(214,190,145,.9)'); sg.addColorStop(1, 'rgba(214,190,145,0)');
-      x.fillStyle = sg; x.beginPath(); x.ellipse(X, Y + H2 * .02, W2 * 1.25, H2 * .3, 0, 0, 7); x.fill();
-      x.fillStyle = '#4f8f3a';                                                  // moss
-      for (let k = 0; k < 40; k++) { const a = Math.PI * (1.15 + R() * .7); x.beginPath(); x.arc(X + Math.cos(a) * W2 * .8, Y + Math.sin(a) * H2 * .85 + R() * 4 * u, (2 + R() * 3) * u, 0, 7); x.fill(); }
-    }
+    for (let i = 0; i < 4000; i++) { const X = R() * w, t0 = top(X), Y = t0 + R() * (h - t0 + 10);
+      x.fillStyle = R() < .5 ? 'rgba(255,255,250,.4)' : 'rgba(150,120,80,.18)'; x.fillRect(X, Y, u * 1.2, u * 1.2); }
+    const peb = ['#b9ad9a', '#d9d0c0', '#8f8476', '#f2eee6'];
+    for (let i = 0; i < 50; i++) { const X = R() * w, t0 = top(X), f = R(), Y = t0 + f * (h - t0 + 6), r = (1 + f * 3.5 * R() + .6) * u;
+      x.fillStyle = peb[Math.floor(R() * peb.length)]; x.beginPath(); x.ellipse(X, Y, r * 1.3, r * .8, R(), 0, 7); x.fill(); }
   });
-  const front = layer(w, h, .4 * u, x => {
-    x.beginPath(); x.moveTo(-PAD, -PAD); x.lineTo(-PAD, sandTop(-PAD) + 2 * u);    // nothing in front of the sand: plants grow out of it
-    for (let X = -PAD; X <= w + PAD; X += 4) x.lineTo(X, sandTop(X) + 2 * u); x.lineTo(w + PAD, -PAD); x.closePath(); x.clip();
-    vals(x, .0, .26, 46); vals(x, .74, 1, 46); vals(x, .38, .46, 8, true);
-    for (const cx of [.31, .33, .54, .56, .67, .69, .93]) { const X = w * (cx + (R() - .5) * .02), Y = sandTop(X) + h * .02; stem(x, X, Y, (Y - h * (WL + .05)) * (.45 + R() * .4)); }
-    for (let i = 0; i < 14; i++) {                                           // broad fern leaves at the rocks' feet
-      const cx = R() < .5 ? .6 : .87, X = w * (cx + (R() - .5) * .2), Y = sandTop(X) + h * .03, a = -Math.PI / 2 + (R() - .5) * 1.6, L = (30 + R() * 30) * u;
-      x.save(); x.translate(X, Y); x.rotate(a); x.fillStyle = R() < .5 ? '#2c5e26' : '#3d7a30';
-      x.beginPath(); x.ellipse(L / 2, 0, L / 2, L * .13, 0, 0, 7); x.fill(); x.strokeStyle = 'rgba(160,210,120,.5)'; x.lineWidth = u;
-      x.beginPath(); x.moveTo(0, 0); x.lineTo(L, 0); x.stroke(); x.restore();
-    }
-  });
-  return { back, front };
 }
 
 const VERT = `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`;
 const FRAG = `
-uniform sampler2D tSky, tFol, tBack, tFront, tItems; uniform float uT, uAsp, uXW, uW[${NW}]; uniform vec2 uRes, uM, uSun;
+uniform sampler2D tOut, tFloor, tItems; uniform float uT, uAsp, uXW, uW[${NW}]; uniform vec2 uRes, uM, uSun; uniform vec4 uCov;
 varying vec2 vUv;
 #define CAMZ ${CAMZ.toFixed(4)}
 #define Z0 ${Z0.toFixed(4)}
@@ -254,16 +106,14 @@ float edge(vec2 p, float t) {   // distance between the two nearest moving cell 
   return d2 - d1; }
 float caust(vec2 p, float t) { return pow(1. - smoothstep(0., .22, edge(p, t)), 2.2) * .75 + pow(1. - smoothstep(0., .16, edge(p * 1.8 + 3.1, t * 1.3)), 2.) * .45; }
 
-vec3 outside(vec2 p, float lod) {        // the world beyond the glass: sky, sun, palms and bushes moving in the breeze
-  vec2 q = .5 + (p - .5) * .97;
-  vec3 c = txl(tSky, q + uM * .004, lod).rgb;
-  vec2 d = (p - uSun) * vec2(uAsp, 1.); float r = length(d);
-  c += vec3(1., .93, .78) * (exp(-r * 7.) * .9 + exp(-r * 2.2) * .22) + vec3(2.5) * smoothstep(.028, .018, r);
-  vec2 f = q + uM * .013;
-  float n = vn(f * vec2(4., 2.6) + vec2(uT * .45, uT * .1)) - .5, n2 = vn(f * vec2(10., 7.) - vec2(uT * .9, uT * .3)) - .5;
-  f += vec2(n * .014 + n2 * .006, n2 * .006 + n * .004) * (1.25 - p.y);
-  vec4 fo = txl(tFol, f, lod);
-  return mix(c, fo.rgb, fo.a);
+vec3 outside(vec2 p, float lod) {        // the world beyond the glass (a photo, cropped like object-fit: cover), moving in the breeze
+  vec2 q = p + uM * .008;
+  q.x += (sin(uT * .8 + q.y * 5.) * .0022 + (vn(vec2(q.x * 5., uT * .45)) - .5) * .003) * (1. - q.y);
+  vec2 o = clamp(vec2(uCov.x + q.x * uCov.y, uCov.z + q.y * uCov.w), .001, .999);
+  vec3 c = textureLod(tOut, vec2(o.x, 1. - o.y), lod).rgb;
+  vec2 d = (p - uSun) * vec2(uAsp, 1.); float r = length(d), sky = smoothstep(.04, .16, c.b - c.g * .6);
+  c += vec3(.75, .85, 1.) * (exp(-r * 6.) * .75 + exp(-r * 2.) * .2) + vec3(3.) * smoothstep(.03, .016, r) * mix(.35, 1., sky);
+  return c;
 }
 
 void main() {
@@ -280,25 +130,24 @@ void main() {
     float depth = clamp((p.y - vf) / (1. - vf), 0., 1.);
     vec2 wob = vec2(vn(p * vec2(14., 9.) + vec2(0., t * .8)) - .5, vn(p * vec2(9., 13.) - vec2(t * .7, 0.)) - .5) * .009;
     vec2 q = p + wob;
-    vec3 W0 = vec3(.035, .40, .33), W1 = vec3(.006, .10, .10);
-    vec3 c = mix(outside(q + vec2(0., -.04), 2.5) * vec3(.5, .85, .78), W0, .5);   // the garden through the back glass
-    vec4 bk = tx(tBack, q);
-    float hg = clamp((SANDV - p.y) / (SANDV - WL), 0., 1.); hg *= hg;
-    vec4 fr = tx(tFront, q + vec2(sin(t * 1.1 + p.x * 11.) * .007 + sin(t * .63 + p.x * 4.3) * .005, 0.) * hg);
-    vec3 tint = vec3(.82, 1., .94);
-    c = mix(c, bk.rgb * tint, bk.a); c = mix(c, fr.rgb * tint, fr.a);
+    vec3 W0 = vec3(.02, .52, .70), W1 = vec3(.0, .14, .30);
+    vec3 c = mix(outside(q + vec2(0., -.04), 3.) * vec3(.35, .85, 1.), W0, .55);   // the garden through the back glass
+    vec4 fl = tx(tFloor, q);
+    vec3 tint = vec3(.72, .98, 1.);
+    c = mix(c, fl.rgb * tint * 1.08, fl.a);
     vec4 it = tx(tItems, p + wob * .6);
     c = c * (1. - it.a) + it.rgb * mix(vec3(1.), tint, .6);
-    float lit = max(max(bk.a, fr.a), it.a);
-    float cs = caust(vec2(p.x * uAsp, p.y) * 6.5 + wob * 30., t * .9);
-    c += vec3(.8, 1., .9) * cs * (.05 + .3 * lit) * (1. - depth * .45);
+    float lit = max(fl.a, it.a);
+    vec2 cp = vec2(p.x * uAsp, p.y) * 5. + wob * 34.;                           // the net of light, split a little into colour at its edges
+    vec3 cs = vec3(caust(cp + vec2(.018, 0.), t * .9), caust(cp, t * .9), caust(cp - vec2(.018, 0.), t * .9));
+    c += vec3(.85, 1., 1.) * cs * (.1 + .55 * lit) * (1. - depth * .3);
     float sh = vn(vec2((p.x - (p.y - vf) * .45) * 26., t * .22));                 // light shafts slanting from the sun
-    c += vec3(.6, 1., .9) * pow(sh, 3.) * .2 * (1. - depth) * smoothstep(vf, vf + .05, p.y);
-    c = mix(c, W1, depth * .38);
+    c += vec3(.6, .95, 1.) * pow(sh, 3.) * .22 * (1. - depth) * smoothstep(vf, vf + .05, p.y);
+    c = mix(c, W1, depth * .26 * (1. - fl.a * .5));
     if (p.y < vf + .5 * px) {                                                // the surface, seen from just above it
       float k = clamp((p.y - vb) / max(vf - vb, px), 0., 1.);
       vec3 refl = outside(vec2(p.x + wob.x * 3., vb - (p.y - vb) * 3. - .01), 2.);
-      c = mix(c, refl * vec3(.92, 1., 1.), .62 - .22 * k);
+      c = mix(c, refl * vec3(.8, .95, 1.), .55 - .22 * k);
       float sp = vn(vec2(p.x * uRes.x * .07, p.y * uRes.y * .35 + t * 5.)) * vn(vec2(p.x * uRes.x * .023 - t * 1.3, k * 3.));   // glints, mostly under the sun
       c += vec3(1., .97, .9) * smoothstep(.55, .85, sp) * 1.6 * exp(-abs(p.x - uSun.x) * uAsp * 2.5);
     }
@@ -559,7 +408,7 @@ function boot() {
 
   // ---------------- the water pass
   const tex = c => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; return t; };
-  const uni = { tSky: { value: null }, tFol: { value: null }, tBack: { value: null }, tFront: { value: null }, tItems: { value: null },
+  const uni = { tOut: { value: null }, tFloor: { value: null }, tItems: { value: null }, uCov: { value: new THREE.Vector4(0, 1, 0, 1) },
     uT: { value: 0 }, uAsp: { value: 1 }, uXW: { value: 3 }, uW: { value: hW }, uRes: { value: new THREE.Vector2(1, 1) }, uM: { value: new THREE.Vector2() }, uSun: { value: new THREE.Vector2(.8, .1) } };
   const pass = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: uni, vertexShader: VERT, fragmentShader: FRAG, depthTest: false, depthWrite: false }));
   pass.frustumCulled = false;
@@ -569,9 +418,8 @@ function boot() {
   let painted = '';
   function paint() {
     const key = Math.round(W / 8) + 'x' + Math.round(H / 8); if (key === painted) return; painted = key;
-    const sc = Math.min(1, 1400 / W), hw = W * .5, hh = H * .5;
-    const sky = paintSky(hw, hh), fol = paintFoliage(hw, hh), { back, front } = paintTank(W * sc, H * sc);
-    for (const [k, c] of [['tSky', sky], ['tFol', fol], ['tBack', back], ['tFront', front]]) { if (uni[k].value) uni[k].value.dispose(); uni[k].value = tex(c); }
+    const sc = Math.min(1, 1400 / W);
+    if (uni.tFloor.value) uni.tFloor.value.dispose(); uni.tFloor.value = tex(paintFloor(W * sc, H * sc));
   }
   function layout() {
     const r = scene0.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height); ASP = W / H;
@@ -581,6 +429,9 @@ function boot() {
     renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
     if (rt) rt.dispose();
     rt = new THREE.WebGLRenderTarget(Math.round(W * dpr), Math.round(H * dpr), { type: THREE.HalfFloatType, samples: 4 });
+    const PA = OUT.w / OUT.h;
+    if (ASP >= PA) uni.uCov.value.set(0, 1, 1 - PA / ASP, PA / ASP);                    // wider than the photo: keep its foot
+    else { const f = ASP / PA; uni.uCov.value.set(clamp(.8 - f / 2, 0, 1 - f), f, 0, 1); }   // narrower: keep the palms
     Object.assign(uni.tItems, { value: rt.texture }); uni.uAsp.value = ASP; uni.uXW.value = XW; uni.uRes.value.set(W, H);
     clearTimeout(layout.t); if (painted) layout.t = setTimeout(paint, 250); else paint();
   }
@@ -624,7 +475,8 @@ function boot() {
     new ResizeObserver(() => layout()).observe(scene0);
     for (let i = 0; i < 90; i++) stepWaves(1 / 60, i / 60);
   } catch (e) { console.warn('tank:', e); renderer.dispose(); canvas.remove(); return; }
-  renderer.compileAsync(passScene, passCam).catch(() => {}).then(() => {
+  new THREE.TextureLoader().loadAsync(OUT.src).then(t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; uni.tOut.value = t;
+    return renderer.compileAsync(passScene, passCam).catch(() => {}); }).then(() => {
     live = true; scene0.classList.add('koi-live'); wake();
     const order = ITEMS.slice();
     load(order.shift()).then(() => {
@@ -634,7 +486,7 @@ function boot() {
     const pump = () => { const s = order.shift(); if (!s) return;
       load(s).catch(e => console.warn('tank item:', s.glb || s.img, e)).then(() => idle(pump, 3000)); };
     idle(pump, 3000);
-  });
+  }).catch(e => { console.warn('tank:', e); renderer.dispose(); canvas.remove(); });
   if (/[?&]debug\b/.test(location.search)) window.__tank = { objs, items: ITEMS, drop, waveAt, get W() { return W; }, get H() { return H; },
     pick: n => { bag = [ITEMS.findIndex(x => (x.glb || x.img).includes(n))]; }, load };
 }

@@ -100,3 +100,16 @@
   for = "/lab/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow, noarchive"
+
+# the immersive page became the homepage
+[[redirects]]
+  from = "/lab/immersive/"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/lab/immersive/index.html"
+  to = "/"
+  status = 301
+  force = true
