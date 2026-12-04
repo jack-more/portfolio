@@ -130,11 +130,11 @@ void main() {
     float depth = clamp((p.y - vf) / (1. - vf), 0., 1.);
     vec2 wob = vec2(vn(p * vec2(14., 9.) + vec2(0., t * .8)) - .5, vn(p * vec2(9., 13.) - vec2(t * .7, 0.)) - .5) * .009;
     vec2 q = p + wob;
-    vec3 W0 = vec3(.02, .52, .70), W1 = vec3(.0, .14, .30);
-    vec3 c = mix(outside(q + vec2(0., -.04), 3.) * vec3(.35, .85, 1.), W0, .55);   // the garden through the back glass
+    vec3 W0 = vec3(.0, .34, .80), W1 = vec3(.0, .09, .34);
+    vec3 c = mix(outside(q + vec2(0., -.04), 3.) * vec3(.3, .7, 1.), W0, .82);   // the garden, barely, through deep blue water
     vec4 fl = tx(tFloor, q);
-    vec3 tint = vec3(.72, .98, 1.);
-    c = mix(c, fl.rgb * tint * 1.08, fl.a);
+    vec3 tint = vec3(.52, .8, 1.);
+    c = mix(c, mix(fl.rgb * tint, W0, .22), fl.a * .78);
     vec4 it = tx(tItems, p + wob * .6);
     c = c * (1. - it.a) + it.rgb * mix(vec3(1.), tint, .6);
     float lit = max(fl.a, it.a);
@@ -143,7 +143,7 @@ void main() {
     c += vec3(.85, 1., 1.) * cs * (.1 + .55 * lit) * (1. - depth * .3);
     float sh = vn(vec2((p.x - (p.y - vf) * .45) * 26., t * .22));                 // light shafts slanting from the sun
     c += vec3(.6, .95, 1.) * pow(sh, 3.) * .22 * (1. - depth) * smoothstep(vf, vf + .05, p.y);
-    c = mix(c, W1, depth * .26 * (1. - fl.a * .5));
+    c = mix(c, W1, depth * .42 * (1. - fl.a * .35));
     if (p.y < vf + .5 * px) {                                                // the surface, seen from just above it
       float k = clamp((p.y - vb) / max(vf - vb, px), 0., 1.);
       vec3 refl = outside(vec2(p.x + wob.x * 3., vb - (p.y - vb) * 3. - .01), 2.);
