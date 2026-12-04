@@ -316,6 +316,7 @@ function boot() {
     const mesh = new THREE.Group(), mats = [];
     for (const [geo, m0] of s.parts) { const m = m0.clone(); if (s.env != null) m.envMapIntensity = s.env; mats.push(m); mesh.add(new THREE.Mesh(geo, m)); }
     const rest = new THREE.Quaternion().setFromEuler(s.ball ? new THREE.Euler(rnd(-3, 3), rnd(-3, 3), rnd(-3, 3))
+      : s.coin ? new THREE.Euler(rnd(0, .06), rnd(-3, 3), rnd(-.03, .03), 'YXZ')                       // coins lie flat, so they stack like coins
       : s.card ? new THREE.Euler(rnd(.35, .65), rnd(-.7, .7), rnd(-.15, .15), 'YXZ')
       : s.lie ? new THREE.Euler(rnd(-.2, .2), rnd(-1.2, 1.2), Math.PI / 2 * (Math.random() < .5 ? 1 : -1), 'YXZ')
       : new THREE.Euler(rnd(.05, .2), rnd(-1, 1), rnd(-.08, .08), 'YXZ'));
@@ -324,7 +325,7 @@ function boot() {
     shadow.renderOrder = -1; shadow.scale.set(size * 1.1, 1, size * .8); shadow.position.set(x, -DEPTH + .003, z);
     const top = CAMH + (CAMZ - z) * S / 2;
     const o = { s, mesh, mats, shadow, x, z, size, rest, spin, w: new THREE.Vector3(rnd(-4, 4), rnd(-4, 4), rnd(-4, 4)),
-      y: top + size * .7, vy: 0, vx: rnd(-.1, .1), born: performance.now() + delay * 1000, wet: 0, landed: 0, trail: 0, ph: rnd(0, 6) };
+      y: top + size * .7, vy: 0, vx: rnd(-.1, .1), hw, jit: rnd(-.05, .05) * size, born: performance.now() + delay * 1000, wet: 0, landed: 0, trail: 0, ph: rnd(0, 6) };
     o.hy = halfY(s, rest) * size; o.hx = halfA(s, rest, 0) * size; o.hz = halfA(s, rest, 2) * size;
     mesh.visible = false; mesh.scale.setScalar(size); world.add(mesh, shadow); objs.push(o);
     while (objs.length > (small() ? 10 : 16)) kill(objs.find(x => x.landed || x.s.float) || objs[0]);
@@ -378,10 +379,15 @@ function boot() {
   // what a sinking thing comes to rest on: the sand, or the top of whatever has already landed under it
   function restY(o) {
     let y = -DEPTH;
-    for (const b of objs) if (b !== o && b.landed && !b.s.float && Math.abs(b.z - o.z) < (b.hz + o.hz) * .8) {
-      const gap = (b.hx + o.hx) * .8, dx = o.x - b.x; if (Math.abs(dx) >= gap) continue;
-      if (!o.landed && o.y - o.hy < b.y + b.hy * .5) { o.x += Math.sign(dx || 1) * (gap - Math.abs(dx)) * .12; continue; }   // already level with it: slide off to the side
-      y = Math.max(y, b.y + b.hy * .92); }
+    for (const b of objs) if (b !== o && b.landed && !b.s.float) {
+      const dx = o.x - b.x, dz = o.z - b.z, gx = (b.hx + o.hx) * .85, gz = (b.hz + o.hz) * .85;
+      if (Math.abs(dx) >= gx || Math.abs(dz) >= gz) continue;                                  // footprints don't meet
+      const over = Math.abs(dx) < b.hx * .5 && Math.abs(dz) < b.hz * .6 && b.hx >= o.hx * .6;  // centred on something wide enough to hold it
+      if (!o.landed && (!over || o.y - o.hy < b.y + b.hy * .5)) {                             // otherwise slide off to the side, never balance on an edge
+        o.x = clamp(o.x + Math.sign(dx || 1) * (gx - Math.abs(dx)) * .12, -o.hw, o.hw); continue; }
+      if (!over) continue;
+      if (!o.landed && o.s.coin && b.s.coin) o.x += (b.x + o.jit - o.x) * .08;                // coin on coin settles into a neat stack
+      y = Math.max(y, b.y + b.hy * .97); }
     return y + o.hy;
   }
   function step(dt, now) {
