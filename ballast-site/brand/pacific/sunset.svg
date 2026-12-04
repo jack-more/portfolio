@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<rect x="0" y="0" width="1600" height="91" fill="#E86FAE"/>
+<rect x="0" y="90" width="1600" height="91" fill="#F08CC4"/>
+<rect x="0" y="180" width="1600" height="91" fill="#F89AA6"/>
+<rect x="0" y="270" width="1600" height="91" fill="#FF8F4A"/>
+<rect x="0" y="360" width="1600" height="91" fill="#F7A84B"/>
+<rect x="0" y="450" width="1600" height="91" fill="#FFC56E"/>
+<rect x="0" y="540" width="1600" height="91" fill="#FFDB8E"/>
+<clipPath id="s"><rect width="1600" height="630"/></clipPath><g clip-path="url(#s)"><circle cx="800" cy="630" r="300" fill="#FFF6E6"/>
+<rect x="460" y="520" width="680" height="6" fill="#FFC56E"/>
+<rect x="460" y="542" width="680" height="9" fill="#FFDB8E"/>
+<rect x="460" y="564" width="680" height="12" fill="#FFDB8E"/>
+<rect x="460" y="586" width="680" height="15" fill="#FFDB8E"/>
+<rect x="460" y="608" width="680" height="18" fill="#FFDB8E"/>
+</g>
+<rect x="0" y="630" width="1600" height="91" fill="#1B95DB"/>
+<rect x="0" y="720" width="1600" height="91" fill="#0076B6"/>
+<rect x="0" y="810" width="1600" height="91" fill="#0B5FCC"/>
+</svg>
