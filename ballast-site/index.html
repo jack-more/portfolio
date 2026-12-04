@@ -422,7 +422,13 @@ html{font-synthesis:none}
 .svcb .hd p{position:relative;z-index:1;margin:0;max-width:34ch;text-align:right;font:900 clamp(17px,1.45vw,25px)/1.12 "Londrina Solid","Lilita One",sans-serif;color:#1B120B}
 .svcb.m .hd{align-items:flex-start!important;gap:8px!important;padding:16px 18px 18px!important}.svcb.m .hd p{text-align:left;font-size:19px}
 /* hero: backlit bamboo behind the words */
-.pm.frostw.bam{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#0B3A10 url(/lab/immersive/bamboo.svg) 50% 40%/cover no-repeat!important}
+.pm.frostw.bam{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#2F8F33!important}
+.pm .hsr{position:absolute;inset:0;display:flex}
+.pm .hsr i{flex:1 1 0;position:relative;background:var(--grain),radial-gradient(ellipse 110% 75% at 50% 45%,#C8F590,#58C23E 55%,#2A8A2C 100%);box-shadow:inset 1.5px 0 0 rgba(236,255,190,.85),inset -1.5px 0 0 rgba(236,255,190,.85),inset 0 0 12px 2px rgba(225,255,170,.55),inset 0 0 40px 8px rgba(255,255,255,.12)}
+.pm .hsr i+i{border-left:2px solid #1E5A1A}
+.pm .hsr canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;filter:blur(6px);opacity:.42;mix-blend-mode:multiply;transform-origin:50% 0;animation:hssway 9s ease-in-out infinite alternate}
+@keyframes hssway{from{transform:rotate(-.5deg)}to{transform:rotate(.5deg)}}
+@media (prefers-reduced-motion:reduce){.pm .hsr canvas{animation:none}}
 .pm.frostw.bam .gl{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 30%)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 0 70px 12px rgba(2,20,5,.5)!important}
 .pm.frostw.bam .lamp,.pm.frostw.bam .scr{display:none!important}
 .ty.hero h1{color:#FFF4D6!important;-webkit-text-stroke:.075em #06240A!important;paint-order:stroke fill;text-shadow:0 .07em 0 #06240A,0 .12em .3em rgba(0,0,0,.5)!important;letter-spacing:.02em!important;font-size:clamp(44px,5vw,92px)!important;line-height:.98!important}
@@ -623,6 +629,15 @@ function svcBlock(z){
   b._init=()=>{ drawStalkShadows(b,sts); open(svcOpen); };
   return b;
 }
+// the hero's glass: green stalks lit from behind, with bamboo and a palm frond in shadow behind them
+function heroShade(m,R0){ const cv=m.querySelector('.hsr canvas'); if(!cv) return; const w=Math.round(R0.w), h=Math.round(R0.h), k=Math.min(2,devicePixelRatio||1);
+  cv.width=Math.round(w*k); cv.height=Math.round(h*k); const c=cv.getContext('2d'); c.setTransform(k,0,0,k,0,0); c.fillStyle=c.strokeStyle='#083E12';
+  const R=sRnd(4241), mob=w<600, S=mob?w*1.1:Math.max(w,h);
+  if(mob){ cv.style.opacity=.3; c.save(); c.translate(w*.18,0); sBamboo(c,R,w,h,S*.7); c.restore(); sPalm(c,R,w,h*.6,S*.9); sSpray(c,R,-w*.02,h*.5,-.2,S*.8); return; }
+  c.save(); c.translate(-w*.22,0); sBamboo(c,R,w,h,S*.7); c.restore();
+  c.save(); c.translate(w*.3,0); sBamboo(c,R,w,h,S*.62); c.restore();
+  sPalm(c,R,w,h,S*.85);
+  sSpray(c,R,w*1.02,h*.12,Math.PI+.35,S*.9); sSpray(c,R,-w*.02,h*.7,-.2,S*.8); }
 // a plant behind each stalk: a bamboo culm, a palm frond or a spray of bamboo leaves, each at its own angle and reach
 const SHC=['#6A2400','#083E12','#24146C'];
 function sRnd(seed){ return ()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; }; }
@@ -752,7 +767,7 @@ function pane(z,zi,e,g,u){
   m.className='pm'; w.className='pu'; put(m,R); put(w,R);
   m.style.setProperty('--px',(25+Math.random()*50)+'%'); m.style.setProperty('--py',(30+Math.random()*50)+'%');
   let media='', words='';
-  if(e.h){ m.classList.add('frostw','bam');
+  if(e.h){ m.classList.add('frostw','bam'); media=`<div class="hsr">${'<i></i>'.repeat(Math.max(4,Math.min(7,Math.round(R.w/120))))}<canvas aria-hidden="true"></canvas></div>`;
     words=`<div class="ty top hero"><img class="lockup" src="/lockup.png?v=5" width="1400" height="591" alt="Ballast"><h1 aria-label="Your partner in performance marketing + growth."><span class="w"><i style="transform:translateY(0.000em) rotate(0.0deg)">Y</i><i style="transform:translateY(0.013em) rotate(1.1deg)">o</i><i style="transform:translateY(-0.018em) rotate(-0.3deg)">u</i><i style="transform:translateY(0.010em) rotate(-1.0deg)">r</i></span> <span class="w"><i style="transform:translateY(0.004em) rotate(0.5deg)">p</i><i style="transform:translateY(-0.015em) rotate(0.9deg)">a</i><i style="transform:translateY(0.017em) rotate(-0.8deg)">r</i><i style="transform:translateY(-0.006em) rotate(-0.7deg)">t</i><i style="transform:translateY(-0.007em) rotate(0.9deg)">n</i><i style="transform:translateY(0.017em) rotate(0.5deg)">e</i><i style="transform:translateY(-0.015em) rotate(-1.0deg)">r</i></span> <span class="w"><i style="transform:translateY(0.003em) rotate(-0.2deg)">i</i><i style="transform:translateY(0.011em) rotate(1.1deg)">n</i></span> <span class="w"><i style="transform:translateY(-0.018em) rotate(-0.1deg)">p</i><i style="transform:translateY(0.013em) rotate(-1.0deg)">e</i><i style="transform:translateY(0.001em) rotate(0.4deg)">r</i><i style="transform:translateY(-0.013em) rotate(0.9deg)">f</i><i style="transform:translateY(0.017em) rotate(-0.6deg)">o</i><i style="transform:translateY(-0.009em) rotate(-0.8deg)">r</i><i style="transform:translateY(-0.005em) rotate(0.9deg)">m</i><i style="transform:translateY(0.016em) rotate(0.6deg)">a</i><i style="transform:translateY(-0.016em) rotate(-1.0deg)">n</i><i style="transform:translateY(0.005em) rotate(-0.3deg)">c</i><i style="transform:translateY(0.009em) rotate(1.1deg)">e</i></span> <span class="w"><i style="transform:translateY(-0.017em) rotate(0.0deg)">m</i><i style="transform:translateY(0.014em) rotate(-1.1deg)">a</i><i style="transform:translateY(-0.002em) rotate(0.2deg)">r</i><i style="transform:translateY(-0.011em) rotate(1.0deg)">k</i><i style="transform:translateY(0.018em) rotate(-0.5deg)">e</i><i style="transform:translateY(-0.011em) rotate(-0.9deg)">t</i><i style="transform:translateY(-0.002em) rotate(0.7deg)">i</i><i style="transform:translateY(0.015em) rotate(0.7deg)">n</i><i style="transform:translateY(-0.017em) rotate(-0.9deg)">g</i></span> <span class="w"><i style="transform:translateY(0.009em) rotate(-0.5deg)">+</i></span> <span class="w"><i style="transform:translateY(0.006em) rotate(1.0deg)">g</i><i style="transform:translateY(-0.016em) rotate(0.2deg)">r</i><i style="transform:translateY(0.015em) rotate(-1.1deg)">o</i><i style="transform:translateY(-0.005em) rotate(0.1deg)">w</i><i style="transform:translateY(-0.009em) rotate(1.1deg)">t</i><i style="transform:translateY(0.018em) rotate(-0.4deg)">h</i><i style="transform:translateY(-0.013em) rotate(-1.0deg)">.</i></span></h1>${mode==='m'?'<a class="go hot" href="#book">Book a call<span class="ar" aria-hidden="true">→</span></a>':''}</div>`; }
   else if(e.fld){ m.classList.add('clear','fld'); }
   else if(e.st!=null){ m.classList.add('frost'); const s=STATS[e.st]; words=`<div class="ty stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`; }
@@ -763,7 +778,7 @@ function pane(z,zi,e,g,u){
   else if(e.ad!=null && z.ads && z.ads[e.ad]){ const a=z.ads[e.ad];
     words=`<button class="hit" type="button" aria-label="Play ${esc((a.c?a.c+' ':'')+a.t)}"><span class="cue"><i class="${a.img?'pk':'pl'}"><svg viewBox="0 0 40 40" aria-hidden="true"><g class=rg><circle cx=20 cy=20 r=18.5 fill=#F6EEDD stroke=#0B1F3A stroke-width=1.6 /><circle cx=20 cy=20 r=15.6 fill=none stroke=#D9A441 stroke-width=1.4 />${[0,1,2,3,4,5,6,7].map(k=>{const t=k*Math.PI/4+Math.PI/8;return `<circle cx=${(20+16.9*Math.cos(t)).toFixed(2)} cy=${(20+16.9*Math.sin(t)).toFixed(2)} r=1.15 fill=#0B1F3A />`}).join('')}</g><circle cx=20 cy=20 r=12.6 fill=#0B1F3A />${a.img?`<path d='M20 11.2L21.9 18.1L28.8 20L21.9 21.9L20 28.8L18.1 21.9L11.2 20L18.1 18.1Z' fill=#F6EEDD /><circle cx=20 cy=20 r=1.6 fill=#0B1F3A />`:`<path d='M16.6 13.9L26.6 20L16.6 26.1Z' fill=#F6EEDD stroke=#F6EEDD stroke-width=1.6 stroke-linejoin=round />`}</svg></i><b><em>${esc(a.img?a.t:(a.d||(a.yt?'Trailer':'Watch')))}</em>${(a.img?a.d:a.t)?`<s>${esc(a.img?a.d:a.t)}</s>`:''}</b></span></button>`; }
   else if(e.i!=null && z.info && z.info[e.i]){ const f=z.info[e.i]; words=`<div class="ty"><span class="k">${esc(f[0])}</span><span class="v">${esc(f[1])}</span></div>`; }
-  m.innerHTML=`${media}<div class="lamp"></div><div class="scr"></div><div class="gl"></div>`; w.innerHTML=words;
+  m.innerHTML=`${media}<div class="lamp"></div><div class="scr"></div><div class="gl"></div>`; w.innerHTML=words; if(e.h) heroShade(m,R);
   g.appendChild(m); u.appendChild(w);
   const p={m,u:w,z,zi,e,R};
   w.addEventListener('pointerenter',()=>{ if(!w.querySelector('.hit')) return; m.classList.add('hov'); w.classList.add('hov'); spot.classList.add('on'); document.documentElement.style.setProperty('--hot',getComputedStyle(g).getPropertyValue('--hot')); });
