@@ -449,7 +449,7 @@ html{font-synthesis:none}
 .bt-tile{width:var(--tile);height:var(--tile);flex:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cg%20stroke%3D%22%23F7EAD2%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22square%22%20fill%3D%22none%22%3E%0A%3Cline%20x1%3D%224%22%20y1%3D%2214%22%20x2%3D%22196%22%20y2%3D%2214%22/%3E%3Cline%20x1%3D%224%22%20y1%3D%22186%22%20x2%3D%22196%22%20y2%3D%22186%22/%3E%3Cline%20x1%3D%2214%22%20y1%3D%224%22%20x2%3D%2214%22%20y2%3D%22196%22/%3E%3Cline%20x1%3D%22186%22%20y1%3D%224%22%20x2%3D%22186%22%20y2%3D%22196%22/%3E%0A%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22152%22%20height%3D%22152%22%20stroke-width%3D%221.6%22/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;display:grid;place-items:center}
 .bt-mark{width:56%;height:40%;background:var(--cream);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
   .bt-mark.wide{width:64%}
-</style>
+.svcb .bars .gs,.svcb .gp .gs{font:900 18px/1 "Londrina Solid","Lilita One",sans-serif!important;letter-spacing:.01em!important;color:#FBEBD0!important;margin-left:22px;vertical-align:3px}.svcb.m .gp{white-space:normal!important;height:auto!important;line-height:1.05!important;padding-top:12px!important;padding-bottom:12px!important}.svcb.m .gp .gs{display:block;margin:6px 0 0;font-size:17px!important;line-height:1.2!important}</style>
 </head>
 <body>
 <div id="wall">
@@ -531,9 +531,9 @@ const ADS = '/work/health/ads/';
 
 // ---------- what we sell (the homepage's Services, word for word) ----------
 const GRP = [
-  {k:'A · 07', t:'Strategy', s:'Media, budget and measurement'},
-  {k:'B · 04', t:'Growth', s:'Ads and paid social'},
-  {k:'C · 02', t:'Brand', s:'Identity, live shows and merch'}];
+  {k:'A · 07', t:'Strategy', s:'$50M in ad spend managed. Get the most out of your budget.'},
+  {k:'B · 04', t:'Growth', s:''},
+  {k:'C · 02', t:'Brand', s:''}];
 const SVC = [
   ['01','Media strategy','A plan tied to sales.','What each channel is for, what it gets and when it gets cut. Built from your margins and break-even ROAS, so every dollar goes where it pays back.'],
   ['02','Go-to-market and lead gen','Growth plans built around how you sell.','Who to go after first, which channels bring in qualified leads and what each stage of the funnel has to convert for the plan to pay back. For launches, DTC brands and B2B teams selling through a sales pipeline.'],
@@ -616,9 +616,9 @@ function measureBuy(){ const b=Lu.querySelector('.svcb'); if(!b||mode==='d') ret
 let svcOpen=5;
 function svcBlock(z){
   const b=document.createElement('div'); b.className='svcb'+(mode==='m'?' m':''); put(b,{x:X0,y:z.top,w:WI,h:z.h});
-  b.innerHTML=`<div class="hd"><h2>Services</h2><p>Media, creative and brand.</p></div><div class="bars">${GRP.map((G,gi)=>`<div data-g="${gi}">${esc(G.t)}</div>`).join('')}</div><div class="row"></div><div class="fill"></div>`;
+  b.innerHTML=`<div class="hd"><h2>Services</h2><p>Media, creative and brand.</p></div><div class="bars">${GRP.map((G,gi)=>`<div data-g="${gi}">${esc(G.t)}${G.s?`<span class="gs">${esc(G.s)}</span>`:''}</div>`).join('')}</div><div class="row"></div><div class="fill"></div>`;
   const row=b.querySelector('.row');
-  SVC.forEach((v,i)=>{ const gi=grpOf(i); if(i===0||grpOf(i-1)!==gi) row.insertAdjacentHTML('beforeend',`<div class="gp" aria-hidden="true">${esc(GRP[gi].t)}</div>`);
+  SVC.forEach((v,i)=>{ const gi=grpOf(i); if(i===0||grpOf(i-1)!==gi) row.insertAdjacentHTML('beforeend',`<div class="gp" aria-hidden="true">${esc(GRP[gi].t)}${GRP[gi].s?`<span class="gs">${esc(GRP[gi].s)}</span>`:''}</div>`);
     row.insertAdjacentHTML('beforeend',`<button class="st s${gi}" type="button" aria-expanded="false"><span class="v">${esc(v[1])}</span><span class="o"><b>${esc(v[1])}</b><span>${esc(v[2])}</span><i>${esc(v[3])}</i></span></button>`); });
   const sts=[...row.querySelectorAll('.st')];
   const sizeBars=()=>{ if(mode==='m') return; b.querySelectorAll('.bars div').forEach(d=>{ let w=0; sts.forEach((st,i)=>{ if(grpOf(i)===+d.dataset.g) w+=st.getBoundingClientRect().width; }); d.style.flex=`0 0 ${w}px`; }); };
