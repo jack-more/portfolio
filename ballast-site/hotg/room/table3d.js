@@ -17,7 +17,7 @@ const HIGH = { w: 1376, h: 768, src: 'img/table/plate-sm.webp', you: [688, 700],
 // desktop: the low plate (gen/locker3d/plate-h.png), a fan's eye from the front row, 21:9; fitted by gen/locker3d/fitcam2.py
 // (the table top's back edge, 32 points, and its two ends; under 1 px rms)
 const LOW = { w: 2816, h: 1195, src: 'img/table/plate-low.webp', you: [1408, 960], cam: { fov: 38.95, el: 13.96, d: 2.855, tx: -.0118, tz: -.1042 } };
-const TABLE = { a: 1, b: .4328, h: .3 };
+const TABLE = { a: .78, b: .78, h: .3 };
 // bodies (gen/locker3d/bodies.jsonl): height, neck height as a fraction, neck and base offsets, all in model units
 const BODY0 = {"baron":{"H":1.1024,"neck":0.6859,"nx":0.0068,"nz":-0.0325},"blake":{"H":1.1037,"neck":0.7141,"nx":-0.0028,"nz":-0.0041},"barnes":{"H":1.0986,"neck":0.7353,"nx":-0.0018,"nz":-0.0057},"jackson":{"H":1.104,"neck":0.7212,"nx":0.0055,"nz":-0.0032},"kg":{"H":1.0942,"neck":0.6482,"nx":-0.0014,"nz":-0.0239},"pierce":{"H":1.1146,"neck":0.6929,"nx":0.0111,"nz":-0.0219},"gil":{"H":1.1029,"neck":0.6318,"nx":0.0013,"nz":0.0185},"nick":{"H":1.0727,"neck":0.7094,"nx":0.0042,"nz":-0.0293},"jrich":{"H":1.107,"neck":0.6906,"nx":-0.0004,"nz":-0.0047},"tallen":{"H":1.0896,"neck":0.6859,"nx":0.0018,"nz":-0.0246}};
 // heads (img/h25/heads.json): aspect w/h, neck point (fraction of the crop, from the top), face width as a fraction of the crop
@@ -97,15 +97,8 @@ export async function createTable(stage, { players, lineup, bench = [], seats, o
   const BLOOM = [0.8422, 0.8652, 0.923, 0.9701, 0.9919, 0.9893, 0.9785, 0.9701, 0.9705, 0.9798, 0.9903, 0.9963, 0.9844, 0.9602, 0.9641, 0.9795, 0.9842, 0.9761, 0.9545, 0.9048, 0.7866, 0.7643, 0.7622, 0.7677, 0.7866, 0.8338, 0.8872, 0.9161, 0.9369, 0.9539, 0.9658, 0.9751, 0.9818, 0.9858, 0.9872, 0.9855, 0.9808, 0.9728, 0.9619, 0.9513, 0.9445, 0.9454, 0.9554, 0.9702, 0.984, 0.9912, 0.984, 0.9702, 0.9554, 0.9454, 0.9445, 0.9513, 0.9619, 0.9728, 0.9808, 0.9855, 0.9872, 0.9858, 0.9818, 0.9751, 0.9658, 0.9539, 0.9369, 0.9161, 0.8872, 0.8338, 0.7866, 0.7677, 0.7622, 0.7643, 0.7866, 0.9048, 0.9545, 0.9761, 0.9842, 0.9795, 0.9641, 0.9602, 0.9844, 0.9963, 0.9903, 0.9798, 0.9705, 0.9701, 0.9785, 0.9893, 0.9919, 0.9701, 0.923, 0.8652, 0.8422, 0.8652, 0.923, 0.9701, 0.9919, 0.9893, 0.9785, 0.9701, 0.9705, 0.9798, 0.9903, 0.9963, 0.9844, 0.9602, 0.9641, 0.9795, 0.9842, 0.9761, 0.9545, 0.9048, 0.7866, 0.7643, 0.7622, 0.7677, 0.7866, 0.8338, 0.8872, 0.9161, 0.9369, 0.9539, 0.9658, 0.9751, 0.9818, 0.9858, 0.9872, 0.9855, 0.9808, 0.9728, 0.9619, 0.9513, 0.9445, 0.9454, 0.9554, 0.9702, 0.984, 0.9912, 0.984, 0.9702, 0.9554, 0.9454, 0.9445, 0.9513, 0.9619, 0.9728, 0.9808, 0.9855, 0.9872, 0.9858, 0.9818, 0.9751, 0.9658, 0.9539, 0.9369, 0.9161, 0.8872, 0.8338, 0.7866, 0.7677, 0.7622, 0.7643, 0.7866, 0.9048, 0.9545, 0.9761, 0.9842, 0.9795, 0.9641, 0.9602, 0.9844, 0.9963, 0.9903, 0.9798, 0.9705, 0.9701, 0.9785, 0.9893, 0.9919, 0.9701, 0.923, 0.8652];
   const rOf = a => { const d = ((a * 180 / Math.PI) % 360 + 360) % 360 / 2, i = Math.floor(d), f = d - i; return BLOOM[i % 180] * (1 - f) + BLOOM[(i + 1) % 180] * f };
   const shape = new THREE.Shape(); for (let k = 0; k <= 360; k++) { const a = k / 360 * Math.PI * 2, r = rOf(a); k ? shape.lineTo(r * Math.cos(a), r * Math.sin(a)) : shape.moveTo(r, 0) }
-  const topTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'), C = 512, R = 512;
-    g.translate(C, C); g.fillStyle = '#B3202E'; g.beginPath(); for (let k = 0; k <= 360; k++) { const a = k / 360 * Math.PI * 2, r = rOf(a) * R; g[k ? 'lineTo' : 'moveTo'](r * Math.cos(a), -r * Math.sin(a)) } g.fill();
-    g.strokeStyle = '#1A1716'; g.lineWidth = 18; g.stroke();
-    g.save(); g.beginPath(); g.arc(0, 0, R * .52, 0, 7); g.fillStyle = '#B04B1C'; g.fill(); g.restore();
-    g.lineWidth = 16; g.lineCap = 'round';
-    for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, r = rOf(a) * R - 6; g.beginPath(); g.moveTo(0, 0); g.lineTo(r * Math.cos(a), -r * Math.sin(a)); g.stroke() }
-    g.beginPath(); g.arc(0, 0, R * .52, 0, 7); g.stroke();
-    for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(sx * R * .52, 0, R * .3, R * .44, 0, sx > 0 ? Math.PI * .62 : -Math.PI * .38, sx > 0 ? Math.PI * 1.38 : Math.PI * .38); g.stroke() }
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.repeat.set(.5, .5); t.offset.set(.5, .5); return t })();
+  /* the table top is the brand bloom, rendered from the brand page's mark */
+  const topTex = tl.load(DIR + '../shows/img/table-top.jpg'); topTex.colorSpace = THREE.SRGBColorSpace; topTex.anisotropy = 8; topTex.repeat.set(.5, .5); topTex.offset.set(.5, .5);
   const slabGeo = new THREE.ExtrudeGeometry(shape, { depth: .07, bevelEnabled: true, bevelThickness: .012, bevelSize: .012, bevelSegments: 2, curveSegments: 1 });
   slabGeo.rotateX(-Math.PI / 2); slabGeo.translate(0, -.082, 0);
   const slab = new THREE.Mesh(slabGeo, [new THREE.MeshStandardMaterial({ map: topTex, roughness: .7, color: 0xd9d2c8 }), new THREE.MeshStandardMaterial({ color: 0x1A1716, roughness: .5 })]);

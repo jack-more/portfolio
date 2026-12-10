@@ -159,7 +159,7 @@ const headImg = k => `../room/img/h25/${k}.webp`;
 let T3mod = null;
 const isPhone = () => matchMedia('(max-width:899px)').matches;
 async function mountTable(el, lineup, { bench = [], extra = [], seats, onPick, label }) {
-  T3mod ||= import('../room/table3d.js?v=1210b');
+  T3mod ||= import('../room/table3d.js?v=1210d');
   const { createTable } = await T3mod;
   let hov = null;
   const T = await createTable(el, { players: [...new Set([...lineup, ...bench, ...extra])].map(k => ({ k, body: BODYOF[k] || k, head: k })), lineup, bench, seats, phone: isPhone(),
