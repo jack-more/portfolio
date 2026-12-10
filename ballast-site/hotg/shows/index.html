@@ -463,8 +463,8 @@ html,body{overflow-x:clip}
 .tk__bob img{width:auto;height:74px;object-fit:contain;margin-left:-14px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55))}
 /* up next: the ticket rail */
 .px{margin:4px 0 clamp(28px,3.4vw,48px);border-radius:22px;overflow:hidden;background:#000;color:#fff}
-.px__hero{--h:min(76vh,720px);position:relative;min-height:calc(var(--h) + 120px);background:radial-gradient(120% 90% at 60% 30%,#EEF4FA 0%,#C9DBEE 55%,#A9C3DF 100%);color:#000;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;padding:22px 26px 26px;gap:20px}
-.px__word{position:absolute;right:22px;top:18px;margin:0;font:700 clamp(110px,17vw,270px)/.8 var(--disp);letter-spacing:-.075em;color:#000;z-index:1;pointer-events:none;display:flex;align-items:flex-start;gap:.06em}
+.px__hero{--h:min(76vh,720px);container-type:inline-size;position:relative;min-height:calc(var(--h) + 120px);background:radial-gradient(120% 90% at 60% 30%,#EEF4FA 0%,#C9DBEE 55%,#A9C3DF 100%);color:#000;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;padding:22px 26px 26px;gap:20px}
+.px__word{position:absolute;right:clamp(20px,2.4vw,40px);top:22px;margin:0;font:700 min(170px,calc((100cqw - var(--h) * 9 / 16) / 7.4))/.8 var(--disp);letter-spacing:-.075em;color:#000;z-index:1;pointer-events:none;display:flex;align-items:flex-start;gap:.06em}
 .px__word i{font-style:normal;font-size:.3em;line-height:1;margin-top:.12em;font-weight:700}
 .px__word i::before{content:"©"}
 .px__meta{position:relative;z-index:2;display:grid;gap:10px;align-content:start;width:min(170px,100%)}
