@@ -159,6 +159,7 @@ export async function createTable(stage, { players, lineup, bench = [], seats, o
 
   /* the players */
   const headMat = (k, map, dmap) => new THREE.ShaderMaterial({
+    alphaToCoverage: true,   // soft, antialiased head outline instead of a hard pixel cut
     uniforms: { map: { value: map }, dmap: { value: dmap }, amp: { value: 0 }, size: { value: new THREE.Vector2(1, 1) },
       lightDir: { value: new THREE.Vector3(-.15, .85, .5).normalize() }, warm: { value: new THREE.Color(1.0, .87, .72) }, lift: { value: .22 } },
     vertexShader: `uniform sampler2D dmap; uniform float amp; uniform vec2 size; varying vec2 vUv; varying vec3 vN;
@@ -173,7 +174,7 @@ export async function createTable(stage, { players, lineup, bench = [], seats, o
       }`,
     fragmentShader: `uniform sampler2D map, dmap; uniform vec3 lightDir, warm; uniform float lift; varying vec2 vUv; varying vec3 vN;
       void main(){
-        vec4 c = texture2D(map, vUv); if (c.a < .5) discard;
+        vec4 c = texture2D(map, vUv); float al = clamp((c.a - .5) / max(fwidth(c.a), 1e-4) + .5, 0., 1.); if (al <= .01) discard;
         vec3 N = normalize(vN);
         // the face is a studio photo; pull it into the room: warmer, a touch darker, more contrast, lit from the lamp above the table
         vec3 base = pow(c.rgb, vec3(1.12)) * warm;
@@ -186,7 +187,7 @@ export async function createTable(stage, { players, lineup, bench = [], seats, o
         vec3 H = normalize(lightDir + vec3(0., 0., 1.));
         float sp = pow(max(dot(N, H), 0.), 36.) * .22 * smoothstep(.15, .5, d);
         col += vec3(1., .86, .7) * sp;
-        gl_FragColor = vec4(col, 1.);
+        gl_FragColor = vec4(col, al);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
@@ -196,7 +197,7 @@ export async function createTable(stage, { players, lineup, bench = [], seats, o
   // one load per body model; players who share a body get their own copy of it
   const glbs = {}, glb = b => glbs[b] ||= gl.loadAsync(DIR + `m/${b}.glb?v=2`);
   const ldr = await Promise.all(players.map(async p => {
-    const [g0, map, dmap] = await Promise.all([glb(p.body), tl.loadAsync(DIR + `img/h25/${p.head}.webp`), tl.loadAsync(DIR + `img/h25/${p.head}-d.png`)]);
+    const [g0, map, dmap] = await Promise.all([glb(p.body), tl.loadAsync(DIR + `img/h25/${p.head}.webp?v=2`), tl.loadAsync(DIR + `img/h25/${p.head}-d.png?v=2`)]);
     const g = { scene: g0.scene.clone(true) };
     g.scene.traverse(o => { if (o.isMesh) o.material = o.material.clone() });
     return [p, g, map, dmap];
