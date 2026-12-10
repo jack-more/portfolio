@@ -77,22 +77,49 @@ export async function createTable(stage, { players, lineup, bench = [], seats, o
   /* light: the plate's warm spot over the table, a dim cool fill, a little room reflection for the resin */
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .22;
-  scene.add(new THREE.HemisphereLight(0x8a7c70, 0x1c140e, .55));
-  const key = new THREE.SpotLight(0xffc98f, 26, 9, .62, .75, 1.6);
+  scene.add(new THREE.HemisphereLight(0xfff4e2, 0xb9ab95, .95));
+  const key = new THREE.SpotLight(0xfff0dc, 13, 9, .9, .8, 1.6);
   key.position.set(-.15, 2.6, .55); key.target.position.set(0, -.2, -.25);
   key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0004; key.shadow.normalBias = .01; key.shadow.radius = 6;
   key.shadow.camera.near = .5; key.shadow.camera.far = 6;
   scene.add(key, key.target);
   const rim = new THREE.DirectionalLight(0xffb070, .7); rim.position.set(.4, 1.2, -2.5); scene.add(rim);
 
+  /* the HOTG set: a cream room, the four blooms on the wall, and the table is the bloom */
+  renderer.setClearColor(0xF2EBDD, 1);
+  const cream = new THREE.MeshStandardMaterial({ color: 0xF2EBDD, roughness: .92 });
+  const cyc = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 4.6, 6, 96, 1, true, Math.PI / 2, Math.PI), new THREE.MeshStandardMaterial({ color: 0xEFE6D5, roughness: .95, side: THREE.BackSide }));
+  cyc.position.set(0, 3 - TABLE.h, .4); cyc.receiveShadow = true; scene.add(cyc);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), cream); ground.rotation.x = -Math.PI / 2; ground.position.y = -TABLE.h - .001; ground.receiveShadow = true; scene.add(ground);
+  ['red', 'green', 'blue', 'yellow'].forEach((c, i) => tl.loadAsync(DIR + `../shows/img/bloom-${c}.png`).then(t => { t.colorSpace = THREE.SRGBColorSpace;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(.95, .95), new THREE.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false }));
+    const a = Math.PI + [.84, .58, -.58, -.84][i]; m.position.set(Math.sin(a) * 4.5, .3, .4 + Math.cos(a) * 4.5); m.lookAt(0, .3, .4); scene.add(m) }));
+  const BLOOM = [0.8422, 0.8652, 0.923, 0.9701, 0.9919, 0.9893, 0.9785, 0.9701, 0.9705, 0.9798, 0.9903, 0.9963, 0.9844, 0.9602, 0.9641, 0.9795, 0.9842, 0.9761, 0.9545, 0.9048, 0.7866, 0.7643, 0.7622, 0.7677, 0.7866, 0.8338, 0.8872, 0.9161, 0.9369, 0.9539, 0.9658, 0.9751, 0.9818, 0.9858, 0.9872, 0.9855, 0.9808, 0.9728, 0.9619, 0.9513, 0.9445, 0.9454, 0.9554, 0.9702, 0.984, 0.9912, 0.984, 0.9702, 0.9554, 0.9454, 0.9445, 0.9513, 0.9619, 0.9728, 0.9808, 0.9855, 0.9872, 0.9858, 0.9818, 0.9751, 0.9658, 0.9539, 0.9369, 0.9161, 0.8872, 0.8338, 0.7866, 0.7677, 0.7622, 0.7643, 0.7866, 0.9048, 0.9545, 0.9761, 0.9842, 0.9795, 0.9641, 0.9602, 0.9844, 0.9963, 0.9903, 0.9798, 0.9705, 0.9701, 0.9785, 0.9893, 0.9919, 0.9701, 0.923, 0.8652, 0.8422, 0.8652, 0.923, 0.9701, 0.9919, 0.9893, 0.9785, 0.9701, 0.9705, 0.9798, 0.9903, 0.9963, 0.9844, 0.9602, 0.9641, 0.9795, 0.9842, 0.9761, 0.9545, 0.9048, 0.7866, 0.7643, 0.7622, 0.7677, 0.7866, 0.8338, 0.8872, 0.9161, 0.9369, 0.9539, 0.9658, 0.9751, 0.9818, 0.9858, 0.9872, 0.9855, 0.9808, 0.9728, 0.9619, 0.9513, 0.9445, 0.9454, 0.9554, 0.9702, 0.984, 0.9912, 0.984, 0.9702, 0.9554, 0.9454, 0.9445, 0.9513, 0.9619, 0.9728, 0.9808, 0.9855, 0.9872, 0.9858, 0.9818, 0.9751, 0.9658, 0.9539, 0.9369, 0.9161, 0.8872, 0.8338, 0.7866, 0.7677, 0.7622, 0.7643, 0.7866, 0.9048, 0.9545, 0.9761, 0.9842, 0.9795, 0.9641, 0.9602, 0.9844, 0.9963, 0.9903, 0.9798, 0.9705, 0.9701, 0.9785, 0.9893, 0.9919, 0.9701, 0.923, 0.8652];
+  const rOf = a => { const d = ((a * 180 / Math.PI) % 360 + 360) % 360 / 2, i = Math.floor(d), f = d - i; return BLOOM[i % 180] * (1 - f) + BLOOM[(i + 1) % 180] * f };
+  const shape = new THREE.Shape(); for (let k = 0; k <= 360; k++) { const a = k / 360 * Math.PI * 2, r = rOf(a); k ? shape.lineTo(r * Math.cos(a), r * Math.sin(a)) : shape.moveTo(r, 0) }
+  const topTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'), C = 512, R = 512;
+    g.translate(C, C); g.fillStyle = '#B3202E'; g.beginPath(); for (let k = 0; k <= 360; k++) { const a = k / 360 * Math.PI * 2, r = rOf(a) * R; g[k ? 'lineTo' : 'moveTo'](r * Math.cos(a), -r * Math.sin(a)) } g.fill();
+    g.strokeStyle = '#1A1716'; g.lineWidth = 18; g.stroke();
+    g.save(); g.beginPath(); g.arc(0, 0, R * .52, 0, 7); g.fillStyle = '#B04B1C'; g.fill(); g.restore();
+    g.lineWidth = 16; g.lineCap = 'round';
+    for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, r = rOf(a) * R - 6; g.beginPath(); g.moveTo(0, 0); g.lineTo(r * Math.cos(a), -r * Math.sin(a)); g.stroke() }
+    g.beginPath(); g.arc(0, 0, R * .52, 0, 7); g.stroke();
+    for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(sx * R * .52, 0, R * .3, R * .44, 0, sx > 0 ? Math.PI * .62 : -Math.PI * .38, sx > 0 ? Math.PI * 1.38 : Math.PI * .38); g.stroke() }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.repeat.set(.5, .5); t.offset.set(.5, .5); return t })();
+  const slabGeo = new THREE.ExtrudeGeometry(shape, { depth: .07, bevelEnabled: true, bevelThickness: .012, bevelSize: .012, bevelSegments: 2, curveSegments: 1 });
+  slabGeo.rotateX(-Math.PI / 2); slabGeo.translate(0, -.082, 0);
+  const slab = new THREE.Mesh(slabGeo, [new THREE.MeshStandardMaterial({ map: topTex, roughness: .7, color: 0xd9d2c8 }), new THREE.MeshStandardMaterial({ color: 0x1A1716, roughness: .5 })]);
+  slab.scale.set(TABLE.a, 1, TABLE.b); slab.castShadow = slab.receiveShadow = true; scene.add(slab);
+  const ped = new THREE.Mesh(new THREE.CylinderGeometry(.34, .44, TABLE.h - .08, 48), new THREE.MeshStandardMaterial({ color: 0x1A1716, roughness: .5 }));
+  ped.scale.set(1, 1, TABLE.b / TABLE.a * 1.6); ped.position.y = -TABLE.h / 2 - .04; ped.castShadow = true; scene.add(ped);
   /* the table: invisible, writes depth only, so players behind it are cut by its edge; its top and the floor catch shadows */
   const tableGeo = new THREE.CylinderGeometry(1, 1, TABLE.h, 96, 1); tableGeo.translate(0, -TABLE.h / 2 - .002, 0);
   const occ = new THREE.Mesh(tableGeo, new THREE.MeshBasicMaterial({ colorWrite: false }));
-  occ.scale.set(TABLE.a, 1, TABLE.b); occ.renderOrder = -1; scene.add(occ);
+  occ.scale.set(TABLE.a, 1, TABLE.b); occ.renderOrder = -1;
   const top = new THREE.Mesh(new THREE.CircleGeometry(1, 96), new THREE.ShadowMaterial({ opacity: .42 }));
-  top.rotation.x = -Math.PI / 2; top.scale.set(TABLE.a * .985, TABLE.b * .985, 1); top.position.y = .001; top.receiveShadow = true; scene.add(top);
+  top.rotation.x = -Math.PI / 2; top.scale.set(TABLE.a * .985, TABLE.b * .985, 1); top.position.y = .001; top.receiveShadow = true;
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.ShadowMaterial({ opacity: .5 }));
-  floor.rotation.x = -Math.PI / 2; floor.position.y = -TABLE.h; floor.receiveShadow = true; scene.add(floor);
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -TABLE.h; floor.receiveShadow = true;
   // a soft contact shadow under each base, so nobody floats while the shadow map is soft
   const blobTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
     const r = g.createRadialGradient(64, 64, 8, 64, 64, 64); r.addColorStop(0, 'rgba(0,0,0,.75)'); r.addColorStop(.55, 'rgba(0,0,0,.35)'); r.addColorStop(1, 'rgba(0,0,0,0)');
@@ -140,7 +167,7 @@ export async function createTable(stage, { players, lineup, bench = [], seats, o
   /* the players */
   const headMat = (k, map, dmap) => new THREE.ShaderMaterial({
     uniforms: { map: { value: map }, dmap: { value: dmap }, amp: { value: 0 }, size: { value: new THREE.Vector2(1, 1) },
-      lightDir: { value: new THREE.Vector3(-.15, .85, .5).normalize() }, warm: { value: new THREE.Color(1.0, .87, .72) }, lift: { value: 0 } },
+      lightDir: { value: new THREE.Vector3(-.15, .85, .5).normalize() }, warm: { value: new THREE.Color(1.0, .87, .72) }, lift: { value: .22 } },
     vertexShader: `uniform sampler2D dmap; uniform float amp; uniform vec2 size; varying vec2 vUv; varying vec3 vN;
       float D(vec2 u){ return texture2D(dmap, u).r; }
       void main(){
@@ -331,7 +358,7 @@ export async function createTable(stage, { players, lineup, bench = [], seats, o
       f.pivot.rotation.set(-camEl * .42 + f.ax + idle, camYaw + f.gaze + idle2, f.az);
     }
     if (panRange() > 2 && Math.abs(panTo - FOCUS.x) > 1e-4 && !drag) { FOCUS.x += (panTo - FOCUS.x) * Math.min(1, dt * 2.6); crop() }
-    renderer.clear(); renderer.render(bgScene, bgCam); renderer.render(scene, camera);
+    renderer.clear(); renderer.render(scene, camera);
   }
   function loop() { if (renderer.getContext().isContextLost()) return; if (running && visible) tick(); requestAnimationFrame(loop) }
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; clock.getDelta() }).observe(stage);
