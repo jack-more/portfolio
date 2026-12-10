@@ -462,6 +462,15 @@ html,body{overflow-x:clip}
 .tk__bob{position:absolute;right:8px;bottom:0;display:flex;align-items:flex-end;z-index:1}
 .tk__bob img{width:auto;height:74px;object-fit:contain;margin-left:-14px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55))}
 /* up next: the ticket rail */
+.rf{--h:min(86vh,860px,calc((100vw - 32px) * 16 / 9));height:var(--h);width:calc(var(--h) * 9 / 16);margin:6px auto clamp(24px,3vw,40px);border-radius:22px;overflow-y:auto;scroll-snap-type:y mandatory;background:#000;scrollbar-width:none;box-shadow:0 30px 60px -30px rgba(20,18,15,.6)}
+.rf::-webkit-scrollbar{display:none}
+.rf__it{position:relative;height:var(--h);scroll-snap-align:start;scroll-snap-stop:always}
+.rf__it video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
+.rf .tix{position:absolute;top:14px;left:50%;transform:translateX(-50%) scale(var(--ts,1));transform-origin:top center;z-index:2}
+.rf .tix:hover{transform:translateX(-50%) scale(var(--ts,1)) translateY(-3px)}
+.rf__snd{position:absolute;right:14px;bottom:70px;z-index:2;border:0;border-radius:999px;padding:9px 14px;font:700 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:rgba(20,18,15,.78);color:#fff;cursor:pointer}
+.rf__hint{position:absolute;left:0;right:0;bottom:26px;z-index:2;text-align:center;font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:.8;pointer-events:none}
+@media (max-width:520px){.rf{--ts:.82}}
 .upnext{padding:6px 0 clamp(20px,2.4vw,34px)}
 .upnext__h{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:14px}
 .upnext__h h2{margin:0;font-size:clamp(32px,2.8vw,48px)} .upnext__h .mono{color:#6b655c;font-size:12px}
@@ -614,6 +623,26 @@ html,body{overflow-x:clip}
         <p class="lobby__hint">Every NBA player podcast, when it drops. Tap a bobblehead to go to his show. Got a question for the show? Send it in.</p></div>
         <a class="orig2" href="#/locker-room"><span class="mono">HOTG Live · our show · exec. producer Baron Davis</span><b class="disp">The Locker Room →</b><small>The one you call in to. Earn a front-row seat and ask Baron live.</small></a></div>
     </div>
+    <section class="rf" aria-label="Story Reels">
+      <div class="rf__it">
+        <video src="reels/vince-carter-faces.mp4" poster="reels/vince-carter-faces.jpg" muted loop playsinline preload="metadata"></video>
+        <a class="tix" href="#/cousins-vc-tmac" style="--bg:var(--red);--fg:#fff;--ac:#ffd84a"><div class="tix__main"><img class="tix__art" src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/8b/b9/73/8bb973f4-1881-306b-9528-d45636eef114/mza_14693691489942717748.jpeg/600x600bb.jpg" alt=""><span class="tix__day">From this podcast · Dec 9</span><b class="tix__name disp">Cousins</b><div class="tix__heads"><span>Vince Carter, Tracy McGrady</span></div></div><div class="tix__stub"><span class="mono">Full ep</span></div></a>
+        <button class="rf__snd" type="button">Sound off</button><span class="rf__hint">Scroll ↓</span>
+      </div>
+      <div class="rf__it">
+        <video src="reels/gilbert-arenas.mp4" poster="reels/gilbert-arenas.jpg" muted loop playsinline preload="metadata"></video>
+        <a class="tix" href="#/gils-arena" style="--bg:var(--yellow);--fg:var(--ink);--ac:var(--red)"><div class="tix__main"><img class="tix__art" src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/fe/5b/98/fe5b9817-e1da-358b-1736-fab11c8b4cd6/mza_3507889999057635570.jpg/600x600bb.jpg" alt=""><span class="tix__day">From this podcast · Dec 9</span><b class="tix__name disp">Gil's Arena</b><div class="tix__heads"><span>Gilbert Arenas, Nick Young, Brendan Haywood</span></div></div><div class="tix__stub"><span class="mono">Full ep</span></div></a>
+        <button class="rf__snd" type="button">Sound off</button>
+      </div>
+    </section>
+    <script>
+    (()=>{const f=document.querySelector('.rf');if(!f)return;const vs=[...f.querySelectorAll('video')];let snd=false;
+      const label=()=>f.querySelectorAll('.rf__snd').forEach(b=>b.textContent=snd?'Sound on':'Sound off');
+      const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&e.intersectionRatio>.6){v.muted=!snd;v.play().catch(()=>{})}else v.pause()}),{root:f,threshold:[0,.6,1]});
+      vs.forEach(v=>io.observe(v));
+      const toggle=()=>{snd=!snd;vs.forEach(v=>v.muted=!snd);label()};
+      vs.forEach(v=>v.addEventListener('click',toggle));f.querySelectorAll('.rf__snd').forEach(b=>b.addEventListener('click',toggle));})();
+    </script>
     <section class="upnext" aria-label="Up next">
       <div class="upnext__h"><h2 class="disp">Up next</h2><span class="mono" id="upnext-s">Times in ET, from when each show usually posts</span></div>
       <div class="tixrow" id="tix"></div>
@@ -634,14 +663,6 @@ html,body{overflow-x:clip}
     </section>
     <section class="cl" id="clips" aria-label="Daily clips">
       <div class="cl__band"><h2>Daily clips</h2><p>Every Locker Room episode, cut into vertical clips the day it comes out.</p></div>
-      <div class="cl__reels">
-        <h3>Story Reels</h3>
-        <p>Stories from player podcasts, acted out by block figures in the player's own voice.</p>
-        <div class="cl__rgrid">
-          <figure><video src="reels/vince-carter-faces.mp4" poster="reels/vince-carter-faces.jpg" controls autoplay muted loop playsinline preload="metadata"></video><figcaption>Vince Carter · Cousins · Dec 9, 2026</figcaption></figure>
-          <figure><video src="reels/gilbert-arenas.mp4" poster="reels/gilbert-arenas.jpg" controls autoplay muted loop playsinline preload="metadata"></video><figcaption>Gilbert Arenas · Gil's Arena · Dec 9, 2026</figcaption></figure>
-        </div>
-      </div>
       <div class="cl__steps">
         <div><b>1</b><h3>Transcribe</h3><p>The full episode, with timestamps and speakers.</p></div>
         <div><b>2</b><h3>Pick quotes</h3><p>The best stories and lines, ranked.</p></div>
