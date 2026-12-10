@@ -462,15 +462,56 @@ html,body{overflow-x:clip}
 .tk__bob{position:absolute;right:8px;bottom:0;display:flex;align-items:flex-end;z-index:1}
 .tk__bob img{width:auto;height:74px;object-fit:contain;margin-left:-14px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55))}
 /* up next: the ticket rail */
-.rf{--h:min(86vh,860px,calc((100vw - 32px) * 16 / 9));height:var(--h);width:calc(var(--h) * 9 / 16);margin:6px auto clamp(24px,3vw,40px);border-radius:22px;overflow-y:auto;scroll-snap-type:y mandatory;background:#000;scrollbar-width:none;box-shadow:0 30px 60px -30px rgba(20,18,15,.6)}
-.rf::-webkit-scrollbar{display:none}
-.rf__it{position:relative;height:var(--h);scroll-snap-align:start;scroll-snap-stop:always}
-.rf__it video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
-.rf .tix{position:absolute;top:14px;left:50%;transform:translateX(-50%) scale(var(--ts,1));transform-origin:top center;z-index:2}
-.rf .tix:hover{transform:translateX(-50%) scale(var(--ts,1)) translateY(-3px)}
-.rf__snd{position:absolute;right:14px;bottom:70px;z-index:2;border:0;border-radius:999px;padding:9px 14px;font:700 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:rgba(20,18,15,.78);color:#fff;cursor:pointer}
-.rf__hint{position:absolute;left:0;right:0;bottom:26px;z-index:2;text-align:center;font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:.8;pointer-events:none}
-@media (max-width:520px){.rf{--ts:.82}}
+.px{margin:4px 0 clamp(28px,3.4vw,48px);border-radius:22px;overflow:hidden;background:#000;color:#fff}
+.px__hero{--h:min(76vh,720px);position:relative;min-height:calc(var(--h) + 120px);background:radial-gradient(120% 90% at 60% 30%,#EEF4FA 0%,#C9DBEE 55%,#A9C3DF 100%);color:#000;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;padding:22px 26px 26px;gap:20px}
+.px__word{position:absolute;right:22px;top:18px;margin:0;font:700 clamp(110px,17vw,270px)/.8 var(--disp);letter-spacing:-.075em;color:#000;z-index:1;pointer-events:none;display:flex;align-items:flex-start;gap:.06em}
+.px__word i{font-style:normal;font-size:.3em;line-height:1;margin-top:.12em;font-weight:700}
+.px__word i::before{content:"©"}
+.px__meta{position:relative;z-index:2;display:grid;gap:10px;align-content:start;width:min(170px,100%)}
+.px__row{display:flex;justify-content:space-between;font:700 11px/1 var(--body);letter-spacing:.06em;text-transform:uppercase}
+.px__row span:last-child{color:#5b6573}
+.px__thumb{display:block;width:100%;aspect-ratio:1;border-radius:4px;object-fit:cover;box-shadow:0 10px 30px -12px rgba(0,0,0,.4)}
+.px__tn{font:500 18px/1.15 var(--body);letter-spacing:-.01em}
+.px__phone{position:relative;z-index:3;grid-column:2;height:var(--h);aspect-ratio:9/16;margin-top:clamp(40px,6vw,90px);border-radius:26px;overflow-y:auto;scroll-snap-type:y mandatory;background:#000;scrollbar-width:none;box-shadow:0 40px 80px -30px rgba(10,20,40,.55),0 0 0 8px rgba(255,255,255,.55)}
+.px__phone::-webkit-scrollbar{display:none}
+.px__it{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.px__it video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
+.px__phone .tix{position:absolute;top:12px;left:50%;transform:translateX(-50%) scale(.84);transform-origin:top center;z-index:2;filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
+.px__phone .tix:hover{transform:translateX(-50%) scale(.84) translateY(-3px)}
+.px__side{position:relative;z-index:2;grid-column:3;justify-self:end;align-self:end;display:grid;justify-items:end;gap:12px}
+.px__est{text-align:right;margin-top:clamp(150px,19vw,290px)}
+.px__est small{display:block;font:500 13px/1.2 var(--body);letter-spacing:.01em}
+.px__est b{display:block;font:700 clamp(30px,3vw,44px)/1 var(--disp);letter-spacing:-.05em}
+.px__circ{display:flex;flex-direction:column;gap:10px}
+.px__circ button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(0,0,0,.35);background:rgba(255,255,255,.35);display:grid;place-items:center;cursor:pointer;font:700 15px/1 var(--body);color:#000;backdrop-filter:blur(6px)}
+.px__circ button:hover{background:#000;color:#fff}
+.px__foot{position:absolute;left:26px;bottom:26px;z-index:2;display:grid;gap:14px;max-width:360px}
+.px__pill{justify-self:start;border:0;border-radius:999px;background:#000;color:#fff;padding:15px 24px;font:500 15px/1 var(--body);cursor:pointer}
+.px__pill:hover{background:#B3202E}
+.px__foot p{margin:0;font:500 12px/1.5 var(--body);letter-spacing:.02em;text-transform:uppercase}
+.px__mq{background:#000;overflow:hidden;white-space:nowrap;border-block:1px solid #111}
+.px__mq div{display:inline-flex;gap:28px;padding:17px 0;animation:pxmq 38s linear infinite;font:700 clamp(18px,1.6vw,24px)/1 var(--disp);letter-spacing:-.01em;text-transform:uppercase}
+.px__mq span{display:inline-flex;align-items:center;gap:28px}.px__mq span::after{content:"©";color:#8FC3FF;font-size:.9em}
+@keyframes pxmq{to{transform:translateX(-50%)}}
+.px__list{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px 40px;padding:clamp(28px,4vw,56px) clamp(20px,3vw,40px) clamp(32px,4vw,60px)}
+.px__lh{grid-column:1/-1;display:flex;justify-content:space-between;gap:20px;padding-bottom:22px;border-bottom:1px solid #2a2a2a;font:700 12px/1.4 var(--body);letter-spacing:.04em;text-transform:uppercase;color:#cfcfcf}
+.px__lh span:last-child{text-align:right}
+.px__lk{font:500 13px/1.3 var(--body);color:#cfcfcf}.px__lk b{display:block;margin-top:44px;font:400 40px/1 var(--disp);color:#8FC3FF;letter-spacing:-.03em}
+.px__ttl{display:grid;gap:4px}
+.px__t{all:unset;cursor:pointer;display:block;padding:6px 0;font:700 clamp(30px,4.4vw,64px)/1.02 var(--disp);letter-spacing:-.045em;color:#4a4a4a;transition:color .2s}
+.px__t sup{font:400 15px/1 var(--body);letter-spacing:0;color:#666;margin-left:8px;vertical-align:super}
+.px__t:hover{color:#9a9a9a}
+.px__t[aria-current="true"]{color:#fff}.px__t[aria-current="true"] sup{color:#8FC3FF}
+.px__tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.px__tags span{border:1px solid #5a5a5a;border-radius:999px;padding:6px 11px;font:700 10px/1 var(--body);letter-spacing:.05em;text-transform:uppercase;color:#ddd}
+@media (max-width:860px){
+ .px__hero{--h:min(72vh,calc((100vw - 64px) * 16 / 9));grid-template-columns:1fr;padding:18px 16px 120px;min-height:0}
+ .px__word{position:relative;right:auto;top:auto;font-size:clamp(84px,27vw,150px);order:-1}
+ .px__meta{display:none}.px__phone{grid-column:1;justify-self:center;margin-top:0}
+ .px__side{grid-column:1;justify-self:stretch;display:flex;justify-content:space-between;align-items:center}.px__est{margin:0;text-align:left}.px__circ{flex-direction:row}
+ .px__foot{left:16px;right:16px;bottom:18px}
+ .px__list{grid-template-columns:1fr}.px__lk b{margin-top:10px}.px__lh{flex-direction:column}.px__lh span:last-child{text-align:left}
+}
 .upnext{padding:6px 0 clamp(20px,2.4vw,34px)}
 .upnext__h{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:14px}
 .upnext__h h2{margin:0;font-size:clamp(32px,2.8vw,48px)} .upnext__h .mono{color:#6b655c;font-size:12px}
@@ -623,25 +664,41 @@ html,body{overflow-x:clip}
         <p class="lobby__hint">Every NBA player podcast, when it drops. Tap a bobblehead to go to his show. Got a question for the show? Send it in.</p></div>
         <a class="orig2" href="#/locker-room"><span class="mono">HOTG Live · our show · exec. producer Baron Davis</span><b class="disp">The Locker Room →</b><small>The one you call in to. Earn a front-row seat and ask Baron live.</small></a></div>
     </div>
-    <section class="rf" aria-label="Story Reels">
-      <div class="rf__it">
-        <video src="reels/vince-carter-faces.mp4" poster="reels/vince-carter-faces.jpg" muted loop playsinline preload="metadata"></video>
-        <a class="tix" href="#/cousins-vc-tmac" style="--bg:var(--red);--fg:#fff;--ac:#ffd84a"><div class="tix__main"><img class="tix__art" src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/8b/b9/73/8bb973f4-1881-306b-9528-d45636eef114/mza_14693691489942717748.jpeg/600x600bb.jpg" alt=""><span class="tix__day">From this podcast · Dec 9</span><b class="tix__name disp">Cousins</b><div class="tix__heads"><span>Vince Carter, Tracy McGrady</span></div></div><div class="tix__stub"><span class="mono">Full ep</span></div></a>
-        <button class="rf__snd" type="button">Sound off</button><span class="rf__hint">Scroll ↓</span>
+    <section class="px" aria-label="Story Reels">
+      <div class="px__hero">
+        <div class="px__meta"><div class="px__row"><span>December 9–10</span><span>2 Reels</span></div><img class="px__thumb" id="px-thumb" src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/8b/b9/73/8bb973f4-1881-306b-9528-d45636eef114/mza_14693691489942717748.jpeg/600x600bb.jpg" alt=""><div class="px__tn" id="px-tn">Cousins</div></div>
+        <h2 class="px__word"><i></i>REELS</h2>
+        <div class="px__phone" id="px-phone">
+        <div class="px__it" data-i="0"><video src="reels/vince-carter-faces.mp4" poster="reels/vince-carter-faces.jpg" muted loop playsinline preload="metadata"></video>
+          <a class="tix" href="#/cousins-vc-tmac" style="--bg:var(--air);--fg:#fff;--ac:#ffd84a"><div class="tix__main"><img class="tix__art" src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/8b/b9/73/8bb973f4-1881-306b-9528-d45636eef114/mza_14693691489942717748.jpeg/600x600bb.jpg" alt=""><span class="tix__day">From this podcast · Dec 9</span><b class="tix__name disp">Cousins</b><div class="tix__heads"><span>Vince Carter, Tracy McGrady</span></div></div><div class="tix__stub"><span class="mono">Full ep</span></div></a></div>
+        <div class="px__it" data-i="1"><video src="reels/gilbert-arenas.mp4" poster="reels/gilbert-arenas.jpg" muted loop playsinline preload="metadata"></video>
+          <a class="tix" href="#/gils-arena" style="--bg:#F2A51A;--fg:#1A1716;--ac:#B3202E"><div class="tix__main"><img class="tix__art" src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/fe/5b/98/fe5b9817-e1da-358b-1736-fab11c8b4cd6/mza_3507889999057635570.jpg/600x600bb.jpg" alt=""><span class="tix__day">From this podcast · Dec 9</span><b class="tix__name disp">Gil's Arena</b><div class="tix__heads"><span>Gilbert Arenas, Nick Young, Brendan Haywood</span></div></div><div class="tix__stub"><span class="mono">Full ep</span></div></a></div>
+        </div>
+        <div class="px__side"><div class="px__est"><small>New every night</small><b>11:43 PM PT</b></div>
+          <div class="px__circ"><button type="button" id="px-up" aria-label="Previous Reel">↑</button><button type="button" id="px-dn" aria-label="Next Reel">↓</button></div></div>
+        <div class="px__foot"><button class="px__pill" type="button" id="px-snd">Watch with sound</button><p>Stories from player podcasts, acted out by block figures in the player's own voice.</p></div>
       </div>
-      <div class="rf__it">
-        <video src="reels/gilbert-arenas.mp4" poster="reels/gilbert-arenas.jpg" muted loop playsinline preload="metadata"></video>
-        <a class="tix" href="#/gils-arena" style="--bg:var(--yellow);--fg:var(--ink);--ac:var(--red)"><div class="tix__main"><img class="tix__art" src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/fe/5b/98/fe5b9817-e1da-358b-1736-fab11c8b4cd6/mza_3507889999057635570.jpg/600x600bb.jpg" alt=""><span class="tix__day">From this podcast · Dec 9</span><b class="tix__name disp">Gil's Arena</b><div class="tix__heads"><span>Gilbert Arenas, Nick Young, Brendan Haywood</span></div></div><div class="tix__stub"><span class="mono">Full ep</span></div></a>
-        <button class="rf__snd" type="button">Sound off</button>
+      <div class="px__mq" aria-hidden="true"><div><span>Cousins</span><span>Gil's Arena</span><span>To The Baha</span><span>7PM in Brooklyn</span><span>All The Smoke</span><span>Club 520</span><span>The Draymond Green Show</span><span>Underground Lounge</span><span>Cousins</span><span>Gil's Arena</span><span>To The Baha</span><span>7PM in Brooklyn</span><span>All The Smoke</span><span>Club 520</span><span>The Draymond Green Show</span><span>Underground Lounge</span></div></div>
+      <div class="px__list">
+        <div class="px__lh"><span>Stories from the podcasts</span><span>In the player's own voice</span></div>
+        <div class="px__lk">[ Tonight's Reels ]<b id="px-n">01</b></div>
+        <div class="px__ttl">
+          <div><button class="px__t" type="button" data-i="0" aria-current="true">Vince Carter’s mom sold his Final Four tickets<sup>72s</sup></button><div class="px__tags"><span>Cousins</span><span>Vince Carter</span><span>Daytona Beach</span><span>1993</span></div></div>
+          <div><button class="px__t" type="button" data-i="1">Gilbert Arenas’ first NBA field goal<sup>47s</sup></button><div class="px__tags"><span>Gil's Arena</span><span>Gilbert Arenas</span><span>Warriors</span><span>Jan 16, 2002</span></div></div>
+        </div>
       </div>
     </section>
     <script>
-    (()=>{const f=document.querySelector('.rf');if(!f)return;const vs=[...f.querySelectorAll('video')];let snd=false;
-      const label=()=>f.querySelectorAll('.rf__snd').forEach(b=>b.textContent=snd?'Sound on':'Sound off');
-      const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&e.intersectionRatio>.6){v.muted=!snd;v.play().catch(()=>{})}else v.pause()}),{root:f,threshold:[0,.6,1]});
-      vs.forEach(v=>io.observe(v));
-      const toggle=()=>{snd=!snd;vs.forEach(v=>v.muted=!snd);label()};
-      vs.forEach(v=>v.addEventListener('click',toggle));f.querySelectorAll('.rf__snd').forEach(b=>b.addEventListener('click',toggle));})();
+    (()=>{const ph=document.getElementById('px-phone');if(!ph)return;const its=[...ph.querySelectorAll('.px__it')],vs=its.map(x=>x.querySelector('video')),ts=[...document.querySelectorAll('.px__t')];
+      let snd=false,cur=0;const meta=[['https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/8b/b9/73/8bb973f4-1881-306b-9528-d45636eef114/mza_14693691489942717748.jpeg/600x600bb.jpg', 'Cousins'], ['https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/fe/5b/98/fe5b9817-e1da-358b-1736-fab11c8b4cd6/mza_3507889999057635570.jpg/600x600bb.jpg', "Gil's Arena"]];
+      const set=i=>{cur=i;ts.forEach((t,k)=>t.setAttribute('aria-current',k===i));document.getElementById('px-n').textContent=String(i+1).padStart(2,'0');document.getElementById('px-thumb').src=meta[i][0];document.getElementById('px-tn').textContent=meta[i][1]};
+      const go=i=>{i=Math.max(0,Math.min(its.length-1,i));ph.scrollTo({top:its[i].offsetTop,behavior:'smooth'})};
+      const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');if(e.isIntersecting&&e.intersectionRatio>.6){v.muted=!snd;v.play().catch(()=>{});set(+e.target.dataset.i)}else v.pause()}),{root:ph,threshold:[0,.6,1]});
+      its.forEach(x=>io.observe(x));
+      const sb=document.getElementById('px-snd');const tog=()=>{snd=!snd;vs.forEach(v=>v.muted=!snd);if(snd)vs[cur].play().catch(()=>{});sb.textContent=snd?'Sound off':'Watch with sound'};
+      sb.addEventListener('click',tog);vs.forEach(v=>v.addEventListener('click',tog));
+      document.getElementById('px-up').addEventListener('click',()=>go(cur-1));document.getElementById('px-dn').addEventListener('click',()=>go(cur+1));
+      ts.forEach(t=>t.addEventListener('click',()=>{go(+t.dataset.i);ph.scrollIntoView({behavior:'smooth',block:'center'})}));})();
     </script>
     <section class="upnext" aria-label="Up next">
       <div class="upnext__h"><h2 class="disp">Up next</h2><span class="mono" id="upnext-s">Times in ET, from when each show usually posts</span></div>
