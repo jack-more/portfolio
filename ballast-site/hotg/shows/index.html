@@ -541,6 +541,34 @@ html,body{overflow-x:clip}
 .lr__lv .blm{display:block;width:44px;height:44px;margin:0 auto 6px}
 .lr__lv b{display:block;font:700 12px/1.1 var(--body)}.lr__lv span{font:700 11px/1 var(--body);color:var(--yellow)}
 .lr__lv div.no{opacity:.45}
+.cl{margin:clamp(28px,4vw,56px) 0;border-radius:18px;overflow:hidden;background:var(--dark);color:#F7F3EA}
+.cl__band{background:var(--red);padding:clamp(20px,3vw,36px) clamp(16px,3vw,40px);display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cl__band h2{margin:0;font:700 clamp(44px,7vw,110px)/.86 var(--disp);letter-spacing:-.05em}
+.cl__band p{margin:0;font:700 12px/1.3 var(--body);letter-spacing:.12em;text-transform:uppercase;opacity:.9;max-width:420px}
+.cl__steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:clamp(12px,2vw,24px) clamp(12px,2vw,24px) 0}
+.cl__steps div{background:#221E19;border-radius:10px;padding:14px}
+.cl__steps b{display:block;font:700 30px/1 var(--disp);color:var(--yellow);letter-spacing:-.04em;margin-bottom:8px}
+.cl__steps h3{margin:0 0 4px;font:700 18px/1.1 var(--disp);letter-spacing:-.02em}
+.cl__steps p{margin:0;font-size:13px;color:#B8B0A2}
+.cl__plans{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px);padding:clamp(12px,2vw,24px)}
+.cl__plan{border-radius:12px;padding:clamp(16px,2vw,24px)}
+.cl__lite{background:#F7F3EA;color:var(--ink)}
+.cl__ask{border:2px dashed #4A443C}
+.cl__plan h3{margin:0;font:700 30px/1 var(--disp);letter-spacing:-.03em}
+.cl__plan .sub{margin:6px 0 0;font-size:14px;color:#8A857C}
+.cl__price{margin:18px 0 2px;font:700 64px/.9 var(--disp);letter-spacing:-.05em}
+.cl__price small{font:400 16px/1 var(--body);letter-spacing:0;color:#8A857C}
+.cl__per{margin:0;font-size:13px;color:#8A857C}
+.cl__lite ul{list-style:none;margin:16px 0 0;padding:0}
+.cl__lite li{padding:9px 0;border-top:1px solid #E2DCD0;font-size:14px}
+.cl__ask .cl__price{color:#4A443C}
+.cl__fld{display:flex;align-items:flex-end;gap:10px;padding:12px 0 4px;font-size:14px;color:#D8D0C2}
+.cl__fld span{flex:1;border-bottom:1px solid #6A6358;height:1.1em}
+.cl__cost{margin:0 clamp(12px,2vw,24px) clamp(12px,2vw,24px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cl__cost div{background:#221E19;border-radius:10px;padding:12px 14px;font-size:13px;color:#B8B0A2}
+.cl__cost b{display:block;font:700 22px/1 var(--disp);color:#F7F3EA;letter-spacing:-.03em;margin-bottom:6px}
+.cl__note{margin:0 clamp(12px,2vw,24px) clamp(16px,2vw,24px);font-size:12px;color:#8A857C}
+@media (max-width:860px){.cl__steps,.cl__cost{grid-template-columns:1fr 1fr}.cl__plans{grid-template-columns:1fr}}
 @media (max-width:860px){.lr__body{grid-template-columns:1fr}.lr__tro{grid-template-columns:repeat(3,minmax(0,1fr))}.lr__lv{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
@@ -596,6 +624,47 @@ html,body{overflow-x:clip}
           <div class="lr__lv"><div class=""><span class="blm" data-done="1"></span><b>Bleachers</b><span>0</span></div><div class=""><span class="blm" data-done="2"></span><b>Walk-on</b><span>250</span></div><div class="no"><span class="blm" data-done="3"></span><b>Rotation</b><span>1,000</span></div><div class="no"><span class="blm" data-done="4"></span><b>Sixth Man</b><span>2,500</span></div><div class="no"><span class="blm" data-done="5"></span><b>Starter</b><span>5,000</span></div><div class="no"><span class="blm" data-done="6"></span><b>All-Star</b><span>10,000</span></div><div class="no"><span class="blm" data-done="7"></span><b>Hall of Famer</b><span>20,000</span></div><div class="no"><span class="blm" data-done="8"></span><b>Legend</b><span>40,000</span></div></div>
         </div>
       </div>
+    </section>
+    <section class="cl" id="clips" aria-label="Daily clips">
+      <div class="cl__band"><h2>Daily clips</h2><p>Every Locker Room episode, cut into vertical clips the day it comes out.</p></div>
+      <div class="cl__steps">
+        <div><b>1</b><h3>Transcribe</h3><p>The full episode, with timestamps and speakers.</p></div>
+        <div><b>2</b><h3>Pick quotes</h3><p>The best stories and lines, ranked.</p></div>
+        <div><b>3</b><h3>Cut clips</h3><p>9:16 with captions, in Baron's own voice.</p></div>
+        <div><b>4</b><h3>Animate</h3><p>The top quotes get an animated scene under the audio.</p></div>
+      </div>
+      <div class="cl__plans">
+        <div class="cl__plan cl__lite">
+          <h3>Lightweight</h3><p class="sub">Clips from every episode, every day</p>
+          <p class="cl__price">~$23<small> /month compute</small></p>
+          <p class="cl__per">About $0.80 an episode, one episode a day</p>
+          <ul>
+            <li>Full transcript of each episode</li>
+            <li>8 clips an episode, 9:16, with captions</li>
+            <li>A cover image for each clip</li>
+            <li>Real audio from the episode</li>
+            <li>3 animated clips a day: about $20 more a month</li>
+          </ul>
+        </div>
+        <div class="cl__plan cl__ask">
+          <h3>Request compute</h3><p class="sub">For bigger runs</p>
+          <p class="cl__price">$____<small> /month</small></p>
+          <p class="cl__per">&nbsp;</p>
+          <div class="cl__fld">Episodes a week<span></span></div>
+          <div class="cl__fld">Clips an episode<span></span></div>
+          <div class="cl__fld">Animated clips a day<span></span></div>
+          <div class="cl__fld">Shows and players<span></span></div>
+          <div class="cl__fld">Notes<span></span></div>
+          <div class="cl__fld"><span></span></div>
+        </div>
+      </div>
+      <div class="cl__cost">
+        <div><b>$0.05</b>Transcribe 90 min · Wizper</div>
+        <div><b>$0.08</b>Pick quotes · Claude Sonnet 5.5</div>
+        <div><b>$0.64</b>8 cover images · Nano Banana 2</div>
+        <div><b>$0.23–2.10</b>15-sec animated clip · MiniMax H3 Turbo to Kling 3 Pro</div>
+      </div>
+      <p class="cl__note">Compute prices from fal.ai and Anthropic, December 10, 2026. Cutting and captions run on our server at no model cost.</p>
     </section>
     <div class="bar" role="toolbar" aria-label="Filter shows">
       <button class="chip" data-f="players" aria-pressed="true">Hosted by players<small id="n-players"></small></button>
