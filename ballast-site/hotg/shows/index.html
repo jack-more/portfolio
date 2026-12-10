@@ -567,6 +567,15 @@ html,body{overflow-x:clip}
 .cl__cost{margin:0 clamp(12px,2vw,24px) clamp(12px,2vw,24px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .cl__cost div{background:#221E19;border-radius:10px;padding:12px 14px;font-size:13px;color:#B8B0A2}
 .cl__cost b{display:block;font:700 22px/1 var(--disp);color:#F7F3EA;letter-spacing:-.03em;margin-bottom:6px}
+.cl__reels{padding:clamp(12px,2vw,24px) clamp(12px,2vw,24px) 0}
+.cl__reels h3{margin:0;font:700 30px/1 var(--disp);letter-spacing:-.03em}
+.cl__reels>p{margin:6px 0 14px;font-size:14px;color:#B8B0A2}
+.cl__rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,16px)}
+.cl__rgrid figure{margin:0}
+.cl__rgrid video{display:block;width:100%;aspect-ratio:9/16;border-radius:10px;background:#221E19;object-fit:cover}
+.cl__rgrid figcaption{margin-top:8px;font-size:13px;color:#D8D0C2}
+@media (max-width:860px){.cl__rgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.cl__rgrid{grid-template-columns:1fr}}
 .cl__note{margin:0 clamp(12px,2vw,24px) clamp(16px,2vw,24px);font-size:12px;color:#8A857C}
 @media (max-width:860px){.cl__steps,.cl__cost{grid-template-columns:1fr 1fr}.cl__plans{grid-template-columns:1fr}}
 @media (max-width:860px){.lr__body{grid-template-columns:1fr}.lr__tro{grid-template-columns:repeat(3,minmax(0,1fr))}.lr__lv{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -627,6 +636,15 @@ html,body{overflow-x:clip}
     </section>
     <section class="cl" id="clips" aria-label="Daily clips">
       <div class="cl__band"><h2>Daily clips</h2><p>Every Locker Room episode, cut into vertical clips the day it comes out.</p></div>
+      <div class="cl__reels">
+        <h3>Story Reels</h3>
+        <p>Stories from player podcasts, acted out by block figures in the player's own voice.</p>
+        <div class="cl__rgrid">
+          <figure><video src="reels/vince-carter-faces.mp4" poster="reels/vince-carter-faces.jpg" controls playsinline preload="none"></video><figcaption>Vince Carter · Cousins · Dec 9, 2026</figcaption></figure>
+          <figure><video src="reels/gilbert-arenas.mp4" poster="reels/gilbert-arenas.jpg" controls playsinline preload="none"></video><figcaption>Gilbert Arenas · Gil's Arena · Dec 9, 2026</figcaption></figure>
+          <figure><video src="reels/vince-carter.mp4" poster="reels/vince-carter.jpg" controls playsinline preload="none"></video><figcaption>Vince Carter · Cousins · Dec 9, 2026</figcaption></figure>
+        </div>
+      </div>
       <div class="cl__steps">
         <div><b>1</b><h3>Transcribe</h3><p>The full episode, with timestamps and speakers.</p></div>
         <div><b>2</b><h3>Pick quotes</h3><p>The best stories and lines, ranked.</p></div>
