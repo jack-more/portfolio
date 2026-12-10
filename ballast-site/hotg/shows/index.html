@@ -636,13 +636,51 @@ html,body{overflow-x:clip}
 .cl__note{margin:0 clamp(12px,2vw,24px) clamp(16px,2vw,24px);font-size:12px;color:#8A857C}
 @media (max-width:860px){.cl__steps,.cl__cost{grid-template-columns:1fr 1fr}.cl__plans{grid-template-columns:1fr}}
 @media (max-width:860px){.lr__body{grid-template-columns:1fr}.lr__tro{grid-template-columns:repeat(3,minmax(0,1fr))}.lr__lv{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* one brand: cream ground, ink panels, Heros, a bloom on every section head */
+:root{--paper:#F2EBDD;--card:#F7F3EA;--line:#DDD3C2}
+.logo{align-items:center}.logo .bm{width:34px;height:34px;object-fit:contain;margin-right:-2px}
+.lobby{background:var(--ink);width:100vw;margin-left:calc(50% - 50vw);padding:0 var(--pad) clamp(18px,2vw,26px)}
+.lobby .tbl{background:#0b0907}
+.pbar{box-shadow:none;border:1px solid #3a342d}
+.pex .mono{color:#8f877a}
+.pex button{border-color:#4a433b;color:var(--paper)} .pex button:hover{border-color:var(--paper)}
+.pex__live{display:inline-flex;align-items:center;gap:8px;margin-left:6px;padding:8px 14px;border-radius:999px;background:var(--air);color:#fff;font:700 13px/1 var(--body);text-decoration:none;white-space:nowrap}
+.pex__live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pexl 1.4s ease-in-out infinite}
+@keyframes pexl{50%{opacity:.25}}
+.pex__live:hover{background:#8f1824}
+@media (max-width:899px){.lobby{padding-top:12px}.lobby .tbl{border-radius:16px}.pex{justify-content:flex-start}.pex__live{margin-left:0}}
+.sh,.upnext__h,.lr__band,.cl__band{display:flex;align-items:center;justify-content:flex-start;gap:14px;flex-wrap:wrap;margin:0 0 16px;padding:18px 0 0;border-top:2px solid var(--ink);background:none;color:var(--ink)}
+.sh{margin-top:clamp(30px,4vw,56px)}
+.sh img{width:48px;height:48px;object-fit:contain}
+.upnext__h::before,.lr__band::before,.cl__band::before{content:"";width:48px;height:48px;background:center/contain no-repeat}
+.upnext__h::before{background-image:url(img/bloom-yellow.png)} .lr__band::before{background-image:url(img/bloom-blue.png)} .cl__band::before{background-image:url(img/bloom-red.png)}
+.sh h2,.upnext__h h2,.lr__band h2,.cl__band h2{margin:0;font:700 clamp(34px,3.6vw,60px)/.95 var(--disp);letter-spacing:-.045em;color:var(--ink)}
+.sh p,.upnext__h .mono,.lr__band p,.cl__band p{margin:0 0 0 auto;max-width:440px;font:700 12px/1.35 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#6b655c;opacity:1;text-align:right}
+@media (max-width:720px){.sh p,.upnext__h .mono,.lr__band p,.cl__band p{margin:0;flex-basis:100%;text-align:left}}
+.upnext{padding-top:clamp(30px,4vw,56px)}
+.lr,.cl{background:none;color:var(--ink);border-radius:0;overflow:visible;margin:clamp(30px,4vw,56px) 0 0}
+.lr__body,.cl__body{background:var(--ink);color:#F7F3EA;border-radius:18px}
+.cl__body{overflow:hidden;padding-top:clamp(12px,2vw,24px)}
+.px{margin:0;border-radius:18px;background:var(--ink)}
+.px__hero{background:var(--ink);color:var(--paper)}
+.px__word,.px__mq{display:none}
+.px__row span:last-child{color:#9a9285}
+.px__circ button{border-color:#5a5249;background:transparent;color:var(--paper)} .px__circ button:hover{background:var(--paper);color:var(--ink)}
+.px__pill{background:var(--paper);color:var(--ink)} .px__pill:hover{background:var(--air);color:#fff}
+.px__list{border-top:1px solid #2e2924}
+.px__lk b,.px__t[aria-current="true"] sup{color:var(--yellow)}
+.px__t{color:#5a5249}
+.bar{border-top:0;background:var(--paper)}
+.chip{background:var(--card)}
+@media (max-width:860px){.px__hero{padding-bottom:90px}}
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#/"><img class="wm" src="/hotg-app/mock2/wordmark.svg" alt="HOTG"><span>Front Row</span></a>
+    <a class="logo" href="#/"><img class="bm" src="img/bloom-red.png" alt=""><img class="wm" src="/hotg-app/mock2/wordmark.svg" alt="HOTG"><span>Front Row</span></a>
     <ol class="steps" id="steps">
       <li data-s="1"><a class="step" href="#/"><i>1</i><span>All shows</span></a></li>
       <li data-s="2"><a class="step" id="s2" href="#/"><i>2</i><span>The show</span></a></li>
@@ -666,13 +704,9 @@ html,body{overflow-x:clip}
         <button class="pbar__ask" id="pask">Submit</button>
         <button type="button" class="pbar__btn pbar__snd" id="pmute" aria-pressed="true">Sound on</button>
       </form>
-      <div class="pex"><span class="mono">Ideas</span><button type="button" class="pq-ex">Who's the GOAT?</button><button type="button" class="pq-ex">Craziest thing a teammate did?</button><button type="button" class="pq-ex">What did you spend your first check on?</button><button type="button" class="pq-ex">Who was the dirtiest player?</button></div>
-      <div class="lobby__t"><span class="mono" style="color:var(--air)">HOTG · Front Row</span>
-        <h1 class="disp">Every NBA podcast.<br><em>When it drops.</em></h1>
-        <div class="lobby__mid"><p id="count">Every show the players host, in one place.</p>
-        <p class="lobby__hint">Every NBA player podcast, when it drops. Tap a bobblehead to go to his show. Got a question for the show? Send it in.</p></div>
-        <a class="orig2" href="#/locker-room"><span class="mono">HOTG Live · our show · exec. producer Baron Davis</span><b class="disp">The Locker Room →</b><small>The one you call in to. Earn a front-row seat and ask Baron live.</small></a></div>
+      <div class="pex"><span class="mono">Ideas</span><button type="button" class="pq-ex">Who's the GOAT?</button><button type="button" class="pq-ex">Craziest thing a teammate did?</button><button type="button" class="pq-ex">What did you spend your first check on?</button><button type="button" class="pq-ex">Who was the dirtiest player?</button><a class="pex__live" href="#/locker-room"><i></i>HOTG Live · The Locker Room →</a></div>
     </div>
+    <div class="sh"><img src="img/bloom-red.png" alt=""><h2>Reels</h2><p>Stories from player podcasts, acted out by block figures in the player's own voice.</p></div>
     <section class="px" aria-label="Story Reels">
       <div class="px__hero">
         <div class="px__meta"><div class="px__row"><span>December 9–10</span><span>2 Reels</span></div><img class="px__thumb" id="px-thumb" src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/8b/b9/73/8bb973f4-1881-306b-9528-d45636eef114/mza_14693691489942717748.jpeg/600x600bb.jpg" alt=""><div class="px__tn" id="px-tn">Cousins</div></div>
@@ -686,7 +720,7 @@ html,body{overflow-x:clip}
         </div></div>
         <div class="px__side"><div class="px__est"><small>New every night</small><b>11:43 PM PT</b></div>
           <div class="px__circ"><button type="button" id="px-up" aria-label="Previous Reel">↑</button><button type="button" id="px-dn" aria-label="Next Reel">↓</button></div></div>
-        <div class="px__foot"><button class="px__pill" type="button" id="px-snd">Watch with sound</button><p>Stories from player podcasts, acted out by block figures in the player's own voice.</p></div>
+        <div class="px__foot"><button class="px__pill" type="button" id="px-snd">Watch with sound</button></div>
       </div>
       <div class="px__mq" aria-hidden="true"><div><span>Cousins</span><span>Gil's Arena</span><span>To The Baha</span><span>7PM in Brooklyn</span><span>All The Smoke</span><span>Club 520</span><span>The Draymond Green Show</span><span>Underground Lounge</span><span>Cousins</span><span>Gil's Arena</span><span>To The Baha</span><span>7PM in Brooklyn</span><span>All The Smoke</span><span>Club 520</span><span>The Draymond Green Show</span><span>Underground Lounge</span></div></div>
       <div class="px__list">
@@ -730,6 +764,7 @@ html,body{overflow-x:clip}
     </section>
     <section class="cl" id="clips" aria-label="Daily clips">
       <div class="cl__band"><h2>Daily clips</h2><p>Every Locker Room episode, cut into vertical clips the day it comes out.</p></div>
+      <div class="cl__body">
       <div class="cl__steps">
         <div><b>1</b><h3>Transcribe</h3><p>The full episode, with timestamps and speakers.</p></div>
         <div><b>2</b><h3>Pick quotes</h3><p>The best stories and lines, ranked.</p></div>
@@ -768,7 +803,9 @@ html,body{overflow-x:clip}
         <div><b>$0.23–2.10</b>15-sec animated clip · MiniMax H3 Turbo to Kling 3 Pro</div>
       </div>
       <p class="cl__note">Compute prices from fal.ai and Anthropic, December 10, 2026. Cutting and captions run on our server at no model cost.</p>
+      </div>
     </section>
+    <div class="sh"><img src="img/bloom-green.png" alt=""><h2>All shows</h2></div>
     <div class="bar" role="toolbar" aria-label="Filter shows">
       <button class="chip" data-f="players" aria-pressed="true">Hosted by players<small id="n-players"></small></button>
       <button class="chip" data-f="media" aria-pressed="false">NBA media<small id="n-media"></small></button>

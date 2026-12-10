@@ -639,7 +639,7 @@ Promise.all(['shows.json', 'moments.json', 'players.json', '../room/img/h25/bodi
   SHOWS.sort((a, b) => key(a) - key(b));
   const np = SHOWS.filter(s => s.kind === 'players').length, nm = SHOWS.filter(s => s.kind === 'media').length;
   $('#n-players').textContent = np; $('#n-media').textContent = nm;
-  $('#count').textContent = `${np} shows hosted by NBA players, plus ${nm} from NBA media. When every one drops, who's on it, and the best of each.`;
+  if ($('#count')) $('#count').textContent = `${np} shows hosted by NBA players, plus ${nm} from NBA media. When every one drops, who's on it, and the best of each.`;
   // daily check-in
   const today = new Date().toISOString().slice(0, 10);
   hud();
