@@ -476,8 +476,17 @@ html,body{overflow-x:clip}
 .px__phone::-webkit-scrollbar{display:none}
 .px__it{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
 .px__it video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
-.px__phone .tix{position:absolute;top:12px;left:50%;transform:translateX(-50%) scale(.84);transform-origin:top center;z-index:2;filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
-.px__phone .tix:hover{transform:translateX(-50%) scale(.84) translateY(-3px)}
+.px__dev{position:relative;z-index:3;grid-column:2;width:calc(var(--h) * 9 / 16);margin-top:clamp(28px,4vw,60px);display:grid;gap:18px}
+.px__dev .px__phone{grid-column:auto;margin-top:0;width:100%;height:auto}
+.px__it .tix{display:none}
+.px__tk .tix{display:flex;width:100%}
+.px__tk .tix__main{flex:1;width:auto;min-width:0;grid-template-columns:52px minmax(0,1fr);gap:3px 12px;padding:11px 14px;border-radius:14px 0 0 14px}
+.px__tk .tix__art{width:52px;height:52px;border-radius:8px;grid-row:span 3}
+.px__tk .tix__name{font-size:19px}
+.px__tk .tix__day{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.px__tk .tix__heads{min-height:0}.px__tk .tix__heads span{margin-left:0;font-size:12px}
+.px__tk .tix__stub{width:70px;padding:6px;border-radius:0 14px 14px 0}
+.px__tk .tix__stub .mono{writing-mode:horizontal-tb;transform:none;font-size:10.5px;letter-spacing:.08em;line-height:1.2}
 .px__side{position:relative;z-index:2;grid-column:3;justify-self:end;align-self:end;display:grid;justify-items:end;gap:12px}
 .px__est{text-align:right;margin-top:clamp(150px,19vw,290px)}
 .px__est small{display:block;font:500 13px/1.2 var(--body);letter-spacing:.01em}
@@ -507,7 +516,7 @@ html,body{overflow-x:clip}
 @media (max-width:860px){
  .px__hero{--h:min(72vh,calc((100vw - 64px) * 16 / 9));grid-template-columns:1fr;padding:18px 16px 120px;min-height:0}
  .px__word{position:relative;right:auto;top:auto;font-size:clamp(84px,27vw,150px);order:-1}
- .px__meta{display:none}.px__phone{grid-column:1;justify-self:center;margin-top:0}
+ .px__meta{display:none}.px__dev{grid-column:1;justify-self:center;margin-top:0;width:min(100%,calc(var(--h) * 9 / 16))}
  .px__side{grid-column:1;justify-self:stretch;display:flex;justify-content:space-between;align-items:center}.px__est{margin:0;text-align:left}.px__circ{flex-direction:row}
  .px__foot{left:16px;right:16px;bottom:18px}
  .px__list{grid-template-columns:1fr}.px__lk b{margin-top:10px}.px__lh{flex-direction:column}.px__lh span:last-child{text-align:left}
@@ -668,12 +677,13 @@ html,body{overflow-x:clip}
       <div class="px__hero">
         <div class="px__meta"><div class="px__row"><span>December 9–10</span><span>2 Reels</span></div><img class="px__thumb" id="px-thumb" src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/8b/b9/73/8bb973f4-1881-306b-9528-d45636eef114/mza_14693691489942717748.jpeg/600x600bb.jpg" alt=""><div class="px__tn" id="px-tn">Cousins</div></div>
         <h2 class="px__word"><i></i>REELS</h2>
+        <div class="px__dev"><div class="px__tk" id="px-tk"></div>
         <div class="px__phone" id="px-phone">
         <div class="px__it" data-i="0"><video src="reels/vince-carter-faces.mp4" poster="reels/vince-carter-faces.jpg" muted loop playsinline preload="metadata"></video>
           <a class="tix" href="#/cousins-vc-tmac" style="--bg:var(--air);--fg:#fff;--ac:#ffd84a"><div class="tix__main"><img class="tix__art" src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/8b/b9/73/8bb973f4-1881-306b-9528-d45636eef114/mza_14693691489942717748.jpeg/600x600bb.jpg" alt=""><span class="tix__day">From this podcast · Dec 9</span><b class="tix__name disp">Cousins</b><div class="tix__heads"><span>Vince Carter, Tracy McGrady</span></div></div><div class="tix__stub"><span class="mono">Full ep</span></div></a></div>
         <div class="px__it" data-i="1"><video src="reels/gilbert-arenas.mp4" poster="reels/gilbert-arenas.jpg" muted loop playsinline preload="metadata"></video>
           <a class="tix" href="#/gils-arena" style="--bg:#F2A51A;--fg:#1A1716;--ac:#B3202E"><div class="tix__main"><img class="tix__art" src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/fe/5b/98/fe5b9817-e1da-358b-1736-fab11c8b4cd6/mza_3507889999057635570.jpg/600x600bb.jpg" alt=""><span class="tix__day">From this podcast · Dec 9</span><b class="tix__name disp">Gil's Arena</b><div class="tix__heads"><span>Gilbert Arenas, Nick Young, Brendan Haywood</span></div></div><div class="tix__stub"><span class="mono">Full ep</span></div></a></div>
-        </div>
+        </div></div>
         <div class="px__side"><div class="px__est"><small>New every night</small><b>11:43 PM PT</b></div>
           <div class="px__circ"><button type="button" id="px-up" aria-label="Previous Reel">↑</button><button type="button" id="px-dn" aria-label="Next Reel">↓</button></div></div>
         <div class="px__foot"><button class="px__pill" type="button" id="px-snd">Watch with sound</button><p>Stories from player podcasts, acted out by block figures in the player's own voice.</p></div>
@@ -691,10 +701,10 @@ html,body{overflow-x:clip}
     <script>
     (()=>{const ph=document.getElementById('px-phone');if(!ph)return;const its=[...ph.querySelectorAll('.px__it')],vs=its.map(x=>x.querySelector('video')),ts=[...document.querySelectorAll('.px__t')];
       let snd=false,cur=0;const meta=[['https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/8b/b9/73/8bb973f4-1881-306b-9528-d45636eef114/mza_14693691489942717748.jpeg/600x600bb.jpg', 'Cousins'], ['https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/fe/5b/98/fe5b9817-e1da-358b-1736-fab11c8b4cd6/mza_3507889999057635570.jpg/600x600bb.jpg', "Gil's Arena"]];
-      const set=i=>{cur=i;ts.forEach((t,k)=>t.setAttribute('aria-current',k===i));document.getElementById('px-n').textContent=String(i+1).padStart(2,'0');document.getElementById('px-thumb').src=meta[i][0];document.getElementById('px-tn').textContent=meta[i][1]};
+      const set=i=>{cur=i;ts.forEach((t,k)=>t.setAttribute('aria-current',k===i));document.getElementById('px-n').textContent=String(i+1).padStart(2,'0');document.getElementById('px-thumb').src=meta[i][0];document.getElementById('px-tn').textContent=meta[i][1];const tk=its[i].querySelector('.tix');document.getElementById('px-tk').innerHTML=tk?tk.outerHTML:''};
       const go=i=>{i=Math.max(0,Math.min(its.length-1,i));ph.scrollTo({top:its[i].offsetTop,behavior:'smooth'})};
       const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');if(e.isIntersecting&&e.intersectionRatio>.6){v.muted=!snd;v.play().catch(()=>{});set(+e.target.dataset.i)}else v.pause()}),{root:ph,threshold:[0,.6,1]});
-      its.forEach(x=>io.observe(x));
+      its.forEach(x=>io.observe(x));set(0);
       const sb=document.getElementById('px-snd');const tog=()=>{snd=!snd;vs.forEach(v=>v.muted=!snd);if(snd)vs[cur].play().catch(()=>{});sb.textContent=snd?'Sound off':'Watch with sound'};
       sb.addEventListener('click',tog);vs.forEach(v=>v.addEventListener('click',tog));
       document.getElementById('px-up').addEventListener('click',()=>go(cur-1));document.getElementById('px-dn').addEventListener('click',()=>go(cur+1));
