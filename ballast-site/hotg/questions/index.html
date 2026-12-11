@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>HOTG questions</title>
+<link rel="icon" href="/hotg/img/marks/front-row-col.png">
+<link rel="stylesheet" href="/hotg/hn.css?v=2">
+<style>
+/* Private: every question fans sent in from Front Row and the HOTG home page. Same password as ballast.la/admin. */
+body{margin:0;background:#FBF8F2;color:#1A1716;font:400 16px/1.45 Heros,'Helvetica Neue',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+.w{max-width:980px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+h1{display:flex;align-items:center;gap:14px;margin:40px 0 6px;font:700 clamp(36px,5vw,60px)/.9 Heros,Arial,sans-serif;letter-spacing:-.05em}
+h1 img{width:56px;height:56px}
+.sub{margin:0 0 28px;color:#5f584f}
+.gate{display:flex;gap:10px;max-width:520px}
+.gate input,.bar select,.bar input{height:50px;padding:0 14px;border:2px solid #E4DCCD;border-radius:12px;background:#fff;font:400 16px Heros,Arial,sans-serif;min-width:0}
+.gate input{flex:1}
+button{height:50px;padding:0 20px;border:0;border-radius:12px;background:#B3202E;color:#fff;font:700 16px Heros,Arial,sans-serif;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.bar input{flex:1}
+.err{color:#B3202E}
+ol{list-style:none;margin:0;padding:0}
+li{padding:18px 0;border-top:2px solid #E4DCCD}
+li q{display:block;font:700 20px/1.3 Heros,Arial,sans-serif;letter-spacing:-.02em;quotes:"“" "”"}
+li a{color:#2E3FB0;word-break:break-all}
+li small{display:block;margin-top:6px;color:#5f584f;font-size:14px}
+.n{margin:0 0 10px;color:#5f584f;font-size:14px}
+</style>
+</head>
+<body>
+<header class="hn"><div class="hn__in"><a class="hn__logo" href="/hotg/" aria-label="HOTG home"><img class="hn__bm" src="/hotg/shows/img/bloom-red.png" alt=""><img class="hn__wm" src="/hotg-app/mock2/wordmark.svg" alt="HOTG"></a></div></header>
+<main class="w">
+  <h1><img src="/hotg/img/marks/front-row-tint.png" alt="">Questions</h1>
+  <p class="sub">Questions and clips fans sent in for the shows, newest first.</p>
+  <form class="gate" id="gate"><input id="pw" type="password" placeholder="Admin password" aria-label="Admin password" autocomplete="current-password"><button>Open</button></form>
+  <p class="err" id="err" hidden></p>
+  <div id="app" hidden>
+    <div class="bar"><select id="show" aria-label="Show"><option value="">All shows</option></select><input id="q" type="search" placeholder="Search questions" aria-label="Search questions"></div>
+    <p class="n" id="n"></p>
+    <ol id="list"></ol>
+  </div>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let KEY = (() => { try { return localStorage.getItem('bk') } catch { return null } })(), ALL = [], NAMES = { panel: 'Front Row panel' };
+  fetch('/hotg/shows/shows.json').then(r => r.json()).then(s => { for (const x of s) NAMES[x.id] = x.name }).catch(() => {});
+  const draw = () => {
+    const sh = $('show').value, q = $('q').value.trim().toLowerCase();
+    const rows = ALL.filter(x => (!sh || x.show === sh) && (!q || (x.q + ' ' + x.link).toLowerCase().includes(q)));
+    $('n').textContent = rows.length + (rows.length === 1 ? ' question' : ' questions');
+    $('list').innerHTML = rows.map(x => `<li>${x.q ? `<q>${esc(x.q)}</q>` : ''}${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.link)}</a>` : ''}
+      <small>${esc(NAMES[x.show] || x.show)} · ${x.ep === 'next' ? 'next episode' : esc(x.ep)}${x.kind && x.kind !== 'question' ? ' · ' + esc({ mine: 'their own play', career: "a play from the host's career", ask: 'front row' }[x.kind] || x.kind) : ''}${x.seat ? ' · seat ' + esc(x.seat) : ''}${x.players && x.players.length ? ' · panel: ' + esc(x.players.join(', ')) : ''} · ${new Date(x.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</small></li>`).join('');
+  };
+  const load = async () => {
+    const r = await fetch('/api/frontrow?list=1', { headers: { 'x-admin-key': KEY || '' } });
+    if (r.status === 401) { $('err').textContent = 'Wrong password.'; $('err').hidden = false; $('gate').hidden = false; $('app').hidden = true; return }
+    if (!r.ok) { $('err').textContent = 'Could not load questions.'; $('err').hidden = false; return }
+    try { localStorage.setItem('bk', KEY) } catch {}
+    ALL = (await r.json()).questions || [];
+    const shows = [...new Set(ALL.map(x => x.show))];
+    $('show').innerHTML = '<option value="">All shows</option>' + shows.map(s => `<option value="${esc(s)}">${esc(NAMES[s] || s)}</option>`).join('');
+    $('err').hidden = true; $('gate').hidden = true; $('app').hidden = false; draw();
+  };
+  $('gate').onsubmit = e => { e.preventDefault(); KEY = $('pw').value; load() };
+  $('show').onchange = draw; $('q').oninput = draw;
+  if (KEY) load();
+})();
+</script>
+</body>
+</html>

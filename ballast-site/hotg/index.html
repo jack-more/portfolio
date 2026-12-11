@@ -9,100 +9,104 @@
 <link rel="icon" href="/hotg/shows/img/bloom-red.png">
 <link rel="stylesheet" href="/hotg/hn.css?v=2">
 <style>
-.hm{--paper:#F2EBDD;--ink:#1A1716;--red:#B3202E;--green:#17963F;--blue:#2E3FB0;--yellow:#F2A51A;--ball:#B04B1C;--pad:clamp(16px,3vw,48px);
-  margin:0;background:var(--ink);color:var(--paper);font:400 16px/1.45 Heros,'Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+/* Light grounds: each section sits on a pale tint of its bloom colour; the full colour is kept for the mark, links and buttons. */
+.hm{--paper:#FBF8F2;--ink:#1A1716;--mute:#5f584f;--line:#E4DCCD;--red:#B3202E;--green:#17963F;--blue:#2E3FB0;--yellow:#F2A51A;--ball:#B04B1C;
+  --t-red:#F8DEDB;--t-green:#D9EFDF;--t-blue:#DFE3F8;--t-yellow:#FCEDCB;--pad:clamp(16px,3vw,48px);
+  margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.45 Heros,'Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
 .hm *{box-sizing:border-box}
 .hm a{color:inherit}
+.hm a.rl{color:#fff}
 .w{max-width:1780px;margin:0 auto;padding:0 var(--pad)}
 
-/* hero: the four blooms, one per section */
-.hero{padding:clamp(36px,5vw,80px) 0 clamp(28px,3.4vw,52px)}
+/* hero */
+.hero{padding:clamp(36px,5vw,80px) 0 clamp(32px,4vw,60px)}
 .hero h1{margin:0;font:700 clamp(54px,8.6vw,150px)/.82 Heros,Arial,sans-serif;letter-spacing:-.06em}
-.hero p{margin:clamp(18px,2vw,28px) 0 0;max-width:620px;font-size:clamp(17px,1.5vw,22px);line-height:1.4;color:#cfc6b8}
+.hero p{margin:clamp(18px,2vw,28px) 0 0;max-width:620px;font-size:clamp(17px,1.5vw,22px);line-height:1.4;color:var(--mute)}
 .doors{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1vw,14px);margin-top:clamp(28px,3.4vw,48px)}
-.door{--g:var(--red);position:relative;display:flex;align-items:center;gap:clamp(10px,1.1vw,16px);height:clamp(72px,6.4vw,96px);padding:0 clamp(12px,1.2vw,20px) 0 clamp(8px,.8vw,12px);border-radius:18px;background:#24201d;color:var(--paper);text-decoration:none;box-shadow:inset 0 -4px 0 var(--g);transition:background .2s,transform .2s}
-.door .mk{position:relative;flex:none;width:clamp(52px,4.6vw,70px);aspect-ratio:1}
-.door .mk img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .2s,transform .4s cubic-bezier(.2,.8,.2,1)}
-.door .mk img+img{opacity:0}
+.door{display:flex;align-items:center;gap:clamp(10px,1.1vw,16px);height:clamp(72px,6.4vw,96px);padding:0 clamp(12px,1.2vw,20px) 0 clamp(8px,.8vw,12px);border-radius:18px;background:var(--t);color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.door img{flex:none;width:clamp(52px,4.6vw,70px);height:auto;aspect-ratio:1;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .door strong{font:700 clamp(18px,1.7vw,28px)/.95 Heros,Arial,sans-serif;letter-spacing:-.04em}
-.door b{margin-left:auto;align-self:flex-start;margin-top:14px;font:700 11px/1 Heros,Arial,sans-serif;letter-spacing:.08em;color:#8f877a}
-.door:hover{background:var(--g);transform:translateY(-2px)} .door:hover .mk img{opacity:0;transform:rotate(-20deg)} .door:hover .mk img+img{opacity:1}
-.door:hover b{color:inherit;opacity:.7}
-.door--y:hover{color:var(--ink)}
-.door:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+.door:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 2px var(--g)} .door:hover img{transform:rotate(-20deg)}
+.door:focus-visible{outline:3px solid var(--g);outline-offset:3px}
 
-/* sections: each on its own colour, its bloom turns cream */
-.sec{--g:var(--red);background:var(--g);color:var(--paper);padding:clamp(48px,7vw,112px) 0;scroll-margin-top:68px}
-.sec--y{color:var(--ink)}
-.sec__h{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(14px,2vw,28px);align-items:end;margin-bottom:clamp(24px,3.4vw,48px)}
-.sec__h .bm{display:block;width:clamp(64px,7vw,112px);height:auto;aspect-ratio:1}
+/* sections */
+.sec{background:var(--t);padding:clamp(48px,6vw,96px) 0;scroll-margin-top:68px}
+.sec__h{display:grid;grid-template-columns:auto 1fr;gap:6px clamp(14px,2vw,28px);align-items:end;margin-bottom:clamp(24px,3vw,44px)}
+.sec__h>img{width:clamp(64px,7vw,112px);height:auto;aspect-ratio:1}
 .sec__h h2{margin:0;font:700 clamp(48px,8vw,136px)/.8 Heros,Arial,sans-serif;letter-spacing:-.06em}
-.sec__h p{grid-column:1/-1;margin:0;max-width:640px;font-size:clamp(17px,1.45vw,21px);line-height:1.4;opacity:.88}
-.go{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:99px;background:var(--paper);color:var(--g)!important;text-decoration:none;font:700 15px/1 Heros,Arial,sans-serif;letter-spacing:-.01em;white-space:nowrap;transition:transform .2s}
-.sec--y .go{background:var(--ink);color:var(--yellow)!important}
-.go:hover{transform:translateX(3px)}
-.go svg{width:16px;height:16px}
+.sec__h h2 a{text-decoration:none}
+.sec__h p{grid-column:1/-1;margin:clamp(10px,1.2vw,16px) 0 0;max-width:680px;font-size:clamp(17px,1.45vw,21px);line-height:1.4;color:var(--mute)}
+.sec__h p a{color:var(--g);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px;white-space:nowrap}
+.sec--y .sec__h p a{color:#9a5f00}
 
-/* Front Row */
-.fr{display:block;border-radius:clamp(16px,1.8vw,28px);overflow:hidden;background:#e9e3d8;box-shadow:0 0 0 clamp(6px,.7vw,10px) rgba(0,0,0,.14)}
-.fr img{display:block;width:100%;height:auto}
+/* Front Row: the table and the question box */
+.fr{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:clamp(14px,2vw,28px);align-items:stretch}
+.fr__img{display:block;border-radius:clamp(16px,1.6vw,24px);overflow:hidden;background:#e9e3d8}
+.fr__img img{display:block;width:100%;height:100%;object-fit:cover}
+.ask{display:flex;flex-direction:column;gap:12px;padding:clamp(18px,2vw,28px);border-radius:clamp(16px,1.6vw,24px);background:var(--paper)}
+.ask h3{margin:0;font:700 clamp(24px,2.2vw,34px)/1 Heros,Arial,sans-serif;letter-spacing:-.04em}
+.ask p{margin:0;color:var(--mute);font-size:15px}
+.ask textarea{flex:1;min-height:120px;resize:vertical;padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:400 17px/1.4 Heros,Arial,sans-serif}
+.ask textarea:focus{outline:none;border-color:var(--red)}
+.ask button{height:54px;border:0;border-radius:12px;background:var(--red);color:#fff;font:700 17px/1 Heros,Arial,sans-serif;cursor:pointer}
+.ask button:disabled{opacity:.6;cursor:default}
+.ask output{min-height:1.4em;font-size:15px;color:var(--ink)}
+.ask output b{color:var(--red)}
 
 /* Reels */
 .reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:clamp(10px,1.4vw,20px)}
-.rl{position:relative;display:block;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#0d5d28;text-decoration:none;color:var(--paper)}
-.rl img,.rl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rl{position:relative;display:block;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#0d5d28;text-decoration:none;color:#fff}
+.rl img,.rl video{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover}
+.rl video{z-index:1}
 .rl video{opacity:0;transition:opacity .3s}
 .rl.on video{opacity:1}
-.rl::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(10,9,8,.86))}
-.rl span{position:absolute;left:14px;right:14px;bottom:14px;z-index:1}
+.rl::after{content:"";position:absolute;inset:45% 0 0;z-index:2;background:linear-gradient(rgba(10,9,8,0),rgba(10,9,8,.9) 70%)}
+.rl span{position:absolute;left:14px;right:14px;bottom:14px;z-index:3;text-shadow:0 1px 3px rgba(0,0,0,.5)}
 .rl b{display:block;font:700 17px/1.15 Heros,Arial,sans-serif;letter-spacing:-.02em}
-.rl small{display:block;margin-top:6px;font:700 11px/1 Heros,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
-.rl i{position:absolute;top:12px;left:12px;z-index:1;width:40px;height:40px;border-radius:50%;background:rgba(242,235,221,.92);display:grid;place-items:center}
-.rl i svg{width:14px;height:14px;margin-left:2px;fill:var(--green)}
+.rl small{display:block;margin-top:6px;font-size:13px;opacity:.8}
 
 /* Archive */
 .srch{display:flex;gap:10px;max-width:760px;margin-bottom:clamp(20px,2.4vw,32px)}
-.srch input{flex:1;min-width:0;height:56px;padding:0 22px;border:0;border-radius:99px;background:var(--paper);color:var(--ink);font:400 17px/1 Heros,Arial,sans-serif}
+.srch input{flex:1;min-width:0;height:56px;padding:0 18px;border:2px solid #c5cbee;border-radius:12px;background:#fff;color:var(--ink);font:400 17px/1 Heros,Arial,sans-serif}
 .srch input::placeholder{color:#7d766b}
-.srch input:focus{outline:3px solid var(--yellow);outline-offset:2px}
-.srch button{height:56px;padding:0 26px;border:0;border-radius:99px;background:var(--ink);color:var(--paper);font:700 15px/1 Heros,Arial,sans-serif;cursor:pointer}
-.clips{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,20px)}
-.clip{display:block;text-decoration:none;color:var(--paper)}
-.clip div{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#24308a}
+.srch input:focus{outline:none;border-color:var(--blue)}
+.srch button{height:56px;padding:0 24px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:700 16px/1 Heros,Arial,sans-serif;cursor:pointer}
+.clips{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.4vw,20px)}
+.clip{display:block;text-decoration:none}
+.clip div{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#c9cff0}
 .clip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
 .clip:hover img{transform:scale(1.04)}
 .clip b{display:block;margin-top:10px;font:700 15px/1.25 Heros,Arial,sans-serif;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.clip small{display:block;margin-top:5px;font:700 11px/1.2 Heros,Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;opacity:.7}
+.clip small{display:block;margin-top:4px;font-size:13px;color:var(--mute)}
 
 /* On Court */
 .oc{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);gap:clamp(16px,3vw,48px);align-items:center}
-.oc__map{background:var(--paper);border-radius:clamp(16px,1.8vw,28px);padding:clamp(10px,1.6vw,24px)}
+.oc__map{display:block;background:var(--paper);border-radius:clamp(16px,1.6vw,24px);padding:clamp(10px,1.6vw,24px)}
 .oc__map img{display:block;width:100%;height:auto}
-.days{display:grid;gap:10px;margin:0 0 24px;padding:0;list-style:none}
+.days{margin:0;padding:0;list-style:none}
 .days li{display:flex;align-items:baseline;gap:14px;padding:16px 0;border-top:2px solid var(--ink)}
-.days small{flex:none;width:84px;font:700 12px/1 Heros,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.days li:last-child{border-bottom:2px solid var(--ink)}
+.days small{flex:none;width:84px;font-size:14px;color:var(--mute)}
 .days b{font:700 clamp(22px,2.2vw,32px)/1 Heros,Arial,sans-serif;letter-spacing:-.04em}
 
-.ft{background:var(--ink);color:#8f877a;font:700 12px/1 Heros,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.ft{background:var(--ink);color:#8f877a;font-size:14px}
 .ft .w{display:flex;justify-content:space-between;align-items:center;gap:16px;height:72px}
 .ft a{text-decoration:none}
 
 @media (max-width:980px){
   .doors{grid-template-columns:repeat(2,1fr)}
-  .door b{display:none}
   .clips{grid-template-columns:repeat(2,1fr)}
-  .oc{grid-template-columns:1fr}
+  .fr,.oc{grid-template-columns:1fr}
+  .fr__img img{aspect-ratio:16/9;height:auto}
 }
 @media (max-width:820px){.sec{scroll-margin-top:56px}}
 @media (max-width:560px){
-  .sec__h{grid-template-columns:auto 1fr}
-  .sec__h .go{grid-column:1/-1;justify-self:start}
   .reels{grid-template-columns:repeat(2,1fr)}
   .rl b{font-size:15px}
-  .srch button{padding:0 18px}
-  .fr img{aspect-ratio:4/3;object-fit:cover;object-position:50% 50%}
+  .srch button{padding:0 16px}
+  .fr__img img{aspect-ratio:4/3}
 }
-@media (prefers-reduced-motion:reduce){.door,.door .bm,.go,.clip img{transition:none}}
+@media (prefers-reduced-motion:reduce){.door,.door img,.clip img{transition:none}}
 </style>
 </head>
 <body class="hm">
@@ -123,59 +127,74 @@
     <h1>History<br>of the Game</h1>
     <p>Shows, stories and runs with former NBA players.</p>
     <div class="doors">
-      <a class="door" href="#front-row" style="--g:var(--red)"><span class="mk"><img src="/hotg/img/marks/front-row-col.png" alt=""><img src="/hotg/img/marks/front-row-cream.png" alt=""></span><strong>Front Row</strong><b>01</b></a>
-      <a class="door" href="#reels" style="--g:var(--green)"><span class="mk"><img src="/hotg/img/marks/reels-col.png" alt=""><img src="/hotg/img/marks/reels-cream.png" alt=""></span><strong>Reels</strong><b>02</b></a>
-      <a class="door" href="#archive" style="--g:var(--blue)"><span class="mk"><img src="/hotg/img/marks/archive-col.png" alt=""><img src="/hotg/img/marks/archive-cream.png" alt=""></span><strong>Archive</strong><b>03</b></a>
-      <a class="door door--y" href="#on-court" style="--g:var(--yellow)"><span class="mk"><img src="/hotg/img/marks/on-court-col.png" alt=""><img src="/hotg/img/marks/on-court-cream.png" alt=""></span><strong>On Court</strong><b>04</b></a>
+      <a class="door" href="#front-row" style="--t:var(--t-red);--g:var(--red)"><img src="/hotg/img/marks/front-row-tint.png" alt=""><strong>Front Row</strong></a>
+      <a class="door" href="#reels" style="--t:var(--t-green);--g:var(--green)"><img src="/hotg/img/marks/reels-tint.png" alt=""><strong>Reels</strong></a>
+      <a class="door" href="#archive" style="--t:var(--t-blue);--g:var(--blue)"><img src="/hotg/img/marks/archive-tint.png" alt=""><strong>Archive</strong></a>
+      <a class="door" href="#on-court" style="--t:var(--t-yellow);--g:var(--yellow)"><img src="/hotg/img/marks/on-court-tint.png" alt=""><strong>On Court</strong></a>
     </div>
   </div></section>
 
-  <section class="sec" id="front-row" style="--g:var(--red)"><div class="w">
-    <div class="sec__h"><img class="bm" src="/hotg/img/marks/front-row-cream.png" alt=""><h2>Front Row</h2>
-      <a class="go" href="/hotg/shows/">Go to Front Row <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 8h11M9 3l5 5-5 5"/></svg></a>
-      <p>Sit at the table with the players from today's podcasts and send in a question for the show.</p></div>
-    <a class="fr" href="/hotg/shows/"><img src="/hotg/img/home/front-row.webp" width="1800" height="534" alt="Front Row: player figures at the HOTG table"></a>
+  <section class="sec" id="front-row" style="--t:var(--t-red);--g:var(--red)"><div class="w">
+    <div class="sec__h"><img src="/hotg/img/marks/front-row-tint.png" alt=""><h2><a href="/hotg/shows/">Front Row</a></h2>
+      <p>Sit at the table with the players from today's podcasts and send in a question for the show. <a href="/hotg/shows/">Go to Front Row →</a></p></div>
+    <div class="fr">
+      <a class="fr__img" href="/hotg/shows/"><img src="/hotg/img/home/front-row.webp" width="1800" height="534" alt="Front Row: player figures at the HOTG table"></a>
+      <form class="ask" id="ask" autocomplete="off">
+        <h3>Ask the panel</h3>
+        <p>Your question goes in the pile for the next episode.</p>
+        <textarea id="ask-q" maxlength="280" required placeholder="Send in a question for the show" aria-label="Your question"></textarea>
+        <button type="submit" id="ask-b">Submit</button>
+        <output id="ask-out" aria-live="polite"></output>
+      </form>
+    </div>
   </div></section>
 
-  <section class="sec" id="reels" style="--g:var(--green)"><div class="w">
-    <div class="sec__h"><img class="bm" src="/hotg/img/marks/reels-cream.png" alt=""><h2>Reels</h2>
-      <a class="go" href="/hotg/reels/">Watch Reels <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 8h11M9 3l5 5-5 5"/></svg></a>
-      <p>Stories from player podcasts, acted out by block figures in the player's own voice. New Reels every night.</p></div>
+  <section class="sec" id="reels" style="--t:var(--t-green);--g:var(--green)"><div class="w">
+    <div class="sec__h"><img src="/hotg/img/marks/reels-tint.png" alt=""><h2><a href="/hotg/reels/">Reels</a></h2>
+      <p>Stories from player podcasts, acted out by block figures in the player's own voice. New Reels every night. <a href="/hotg/reels/">Watch Reels →</a></p></div>
     <div class="reels" id="reel-grid"></div>
   </div></section>
 
-  <section class="sec" id="archive" style="--g:var(--blue)"><div class="w">
-    <div class="sec__h"><img class="bm" src="/hotg/img/marks/archive-cream.png" alt=""><h2>Archive</h2>
-      <a class="go" href="/hotg/archive/">Open the Archive <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 8h11M9 3l5 5-5 5"/></svg></a>
-      <p>644 clips from 45 player podcasts. Search by player, team or story.</p></div>
+  <section class="sec" id="archive" style="--t:var(--t-blue);--g:var(--blue)"><div class="w">
+    <div class="sec__h"><img src="/hotg/img/marks/archive-tint.png" alt=""><h2><a href="/hotg/archive/">Archive</a></h2>
+      <p>644 clips from 45 player podcasts. Search by player, team or story. <a href="/hotg/archive/">Open the Archive →</a></p></div>
     <form class="srch" action="/hotg/archive/" role="search"><input name="q" type="search" placeholder="Search players, teams, stories" aria-label="Search the archive"><button type="submit">Search</button></form>
     <div class="clips" id="clips"></div>
   </div></section>
 
-  <section class="sec sec--y" id="on-court" style="--g:var(--yellow)"><div class="w">
-    <div class="sec__h"><img class="bm" src="/hotg/img/marks/on-court-cream.png" alt=""><h2>On Court</h2>
-      <a class="go" href="/hotg/on-court/">See On Court <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 8h11M9 3l5 5-5 5"/></svg></a>
-      <p>HOTG 3-on-3 tournaments and hangouts with former NBA players. The first one is in Los Angeles. Dates to come.</p></div>
+  <section class="sec sec--y" id="on-court" style="--t:var(--t-yellow);--g:var(--yellow)"><div class="w">
+    <div class="sec__h"><img src="/hotg/img/marks/on-court-tint.png" alt=""><h2><a href="/hotg/on-court/">On Court</a></h2>
+      <p>HOTG 3-on-3 tournaments and hangouts with former NBA players. The first one is in Los Angeles. Dates to come. <a href="/hotg/on-court/">See On Court →</a></p></div>
     <div class="oc">
       <a class="oc__map" href="/hotg/on-court/"><img src="/hotg/on-court/court-map.svg" alt="Map of the court for a HOTG 3-on-3 weekend"></a>
-      <div>
-        <ul class="days">
-          <li><small>Friday</small><b>Tip-off</b></li>
-          <li><small>Saturday</small><b>Pool play</b></li>
-          <li><small>Sunday</small><b>Championship Sunday</b></li>
-        </ul>
-      </div>
+      <ul class="days">
+        <li><small>Friday</small><b>Tip-off</b></li>
+        <li><small>Saturday</small><b>Pool play</b></li>
+        <li><small>Sunday</small><b>Championship Sunday</b></li>
+      </ul>
     </div>
   </div></section>
 </main>
 
-<footer class="ft"><div class="w"><span>History of the Game</span><a href="#top" onclick="scrollTo({top:0,behavior:'smooth'});return false">Back to top</a></div></footer>
+<footer class="ft"><div class="w"><span>History of the Game</span><a href="#" onclick="scrollTo({top:0,behavior:'smooth'});return false">Back to top</a></div></footer>
 
 <script>
 (() => {
-
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const play = '<svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z"/></svg>';
+
+  // Ask the panel: same pile as the question box on Front Row (/api/frontrow, show "panel", episode "next")
+  const KEY = 'hotg:frontrow:v1';
+  const st = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch { return {} } })();
+  if (!st.uid) { st.uid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36); try { localStorage.setItem(KEY, JSON.stringify(st)) } catch {} }
+  const form = document.getElementById('ask'), out = document.getElementById('ask-out'), btn = document.getElementById('ask-b'), ta = document.getElementById('ask-q');
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); const q = ta.value.trim(); if (!q) return;
+    btn.disabled = true; out.textContent = 'Sending to the show…';
+    let r; try { const res = await fetch('/api/frontrow', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ uid: st.uid, action: 'submit', show: 'panel', ep: 'next', q }) }); r = await res.json() } catch { r = null }
+    if (r && r.ok) { ta.value = ''; out.innerHTML = `<b>Submitted for the next episode.</b> #${r.questions} in the pile. If they pick it, you'll hear it on the show.` }
+    else out.textContent = r && r.error === 'limit' ? 'That is your limit for this episode.' : 'Could not send, try again.';
+    btn.disabled = false;
+  });
 
   // Reels: newest first, poster now, the video plays on hover or when on screen (phones)
   Promise.all([fetch('/hotg/shows/reels/reels.json').then(r => r.json()), fetch('/hotg/shows/shows.json').then(r => r.json())]).then(([reels, shows]) => {
@@ -185,7 +204,7 @@
     g.innerHTML = reels.slice(0, 6).map(r => `<a class="rl" href="/hotg/reels/#${esc(r.id)}">
       <img src="/hotg/shows/reels/${esc(r.id)}.jpg" alt="" loading="lazy">
       <video muted loop playsinline preload="none" src="/hotg/shows/reels/${esc(r.id)}.mp4"></video>
-      <i>${play}</i><span><b>${esc(r.title)}</b><small>${esc(name[r.show] || '')}</small></span></a>`).join('');
+      <span><b>${esc(r.title)}</b><small>${esc(name[r.show] || '')}</small></span></a>`).join('');
     const on = (a, v) => { const vid = a.querySelector('video'); if (v) { vid.play().then(() => a.classList.add('on')).catch(() => {}); } else { a.classList.remove('on'); vid.pause(); } };
     g.querySelectorAll('.rl').forEach(a => { a.addEventListener('mouseenter', () => on(a, 1)); a.addEventListener('mouseleave', () => on(a, 0)); });
     if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
