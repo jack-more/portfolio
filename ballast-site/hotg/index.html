@@ -1,236 +1,212 @@
 <!doctype html>
-<html lang="en" data-era="2000s">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
 <title>History of the Game</title>
-<meta name="description" content="The game's living archive, told by the players who made it. Slide through the eras.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="era.css">
-<link rel="stylesheet" href="nav.css">
-<script>/* pick the era before first paint so there is no flash of the wrong decade */
-(()=>{const E=['70s','80s','90s','2000s','2010s','2020s'];let e=new URLSearchParams(location.search).get('era');try{e=e||localStorage.getItem('hotg:era')}catch{}if(E.includes(e))document.documentElement.dataset.era=e})();</script>
+<meta name="description" content="Front Row, Reels, Archive and On Court: shows, stories and runs with former NBA players.">
+<meta name="theme-color" content="#1A1716">
+<link rel="icon" href="/hotg/shows/img/bloom-red.png">
+<link rel="stylesheet" href="/hotg/hn.css?v=1">
+<style>
+.hm{--paper:#F2EBDD;--ink:#1A1716;--red:#B3202E;--green:#17963F;--blue:#2E3FB0;--yellow:#F2A51A;--ball:#B04B1C;--pad:clamp(16px,3vw,48px);
+  margin:0;background:var(--ink);color:var(--paper);font:400 16px/1.45 Heros,'Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.hm *{box-sizing:border-box}
+.hm a{color:inherit}
+.w{max-width:1780px;margin:0 auto;padding:0 var(--pad)}
+
+/* hero: the four blooms, one per section */
+.hero{padding:clamp(40px,7vw,110px) 0 clamp(36px,5vw,72px)}
+.hero h1{margin:0;font:700 clamp(58px,11.5vw,200px)/.8 Heros,Arial,sans-serif;letter-spacing:-.06em}
+.hero p{margin:clamp(18px,2vw,28px) 0 0;max-width:620px;font-size:clamp(17px,1.5vw,22px);line-height:1.4;color:#cfc6b8}
+.doors{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.2vw,18px);margin-top:clamp(36px,5vw,72px)}
+.door{--g:var(--red);position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1/1.08;padding:clamp(14px,1.6vw,24px);border-radius:clamp(16px,1.6vw,26px);background:var(--g);color:var(--paper);text-decoration:none;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.door--y{color:var(--ink)}
+.door b{font:700 clamp(12px,1vw,14px)/1 Heros,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.door strong{position:relative;z-index:1;font:700 clamp(26px,3.3vw,58px)/.9 Heros,Arial,sans-serif;letter-spacing:-.05em}
+.door .bm{position:absolute;right:-14%;top:-10%;width:78%;aspect-ratio:1;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.door .bm svg{width:100%;height:100%;display:block}
+.door:hover{transform:translateY(-4px)} .door:hover .bm{transform:rotate(-22deg)}
+.door:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+
+/* sections: each on its own colour, its bloom turns cream */
+.sec{--g:var(--red);background:var(--g);color:var(--paper);padding:clamp(48px,7vw,112px) 0;scroll-margin-top:68px}
+.sec--y{color:var(--ink)}
+.sec__h{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(14px,2vw,28px);align-items:end;margin-bottom:clamp(24px,3.4vw,48px)}
+.sec__h .bm{width:clamp(64px,7vw,112px);aspect-ratio:1}
+.sec__h .bm svg{width:100%;height:100%;display:block}
+.sec__h h2{margin:0;font:700 clamp(48px,8vw,136px)/.8 Heros,Arial,sans-serif;letter-spacing:-.06em}
+.sec__h p{grid-column:1/-1;margin:0;max-width:640px;font-size:clamp(17px,1.45vw,21px);line-height:1.4;opacity:.88}
+.go{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:99px;background:var(--paper);color:var(--g)!important;text-decoration:none;font:700 15px/1 Heros,Arial,sans-serif;letter-spacing:-.01em;white-space:nowrap;transition:transform .2s}
+.sec--y .go{background:var(--ink);color:var(--yellow)!important}
+.go:hover{transform:translateX(3px)}
+.go svg{width:16px;height:16px}
+
+/* Front Row */
+.fr{display:block;border-radius:clamp(16px,1.8vw,28px);overflow:hidden;background:#e9e3d8;box-shadow:0 0 0 clamp(6px,.7vw,10px) rgba(0,0,0,.14)}
+.fr img{display:block;width:100%;height:auto}
+
+/* Reels */
+.reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:clamp(10px,1.4vw,20px)}
+.rl{position:relative;display:block;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#0d5d28;text-decoration:none;color:var(--paper)}
+.rl img,.rl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rl video{opacity:0;transition:opacity .3s}
+.rl.on video{opacity:1}
+.rl::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(10,9,8,.86))}
+.rl span{position:absolute;left:14px;right:14px;bottom:14px;z-index:1}
+.rl b{display:block;font:700 17px/1.15 Heros,Arial,sans-serif;letter-spacing:-.02em}
+.rl small{display:block;margin-top:6px;font:700 11px/1 Heros,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.rl i{position:absolute;top:12px;left:12px;z-index:1;width:40px;height:40px;border-radius:50%;background:rgba(242,235,221,.92);display:grid;place-items:center}
+.rl i svg{width:14px;height:14px;margin-left:2px;fill:var(--green)}
+
+/* Archive */
+.srch{display:flex;gap:10px;max-width:760px;margin-bottom:clamp(20px,2.4vw,32px)}
+.srch input{flex:1;min-width:0;height:56px;padding:0 22px;border:0;border-radius:99px;background:var(--paper);color:var(--ink);font:400 17px/1 Heros,Arial,sans-serif}
+.srch input::placeholder{color:#7d766b}
+.srch input:focus{outline:3px solid var(--yellow);outline-offset:2px}
+.srch button{height:56px;padding:0 26px;border:0;border-radius:99px;background:var(--ink);color:var(--paper);font:700 15px/1 Heros,Arial,sans-serif;cursor:pointer}
+.clips{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,20px)}
+.clip{display:block;text-decoration:none;color:var(--paper)}
+.clip div{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#24308a}
+.clip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.clip:hover img{transform:scale(1.04)}
+.clip b{display:block;margin-top:10px;font:700 15px/1.25 Heros,Arial,sans-serif;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.clip small{display:block;margin-top:5px;font:700 11px/1.2 Heros,Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;opacity:.7}
+
+/* On Court */
+.oc{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);gap:clamp(16px,3vw,48px);align-items:center}
+.oc__map{background:var(--paper);border-radius:clamp(16px,1.8vw,28px);padding:clamp(10px,1.6vw,24px)}
+.oc__map img{display:block;width:100%;height:auto}
+.days{display:grid;gap:10px;margin:0 0 24px;padding:0;list-style:none}
+.days li{display:flex;align-items:baseline;gap:14px;padding:16px 0;border-top:2px solid var(--ink)}
+.days small{flex:none;width:84px;font:700 12px/1 Heros,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.days b{font:700 clamp(22px,2.2vw,32px)/1 Heros,Arial,sans-serif;letter-spacing:-.04em}
+
+.ft{background:var(--ink);color:#8f877a;font:700 12px/1 Heros,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.ft .w{display:flex;justify-content:space-between;align-items:center;gap:16px;height:72px}
+.ft a{text-decoration:none}
+
+@media (max-width:980px){
+  .doors{grid-template-columns:repeat(2,1fr)}
+  .clips{grid-template-columns:repeat(2,1fr)}
+  .oc{grid-template-columns:1fr}
+}
+@media (max-width:820px){.sec{scroll-margin-top:56px}}
+@media (max-width:560px){
+  .sec__h{grid-template-columns:auto 1fr}
+  .sec__h .go{grid-column:1/-1;justify-self:start}
+  .reels{grid-template-columns:repeat(2,1fr)}
+  .rl b{font-size:15px}
+  .srch button{padding:0 18px}
+  .fr img{aspect-ratio:4/3;object-fit:cover;object-position:50% 50%}
+}
+@media (prefers-reduced-motion:reduce){.door,.door .bm,.go,.clip img{transition:none}}
+</style>
 </head>
-<body>
-<a class="skip" href="#path">Skip to the menu</a>
-<!-- 90s masthead print wear (SLAM #1's distressed red letters) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="distress"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.4" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
-
-<!-- ERA SLIDER: the whole site re-skins; the content never changes -->
-<div class="era" id="erabar">
-  <span class="era__k">Era</span>
-  <div class="era__track">
-    <input class="era__range" id="era" type="range" min="0" max="5" step="1" value="3" aria-label="Era" aria-valuetext="2000s">
-    <div class="era__ticks" aria-hidden="true"><button type="button" data-i="0">70s</button><button type="button" data-i="1">80s</button><button type="button" data-i="2">90s</button><button type="button" data-i="3">00s</button><button type="button" data-i="4">10s</button><button type="button" data-i="5">20s</button></div>
+<body class="hm">
+<header class="hn">
+  <div class="hn__in">
+    <a class="hn__logo" href="/hotg/" aria-label="HOTG home" aria-current="page"><img class="hn__bm" src="/hotg/shows/img/bloom-red.png" alt=""><img class="hn__wm" src="/hotg-app/mock2/wordmark.svg" alt="HOTG"></a>
+    <nav class="hn__nav" aria-label="HOTG">
+      <a href="/hotg/shows/" style="--c:#B3202E"><img src="/hotg/shows/img/bloom-red.png" alt="">Front Row</a>
+      <a href="/hotg/reels/" style="--c:#17963F"><img src="/hotg/shows/img/bloom-green.png" alt="">Reels</a>
+      <a href="/hotg/archive/" style="--c:#2E3FB0"><img src="/hotg/shows/img/bloom-blue.png" alt="">Archive</a>
+      <a href="/hotg/on-court/" style="--c:#F2A51A"><img src="/hotg/shows/img/bloom-yellow.png" alt="">On Court</a>
+    </nav>
   </div>
-</div>
-
-<header class="nav">
-  <a class="nav__logo" href="#top" aria-label="HOTG home"><b>HOTG</b><span>History of the Game</span></a>
-  <nav class="nav__l" aria-label="Sections"><a href="#path">Paths</a><a href="#play">Play</a><a href="#archive">Archive</a><a href="#locker">Lockers</a><a href="#oldhead">Old Head</a><a href="#drops">Drops</a></nav>
-  <a class="nav__menu" href="#path" aria-label="Menu: choose your path and where to go"><span>Menu</span></a>
-  <a class="btn btn--sm nav__join" href="#join">Join</a>
 </header>
 
 <main>
-<!-- COVER -->
-<section class="hero" id="top" aria-label="History of the Game">
-  <p class="hero__strap"><span class="deco deco--00s">Press start · </span>The history issue</p>
-  <h1 class="hero__mast"><span class="hero__hotg">HOTG</span><span class="hero__full">History of the Game</span></h1>
-  <p class="hero__issue"><span data-date></span> · Issue <span data-no></span></p>
-  <p class="hero__tag">Players. Stories. Culture. Forever.</p>
-  <p class="hero__mode" aria-hidden="true"><b data-mode>Choose your path</b><span data-tagline>Three ways in. Your rating grows as you go.</span></p>
-  <figure class="hero__star">
-    <img src="img/baron-cut.webp" width="717" height="837" alt="Baron Davis in a Golden State Warriors No. 5 jersey, hands on hips, smiling" fetchpriority="high">
-    <figcaption><b>Baron Davis</b><span>2× All-Star · 1999 to 2012</span></figcaption>
-  </figure>
-  <ol class="hero__lines">
-    <li><a href="#play"><i class="hero__ico" aria-hidden="true"></i><b>Ball Knowledge <span data-no></span></b><span>Name today's player in six clues</span></a></li>
-    <li><a href="#matchup"><i class="hero__ico" aria-hidden="true"></i><b data-mu-title>Baron Davis vs. Steve Francis</b><span>Who had the better career?</span></a></li>
-    <li><a href="#archive"><i class="hero__ico" aria-hidden="true"></i><b>89 Feet</b><span>Credited as the longest shot in NBA history</span></a></li>
-    <li><a href="#locker"><i class="hero__ico" aria-hidden="true"></i><b>Every player gets a locker</b><span>Baron's is open</span></a></li>
-  </ol>
-  <a class="btn hero__cta" href="#path">Choose your path</a>
-  <span class="deco deco--80s fleer" aria-hidden="true">HOTG<small>Premier</small></span>
-  <p class="deco deco--00s prompts" aria-hidden="true"><span><i>A</i> Select</span><span><i>B</i> Back</span></p>
-  <span class="deco deco--90s barcode" aria-hidden="true"><span>Premier issue</span></span>
-  <span class="deco deco--10s mono" aria-hidden="true"><b>H</b><b>O</b><b>T</b><b>G</b></span>
-  <span class="deco deco--20s corner corner--l" aria-hidden="true">Baron</span><span class="deco deco--20s corner corner--r" aria-hidden="true">Davis</span>
-</section>
-
-<!-- CAREER MENU -->
-<section class="sec paths" id="path" aria-labelledby="path-h">
-  <header class="sec__head"><h2 id="path-h">Choose your path</h2><p>Three ways in. Your rating grows as you go.</p></header>
-  <div class="obj" id="obj"></div>
-  <div class="menu">
-    <div class="menu__list" role="tablist" aria-label="Paths">
-      <button class="menu__item" role="tab" id="t-fan" aria-controls="p-path" aria-selected="true" data-path="fan"><i>01</i><b>Fan</b><span>Play, vote, collect</span></button>
-      <button class="menu__item" role="tab" id="t-hooper" aria-controls="p-path" aria-selected="false" data-path="hooper"><i>02</i><b>Hooper</b><span>For retired players</span></button>
-      <button class="menu__item" role="tab" id="t-editor" aria-controls="p-path" aria-selected="false" data-path="editor"><i>03</i><b>Editor</b><span>Cut the moments</span></button>
+  <section class="hero"><div class="w">
+    <h1>History<br>of the Game</h1>
+    <p>Shows, stories and runs with former NBA players.</p>
+    <div class="doors">
+      <a class="door" href="#front-row" style="--g:var(--red)"><span class="bm" data-g="#B3202E"></span><b>01</b><strong>Front Row</strong></a>
+      <a class="door" href="#reels" style="--g:var(--green)"><span class="bm" data-g="#17963F"></span><b>02</b><strong>Reels</strong></a>
+      <a class="door" href="#archive" style="--g:var(--blue)"><span class="bm" data-g="#2E3FB0"></span><b>03</b><strong>Archive</strong></a>
+      <a class="door door--y" href="#on-court" style="--g:var(--yellow)"><span class="bm" data-g="#F2A51A"></span><b>04</b><strong>On Court</strong></a>
     </div>
-    <div class="menu__panel" id="p-path" role="tabpanel" aria-live="polite"></div>
-  </div>
-</section>
+  </div></section>
 
-<!-- TODAY -->
-<section class="sec today" id="play" aria-labelledby="play-h">
-  <header class="sec__head"><h2 id="play-h">Today</h2><p>A new game every day. Retired players only.</p></header>
-  <div class="today__grid">
-    <div class="bk" id="bk">
-      <p class="lab"><span class="acc" data-no>No. 001</span> · <span data-date></span></p>
-      <h3 class="bk__t">Ball Knowledge</h3>
-      <p class="bk__how">Guess the player. Every miss opens the next clue.</p>
-      <ol class="clues" id="clues"></ol>
-      <form class="guess" id="guess" autocomplete="off">
-        <label class="sr" for="gin">Your guess</label>
-        <div class="guess__f"><input id="gin" type="text" placeholder="Type a player" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list"><button class="btn" type="submit">Guess</button></div>
-        <ul class="sug" id="sug" role="listbox" hidden></ul>
-        <p class="guess__left" id="left"></p>
-      </form>
-      <ul class="misses" id="misses" aria-live="polite"></ul>
-      <div class="done" id="done" hidden aria-live="polite"></div>
-    </div>
-    <div class="mu" id="matchup">
-      <div class="mu__box">
-        <span class="deco deco--80s cbs" aria-hidden="true">HOTG<small>SPORTS</small></span>
-        <p class="lab"><span class="acc">Matchup</span> · <span data-date></span></p>
-        <h3 class="mu__q">Who had the better career?</h3>
-        <div class="mu__pick" id="mupick"></div>
-        <div class="tape" id="tape" hidden></div>
-        <p class="fine">Career averages per game.</p>
+  <section class="sec" id="front-row" style="--g:var(--red)"><div class="w">
+    <div class="sec__h"><span class="bm" data-g="#B3202E"></span><h2>Front Row</h2>
+      <a class="go" href="/hotg/shows/">Go to Front Row <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 8h11M9 3l5 5-5 5"/></svg></a>
+      <p>Sit at the table with the players from today's podcasts and send in a question for the show.</p></div>
+    <a class="fr" href="/hotg/shows/"><img src="/hotg/img/home/front-row.webp" width="1800" height="534" alt="Front Row: player figures at the HOTG table"></a>
+  </div></section>
+
+  <section class="sec" id="reels" style="--g:var(--green)"><div class="w">
+    <div class="sec__h"><span class="bm" data-g="#17963F"></span><h2>Reels</h2>
+      <a class="go" href="/hotg/reels/">Watch Reels <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 8h11M9 3l5 5-5 5"/></svg></a>
+      <p>Stories from player podcasts, acted out by block figures in the player's own voice. New Reels every night.</p></div>
+    <div class="reels" id="reel-grid"></div>
+  </div></section>
+
+  <section class="sec" id="archive" style="--g:var(--blue)"><div class="w">
+    <div class="sec__h"><span class="bm" data-g="#2E3FB0"></span><h2>Archive</h2>
+      <a class="go" href="/hotg/archive/">Open the Archive <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 8h11M9 3l5 5-5 5"/></svg></a>
+      <p>644 clips from 45 player podcasts. Search by player, team or story.</p></div>
+    <form class="srch" action="/hotg/archive/" role="search"><input name="q" type="search" placeholder="Search players, teams, stories" aria-label="Search the archive"><button type="submit">Search</button></form>
+    <div class="clips" id="clips"></div>
+  </div></section>
+
+  <section class="sec sec--y" id="on-court" style="--g:var(--yellow)"><div class="w">
+    <div class="sec__h"><span class="bm" data-g="#F2A51A"></span><h2>On Court</h2>
+      <a class="go" href="/hotg/on-court/">See On Court <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 8h11M9 3l5 5-5 5"/></svg></a>
+      <p>HOTG 3-on-3 tournaments and hangouts with former NBA players. The first one is in Los Angeles. Dates to come.</p></div>
+    <div class="oc">
+      <a class="oc__map" href="/hotg/on-court/"><img src="/hotg/on-court/court-map.svg" alt="Map of the court for a HOTG 3-on-3 weekend"></a>
+      <div>
+        <ul class="days">
+          <li><small>Friday</small><b>Tip-off</b></li>
+          <li><small>Saturday</small><b>Pool play</b></li>
+          <li><small>Sunday</small><b>Championship Sunday</b></li>
+        </ul>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ARCHIVE -->
-<section class="sec archive" id="archive" aria-labelledby="arc-h">
-  <header class="sec__head"><h2 id="arc-h">The archive</h2><p>Every moment gets a number. These are Baron's.</p></header>
-  <div class="moments" id="moments"></div>
-  <div class="sub">
-    <header class="sub__head"><h3>From the editors</h3><p>Every edit is credited to the channel that cut it.</p></header>
-    <div class="cuts" id="edits"></div>
-  </div>
-</section>
-
-<!-- LOCKERS -->
-<section class="sec locker" id="locker" aria-labelledby="lk-h">
-  <header class="sec__head"><h2 id="lk-h">Lockers</h2><p>Every player gets one: his moments, his story, his drops.</p></header>
-  <div class="locker__grid">
-    <button class="card" type="button" id="opencard" aria-haspopup="dialog">
-      <span class="card__win"><img src="img/baron-cut.webp" width="717" height="837" alt="" loading="lazy"><span class="card__team" aria-hidden="true">Warriors</span></span>
-      <span class="card__name"><b>Baron Davis</b><span>Warriors · Point guard</span></span>
-      <span class="deco deco--80s fleer fleer--sm" aria-hidden="true">HOTG<small>Premier</small></span>
-    </button>
-    <div class="file">
-      <p class="lab"><span class="acc">Locker open</span> · Point guard · 1999 to 2012</p>
-      <h3 class="file__n">Baron Davis</h3>
-      <dl class="file__line" id="lk-line"></dl>
-      <p class="file__road" id="lk-roadline"></p>
-      <ul class="file__hon" id="lk-hon"></ul>
-      <button class="btn" type="button" id="openlocker" aria-haspopup="dialog">Open his locker</button>
-    </div>
-    <div class="invite">
-      <img src="img/invite-baron.webp" width="1000" height="1250" alt="A typed invitation letter on a painted blue basketball court, addressed to Baron Davis, ending: Your locker is open." loading="lazy">
-      <h3>Played in the league?</h3>
-      <p>Your locker is open. Every player gets a letter like this one.</p>
-      <a class="btn btn--line" href="#join" data-role="Player">Request your invite</a>
-    </div>
-  </div>
-  <div class="vote">
-    <header class="sub__head"><h3>Who should we invite next?</h3><p>One vote a day.</p></header>
-    <ul class="vote__list" id="vote"></ul>
-  </div>
-</section>
-
-<!-- OLD HEAD: answers only from what HOTG has on file -->
-<section class="sec oldhead" id="oldhead" aria-labelledby="oh-h">
-  <header class="sec__head"><h2 id="oh-h">Ask the Old Head</h2><p>He only answers from the archive, and he shows his source.</p></header>
-  <div class="oh">
-    <form class="oh__f" id="ohf" autocomplete="off">
-      <label class="sr" for="ohq">Your question</label>
-      <input id="ohq" type="text" placeholder="Ask about Baron's career, a moment, a matchup">
-      <button class="btn" type="submit">Ask</button>
-    </form>
-    <div class="oh__try" id="ohtry"></div>
-    <div class="oh__out" id="ohout" aria-live="polite"></div>
-  </div>
-</section>
-
-<!-- DROPS -->
-<section class="sec drops" id="drops" aria-labelledby="dr-h">
-  <header class="sec__head"><h2 id="dr-h">Drops</h2><p>Numbered. Never restocked.</p></header>
-  <div class="drops__grid">
-    <div class="drop">
-      <div class="drop__stage"><img id="inkball" src="img/ball-black.webp" width="1100" height="1100" alt="The Official Archive Ball, black ink" loading="lazy"></div>
-      <div class="drop__body">
-        <p class="lab"><span class="acc">Edition 001</span> · <span id="inkname">Black ink</span></p>
-        <h3>Official Archive Ball</h3>
-        <p>One stamp, five inks. Every ball is numbered.</p>
-        <div class="inks" role="radiogroup" aria-label="Choose your ink" id="inks"></div>
-        <a class="btn" href="#join" data-role="Fan">Join the drop</a>
-        <p class="fine">Price on release.</p>
-      </div>
-    </div>
-    <div class="drop drop--written">
-      <img src="img/ball-written-comp.webp" width="1000" height="1250" alt="Concept: a basketball with Baron Davis's road written on it in marker" loading="lazy">
-      <div class="drop__body">
-        <p class="lab"><span class="acc">One of one</span> · Player drop</p>
-        <h3>The player's ball</h3>
-        <p>The player writes his road on a game ball, in his own hand. One ball, one buyer.</p>
-        <p class="fine">Shown as a concept. The real one is written by Baron.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- JOIN -->
-<section class="join" id="join" aria-labelledby="join-h">
-  <h2 id="join-h">Join HOTG</h2>
-  <p class="join__lede">One game a day. New moments. First look at every drop.</p>
-  <div class="deco deco--20s daily" id="daily" aria-hidden="true"></div>
-  <form class="join__f" id="joinf">
-    <fieldset class="roles"><legend class="sr">I'm a</legend>
-      <label><input type="radio" name="role" value="Fan" checked><span>Fan</span></label>
-      <label><input type="radio" name="role" value="Player"><span>Hooper</span></label>
-      <label><input type="radio" name="role" value="Editor"><span>Editor</span></label>
-    </fieldset>
-    <div class="join__row"><label class="sr" for="jin">Email or phone</label><input id="jin" name="contact" type="text" inputmode="email" placeholder="Email or phone" required><button class="btn" type="submit">Join</button></div>
-    <p class="join__ok" id="joinok" hidden aria-live="polite"></p>
-  </form>
-</section>
+  </div></section>
 </main>
 
-<footer class="foot">
-  <p class="foot__huge" aria-hidden="true">HOTG</p>
-  <div class="foot__row">
-    <p>History of the Game<br><span class="mute">Players. Stories. Culture. Forever.</span></p>
-    <p class="mute">© 2026 History of the Game</p>
-  </div>
-</footer>
+<footer class="ft"><div class="w"><span>History of the Game</span><a href="#top" onclick="scrollTo({top:0,behavior:'smooth'});return false">Back to top</a></div></footer>
 
-<dialog class="player" id="player" aria-label="Video">
-  <div class="player__frame"><iframe id="pframe" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-  <div class="player__bar"><p id="pcap"></p><button class="btn btn--sm" id="pclose" type="button">Close</button></div>
-</dialog>
+<script>window.BLOOM_BASE='/hotg-app/lib/x/'</script>
+<script src="/hotg-app/lib/x/bloom.js"></script>
+<script>
+(() => {
+  // blooms: cream on their own colour (brand rule); seams take the ground colour
+  window.bloomReady && window.bloomReady.then(() => document.querySelectorAll('.bm[data-g]').forEach(e => {
+    e.innerHTML = window.bloom({ petals: Array(8).fill('#F2EBDD'), ball: '#B04B1C', bg: e.dataset.g });
+  }));
 
-<dialog class="screen" id="lockscreen" aria-label="Baron Davis's locker">
-  <div class="screen__in">
-    <div class="screen__top"><p class="lab"><span class="acc">Locker</span> · Baron Davis</p><button class="btn btn--sm" type="button" id="lkclose">Back</button></div>
-    <h3 class="screen__n">Baron Davis</h3>
-    <dl class="file__line" id="lk-line2"></dl>
-    <div class="screen__cols">
-      <div><h4>The road</h4><ol class="road" id="lk-road"></ol></div>
-      <div><h4>Honours</h4><ul class="file__hon" id="lk-hon2"></ul><h4>Facts</h4><dl class="facts" id="lk-facts"></dl></div>
-    </div>
-    <p class="fine">Sources: Wikipedia and Basketball-Reference, fetched 27 Oct 2026.</p>
-  </div>
-</dialog>
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const play = '<svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z"/></svg>';
 
-<script src="data.js"></script>
-<script src="era.js"></script>
-<script src="nav.js"></script>
-<script src="play.js"></script>
+  // Reels: newest first, poster now, the video plays on hover or when on screen (phones)
+  Promise.all([fetch('/hotg/shows/reels/reels.json').then(r => r.json()), fetch('/hotg/shows/shows.json').then(r => r.json())]).then(([reels, shows]) => {
+    const name = Object.fromEntries(shows.map(s => [s.id, s.name]));
+    reels.sort((a, b) => b.date.localeCompare(a.date));
+    const g = document.getElementById('reel-grid');
+    g.innerHTML = reels.slice(0, 6).map(r => `<a class="rl" href="/hotg/reels/#${esc(r.id)}">
+      <img src="/hotg/shows/reels/${esc(r.id)}.jpg" alt="" loading="lazy">
+      <video muted loop playsinline preload="none" src="/hotg/shows/reels/${esc(r.id)}.mp4"></video>
+      <i>${play}</i><span><b>${esc(r.title)}</b><small>${esc(name[r.show] || '')}</small></span></a>`).join('');
+    const on = (a, v) => { const vid = a.querySelector('video'); if (v) { vid.play().then(() => a.classList.add('on')).catch(() => {}); } else { a.classList.remove('on'); vid.pause(); } };
+    g.querySelectorAll('.rl').forEach(a => { a.addEventListener('mouseenter', () => on(a, 1)); a.addEventListener('mouseleave', () => on(a, 0)); });
+    if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => on(e.target, e.intersectionRatio > .7)), { threshold: [0, .7] });
+      g.querySelectorAll('.rl').forEach(a => io.observe(a));
+    }
+  }).catch(() => {});
+
+  // Archive: eight player stories from the clip library
+  const PICK = ['Kkl-77T7HfQ', 'BKtAU_ogFgg', 'UdBHiCYe-Kg', 'qO3q61GZ1Gw', '57he70JTav8', 'O9XBLB-tLmE', '4AM2PO8JHF8', 'PRRpEI-szy8'];
+  Promise.all([fetch('/hotg/shows/moments.json').then(r => r.json()), fetch('/hotg/shows/shows.json').then(r => r.json())]).then(([m, shows]) => {
+    const name = Object.fromEntries(shows.map(s => [s.id, s.name])), by = {};
+    for (const [sid, list] of Object.entries(m)) for (const c of list) by[c.id] ||= { ...c, show: name[sid] || '' };
+    document.getElementById('clips').innerHTML = PICK.filter(id => by[id]).map(id => { const c = by[id];
+      return `<a class="clip" href="/hotg/archive/?q=${encodeURIComponent(c.title)}"><div><img src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="" loading="lazy"></div><b>${esc(c.title)}</b><small>${esc(c.show)}</small></a>`; }).join('');
+  }).catch(() => {});
+})();
+</script>
 </body>
 </html>
