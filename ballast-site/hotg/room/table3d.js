@@ -29,15 +29,39 @@ const bodiesReady = fetch(new URL('m/bodies.json', import.meta.url)).then(r => r
   for (const [k, b] of Object.entries(j)) BODY[k] ||= { H: b.height, neck: b.neck, nx: b.neck_x, nz: b.neck_z } }).catch(() => {});
 // every head we have (img/h25/heads.json), so any player can sit at the table
 const HEAD = { ...HEAD0 };
-const headsReady = fetch(new URL('img/h25/heads.json', import.meta.url)).then(r => r.json()).then(j => {
-  for (const [k, m] of Object.entries(j)) HEAD[k] ||= { a: m.w / m.h, n: m.neck, fw: m.fw } }).catch(() => {});
+const headsReady = fetch(new URL('img/h25/heads.json?v=6', import.meta.url)).then(r => r.json()).then(j => {
+  for (const [k, m] of Object.entries(j)) HEAD[k] = { a: m.w / m.h, n: m.neck, fw: m.fw, f: m.face } }).catch(() => {});
 const NECK_H = .46;      // floor to neck, world units
-const FACE_W = .178;    // width of a face, world units (heads come out about 1.5x the shoulders, like a bobblehead)
+const FACE_W = .056;     // width of a face, world units (real proportions: about 1/12 of standing height)
 const SEAT_R = .2;     // how far behind the table edge a player stands
 const SEATS = 6;
 const HOP = .36;        // seconds per hop
-const BASE_H = .028;    // the round lacquered base every bobblehead stands on
-const NECK_R = .027;    // the neck the head bobbles on
+const BASE_H = 0;       // players stand straight on the floor (no bobblehead base)
+const NECK_R = .014;    // the neck
+
+/* the bodies were generated standing on a round base: cut it off so the players stand on the floor.
+   Returns the height of the base top in model units (the model's feet). */
+function cutBase(scene, wide = .9) {
+  scene.updateMatrixWorld(true);
+  const v = new THREE.Vector3(), meshes = [];
+  let y1 = -Infinity;
+  scene.traverse(o => { if (o.isMesh) meshes.push(o) });
+  const Y = meshes.map(o => { const p = o.geometry.attributes.position, y = new Float32Array(p.count), r = new Float32Array(p.count);
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); y[i] = v.y; r[i] = Math.hypot(v.x, v.z); if (v.y > y1) y1 = v.y }
+    return [y, r] });
+  // the base is the widest thing near the floor: its top is the highest slice in the bottom quarter that is still that wide
+  const N = 75, step = y1 * .25 / N, rad = new Float32Array(N), cnt = new Uint32Array(N);
+  for (const [y, r] of Y) for (let i = 0; i < y.length; i++) { const b = Math.floor(y[i] / step); if (b >= 0 && b < N) { cnt[b]++; rad[b] = Math.max(rad[b], r[i]) } }
+  let top = 0;
+  for (let b = 1; b < N; b++) if (cnt[b] > 3 && rad[b] >= rad[0] * wide) top = (b + 1) * step + y1 * .004;
+  if (!top) return 0;
+  meshes.forEach((o, m) => {
+    const y = Y[m][0], g = o.geometry, idx = g.index ? g.index.array : Uint32Array.from({ length: y.length }, (_, i) => i), keep = [];
+    for (let i = 0; i < idx.length; i += 3) if (Math.max(y[idx[i]], y[idx[i + 1]], y[idx[i + 2]]) >= top) keep.push(idx[i], idx[i + 1], idx[i + 2]);
+    g.setIndex(keep);
+  });
+  return top;
+}
 
 export async function createTable(stage, { players, lineup, bench = [], seats, onPick, onHover, phone }) {
   const PLATE = phone ? HIGH : LOW, CAM = PLATE.cam;
@@ -148,11 +172,13 @@ export async function createTable(stage, { players, lineup, bench = [], seats, o
   const baseMat = new THREE.MeshPhysicalMaterial({ color: 0x0d0b0a, roughness: .28, clearcoat: 1, clearcoatRoughness: .18, envMapIntensity: .9 });
   const rimGeo = new THREE.TorusGeometry(.1235, .0035, 8, 64); rimGeo.rotateX(Math.PI / 2); rimGeo.translate(0, BASE_H * .82, 0);
   const rimMat = new THREE.MeshStandardMaterial({ color: 0xb08a4e, metalness: 1, roughness: .32, envMapIntensity: 1.2 });
-  const neckGeo = new THREE.CylinderGeometry(NECK_R * .9, NECK_R, .07, 24); neckGeo.translate(0, .035, 0);
-  const skinOf = (img, nx, ny) => { try {
+  const neckGeo = new THREE.CylinderGeometry(NECK_R * .9, NECK_R, .045, 24); neckGeo.translate(0, .0225, 0);
+  const skinOf = (img, nx, ny, f) => { try {
       const c = document.createElement('canvas'), w = c.width = 64, h = c.height = Math.round(64 * img.height / img.width), g = c.getContext('2d', { willReadFrequently: true });
       g.drawImage(img, 0, 0, w, h); let r = 0, gg = 0, b = 0, n = 0;
-      for (let y = Math.round(h * (ny - .16)); y < Math.round(h * (ny - .1)); y++) for (let x = Math.round(w * (nx - .08)); x < Math.round(w * (nx + .08)); x++) {
+      // the cheeks, under the eyes (a beard or a shadow under the chin would make the neck too dark)
+      const y0 = f ? f[1] + .03 : ny - .16, y1 = f ? f[1] + .08 : ny - .1, xs = f ? [[f[0] - .24, f[0] - .14], [f[0] + .14, f[0] + .24]] : [[nx - .08, nx + .08]];
+      for (const [x0, x1] of xs) for (let y = Math.round(h * y0); y < Math.round(h * y1); y++) for (let x = Math.round(w * x0); x < Math.round(w * x1); x++) {
         const d = g.getImageData(x, y, 1, 1).data; if (d[3] > 200) { r += d[0]; gg += d[1]; b += d[2]; n++ } }
       return n ? new THREE.Color(`rgb(${r / n | 0},${gg / n | 0},${b / n | 0})`) : new THREE.Color(0x6b4a36);
     } catch { return new THREE.Color(0x6b4a36) } };
@@ -195,26 +221,26 @@ export async function createTable(stage, { players, lineup, bench = [], seats, o
   const F = new Map();
   await Promise.all([headsReady, bodiesReady]);
   // one load per body model; players who share a body get their own copy of it
-  const glbs = {}, glb = b => glbs[b] ||= gl.loadAsync(DIR + `m/${b}.glb?v=2`);
+  const glbs = {}, glb = b => glbs[b] ||= gl.loadAsync(DIR + `m/${b}.glb?v=2`).then(g => (g.baseTop = cutBase(g.scene, b === 'quentin-richardson' ? .75 : .9), g));
   const ldr = await Promise.all(players.map(async p => {
-    const [g0, map, dmap] = await Promise.all([glb(p.body), tl.loadAsync(DIR + `img/h25/${p.head}.webp?v=2`), tl.loadAsync(DIR + `img/h25/${p.head}-d.png?v=2`)]);
-    const g = { scene: g0.scene.clone(true) };
+    const [g0, map, dmap] = await Promise.all([glb(p.body), tl.loadAsync(DIR + `img/h25/${p.head}.webp?v=6`), tl.loadAsync(DIR + `img/h25/${p.head}-d.png?v=6`)]);
+    const g = { scene: g0.scene.clone(true), top: g0.baseTop };
     g.scene.traverse(o => { if (o.isMesh) o.material = o.material.clone() });
     return [p, g, map, dmap];
   }));
   for (const [p, g, map, dmap] of ldr) {
     const B = BODY[p.body], Hd = HEAD[p.head];
-    const s = NECK_H / (B.H * B.neck);
+    const s = NECK_H / (B.H * B.neck - g.top);
     const fig = new THREE.Group(), body = g.scene;
-    body.scale.setScalar(s); body.position.set(-B.nx * s, BASE_H, -B.nz * s);
+    body.scale.setScalar(s); body.position.set(-B.nx * s, BASE_H - g.top * s, -B.nz * s);
     body.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.material.envMapIntensity = .5; o.material.roughness = Math.max(.42, o.material.roughness ?? .5) } });
     fig.add(body);
     const base = new THREE.Mesh(baseGeo, baseMat), rimg = new THREE.Mesh(rimGeo, rimMat);
-    base.castShadow = base.receiveShadow = true; fig.add(base, rimg);
-    const skin = skinOf(map.image, Hd.n[0], Hd.n[1]);
+    base.castShadow = base.receiveShadow = true;
+    const skin = skinOf(map.image, Hd.n[0], Hd.n[1], Hd.f);
     skin.convertSRGBToLinear();
     const neck = new THREE.Mesh(neckGeo, new THREE.MeshStandardMaterial({ color: skin.multiplyScalar(.82), roughness: .45, envMapIntensity: .4 }));
-    neck.position.y = BASE_H + NECK_H - .052; neck.castShadow = true; fig.add(neck);
+    neck.position.y = BASE_H + NECK_H - .042; neck.castShadow = true; fig.add(neck);
     const blob = new THREE.Mesh(new THREE.PlaneGeometry(.44, .44), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false, opacity: .9 }));
     blob.rotation.x = -Math.PI / 2; blob.position.y = .003; blob.renderOrder = 1; fig.add(blob);
     // the head: a displaced sheet, its neck point at the pivot
@@ -329,16 +355,16 @@ export async function createTable(stage, { players, lineup, bench = [], seats, o
       const want = f.yawTo != null ? f.yawTo : toCam * .55 + Math.sin(t * .6 + f.ph) * .06;
       f.yaw += (Math.atan2(Math.sin(want - f.yaw), Math.cos(want - f.yaw))) * Math.min(1, dt * 7);
       f.fig.rotation.y = f.yaw;
-      const sq = f.squash * .12, talkB = f.talk ? (f.lv != null ? f.lv * .035 : Math.max(0, Math.sin(t * 9)) * .025) : 0;
+      const sq = f.squash * .06, talkB = f.talk ? (f.lv != null ? f.lv * .01 : Math.max(0, Math.sin(t * 9)) * .006) : 0;
       f.body.scale.set(f.s * (1 - sq * .5), f.s * (1 + sq + talkB), f.s * (1 - sq * .5));
-      f.neck.position.y = BASE_H + NECK_H * (1 + sq + talkB) - .052;
+      f.neck.position.y = BASE_H + NECK_H * (1 + sq + talkB) - .042;
       // the spring: pitch (ax) and roll (az) around the neck
-      const K = 70, C = 3.2;
-      const nod = f.talk ? (f.lv != null ? f.lv * .26 - .04 : Math.max(0, Math.sin(t * 7.5 + f.ph)) * .09 - .05) : 0;
+      const K = 160, C = 9;
+      const nod = f.talk ? (f.lv != null ? f.lv * .12 - .02 : Math.max(0, Math.sin(t * 7.5 + f.ph)) * .05 - .02) : 0;
       f.vx += (-K * (f.ax - nod) - C * f.vx) * dt; f.vz += (-K * f.az - C * f.vz) * dt;
       f.ax += f.vx * dt; f.az += f.vz * dt;
       // a slow idle wobble so the room is never still
-      const idle = Math.sin(t * 1.7 + f.ph) * .025, idle2 = Math.sin(t * 1.1 + f.ph * 1.7) * .03;
+      const idle = Math.sin(t * 1.7 + f.ph) * .008, idle2 = Math.sin(t * 1.1 + f.ph * 1.7) * .03;
       // the head sits on the neck, faces the fans, and turns toward whoever is talking
       tmp.set(0, BASE_H + NECK_H * (1 + sq + talkB) + .004, 0).applyEuler(f.fig.rotation).add(f.fig.position);
       f.pivot.position.copy(tmp);
