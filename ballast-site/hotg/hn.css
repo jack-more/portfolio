@@ -10,7 +10,7 @@
 .hn__wm{height:22px;width:auto;filter:invert(1)}
 .hn__nav{display:flex;align-items:stretch;align-self:stretch;gap:clamp(4px,1.4vw,22px)}
 .hn__nav a{position:relative;display:flex;align-items:center;gap:8px;padding:0 6px;color:var(--hn-mute);text-decoration:none;font:700 13px/1 Heros,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;transition:color .15s}
-.hn__nav a img{width:20px;height:20px;object-fit:contain;opacity:.5;transition:opacity .15s,transform .2s}
+.hn__nav a img{width:24px;height:24px;object-fit:contain;opacity:.55;transition:opacity .15s,transform .2s}
 .hn__nav a::after{content:"";position:absolute;left:6px;right:6px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--c);transform:scaleY(0);transform-origin:bottom;transition:transform .18s}
 .hn__nav a:hover{color:var(--hn-paper)} .hn__nav a:hover img{opacity:1;transform:rotate(-12deg)}
 .hn__nav a[aria-current=page]{color:var(--hn-paper)} .hn__nav a[aria-current=page] img{opacity:1}
@@ -26,7 +26,7 @@
   .hn__end{height:56px;padding-right:16px}
   .hn__nav{order:3;flex-basis:100%;height:56px;gap:0;border-top:1px solid #2e2924}
   .hn__nav a{flex:1;flex-direction:column;justify-content:center;gap:5px;padding:0;font-size:10.5px;letter-spacing:.07em}
-  .hn__nav a img{width:20px;height:20px}
+  .hn__nav a img{width:22px;height:22px}
   .hn__nav a::after{left:22%;right:22%}
 }
 

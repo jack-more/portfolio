@@ -7,7 +7,7 @@
 <meta name="description" content="Front Row, Reels, Archive and On Court: shows, stories and runs with former NBA players.">
 <meta name="theme-color" content="#1A1716">
 <link rel="icon" href="/hotg/shows/img/bloom-red.png">
-<link rel="stylesheet" href="/hotg/hn.css?v=1">
+<link rel="stylesheet" href="/hotg/hn.css?v=2">
 <style>
 .hm{--paper:#F2EBDD;--ink:#1A1716;--red:#B3202E;--green:#17963F;--blue:#2E3FB0;--yellow:#F2A51A;--ball:#B04B1C;--pad:clamp(16px,3vw,48px);
   margin:0;background:var(--ink);color:var(--paper);font:400 16px/1.45 Heros,'Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
@@ -16,25 +16,26 @@
 .w{max-width:1780px;margin:0 auto;padding:0 var(--pad)}
 
 /* hero: the four blooms, one per section */
-.hero{padding:clamp(40px,7vw,110px) 0 clamp(36px,5vw,72px)}
-.hero h1{margin:0;font:700 clamp(58px,11.5vw,200px)/.8 Heros,Arial,sans-serif;letter-spacing:-.06em}
+.hero{padding:clamp(36px,5vw,80px) 0 clamp(28px,3.4vw,52px)}
+.hero h1{margin:0;font:700 clamp(54px,8.6vw,150px)/.82 Heros,Arial,sans-serif;letter-spacing:-.06em}
 .hero p{margin:clamp(18px,2vw,28px) 0 0;max-width:620px;font-size:clamp(17px,1.5vw,22px);line-height:1.4;color:#cfc6b8}
-.doors{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.2vw,18px);margin-top:clamp(36px,5vw,72px)}
-.door{--g:var(--red);position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1/1.08;padding:clamp(14px,1.6vw,24px);border-radius:clamp(16px,1.6vw,26px);background:var(--g);color:var(--paper);text-decoration:none;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
-.door--y{color:var(--ink)}
-.door b{font:700 clamp(12px,1vw,14px)/1 Heros,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
-.door strong{position:relative;z-index:1;font:700 clamp(26px,3.3vw,58px)/.9 Heros,Arial,sans-serif;letter-spacing:-.05em}
-.door .bm{position:absolute;right:-14%;top:-10%;width:78%;aspect-ratio:1;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.door .bm svg{width:100%;height:100%;display:block}
-.door:hover{transform:translateY(-4px)} .door:hover .bm{transform:rotate(-22deg)}
+.doors{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1vw,14px);margin-top:clamp(28px,3.4vw,48px)}
+.door{--g:var(--red);position:relative;display:flex;align-items:center;gap:clamp(10px,1.1vw,16px);height:clamp(72px,6.4vw,96px);padding:0 clamp(12px,1.2vw,20px) 0 clamp(8px,.8vw,12px);border-radius:18px;background:#24201d;color:var(--paper);text-decoration:none;box-shadow:inset 0 -4px 0 var(--g);transition:background .2s,transform .2s}
+.door .mk{position:relative;flex:none;width:clamp(52px,4.6vw,70px);aspect-ratio:1}
+.door .mk img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .2s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.door .mk img+img{opacity:0}
+.door strong{font:700 clamp(18px,1.7vw,28px)/.95 Heros,Arial,sans-serif;letter-spacing:-.04em}
+.door b{margin-left:auto;align-self:flex-start;margin-top:14px;font:700 11px/1 Heros,Arial,sans-serif;letter-spacing:.08em;color:#8f877a}
+.door:hover{background:var(--g);transform:translateY(-2px)} .door:hover .mk img{opacity:0;transform:rotate(-20deg)} .door:hover .mk img+img{opacity:1}
+.door:hover b{color:inherit;opacity:.7}
+.door--y:hover{color:var(--ink)}
 .door:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
 
 /* sections: each on its own colour, its bloom turns cream */
 .sec{--g:var(--red);background:var(--g);color:var(--paper);padding:clamp(48px,7vw,112px) 0;scroll-margin-top:68px}
 .sec--y{color:var(--ink)}
 .sec__h{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(14px,2vw,28px);align-items:end;margin-bottom:clamp(24px,3.4vw,48px)}
-.sec__h .bm{width:clamp(64px,7vw,112px);aspect-ratio:1}
-.sec__h .bm svg{width:100%;height:100%;display:block}
+.sec__h .bm{display:block;width:clamp(64px,7vw,112px);height:auto;aspect-ratio:1}
 .sec__h h2{margin:0;font:700 clamp(48px,8vw,136px)/.8 Heros,Arial,sans-serif;letter-spacing:-.06em}
 .sec__h p{grid-column:1/-1;margin:0;max-width:640px;font-size:clamp(17px,1.45vw,21px);line-height:1.4;opacity:.88}
 .go{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:99px;background:var(--paper);color:var(--g)!important;text-decoration:none;font:700 15px/1 Heros,Arial,sans-serif;letter-spacing:-.01em;white-space:nowrap;transition:transform .2s}
@@ -88,6 +89,7 @@
 
 @media (max-width:980px){
   .doors{grid-template-columns:repeat(2,1fr)}
+  .door b{display:none}
   .clips{grid-template-columns:repeat(2,1fr)}
   .oc{grid-template-columns:1fr}
 }
@@ -108,10 +110,10 @@
   <div class="hn__in">
     <a class="hn__logo" href="/hotg/" aria-label="HOTG home" aria-current="page"><img class="hn__bm" src="/hotg/shows/img/bloom-red.png" alt=""><img class="hn__wm" src="/hotg-app/mock2/wordmark.svg" alt="HOTG"></a>
     <nav class="hn__nav" aria-label="HOTG">
-      <a href="/hotg/shows/" style="--c:#B3202E"><img src="/hotg/shows/img/bloom-red.png" alt="">Front Row</a>
-      <a href="/hotg/reels/" style="--c:#17963F"><img src="/hotg/shows/img/bloom-green.png" alt="">Reels</a>
-      <a href="/hotg/archive/" style="--c:#2E3FB0"><img src="/hotg/shows/img/bloom-blue.png" alt="">Archive</a>
-      <a href="/hotg/on-court/" style="--c:#F2A51A"><img src="/hotg/shows/img/bloom-yellow.png" alt="">On Court</a>
+      <a href="/hotg/shows/" style="--c:#B3202E"><img src="/hotg/img/marks/front-row-col.png" alt="">Front Row</a>
+      <a href="/hotg/reels/" style="--c:#17963F"><img src="/hotg/img/marks/reels-col.png" alt="">Reels</a>
+      <a href="/hotg/archive/" style="--c:#2E3FB0"><img src="/hotg/img/marks/archive-col.png" alt="">Archive</a>
+      <a href="/hotg/on-court/" style="--c:#F2A51A"><img src="/hotg/img/marks/on-court-col.png" alt="">On Court</a>
     </nav>
   </div>
 </header>
@@ -121,29 +123,29 @@
     <h1>History<br>of the Game</h1>
     <p>Shows, stories and runs with former NBA players.</p>
     <div class="doors">
-      <a class="door" href="#front-row" style="--g:var(--red)"><span class="bm" data-g="#B3202E"></span><b>01</b><strong>Front Row</strong></a>
-      <a class="door" href="#reels" style="--g:var(--green)"><span class="bm" data-g="#17963F"></span><b>02</b><strong>Reels</strong></a>
-      <a class="door" href="#archive" style="--g:var(--blue)"><span class="bm" data-g="#2E3FB0"></span><b>03</b><strong>Archive</strong></a>
-      <a class="door door--y" href="#on-court" style="--g:var(--yellow)"><span class="bm" data-g="#F2A51A"></span><b>04</b><strong>On Court</strong></a>
+      <a class="door" href="#front-row" style="--g:var(--red)"><span class="mk"><img src="/hotg/img/marks/front-row-col.png" alt=""><img src="/hotg/img/marks/front-row-cream.png" alt=""></span><strong>Front Row</strong><b>01</b></a>
+      <a class="door" href="#reels" style="--g:var(--green)"><span class="mk"><img src="/hotg/img/marks/reels-col.png" alt=""><img src="/hotg/img/marks/reels-cream.png" alt=""></span><strong>Reels</strong><b>02</b></a>
+      <a class="door" href="#archive" style="--g:var(--blue)"><span class="mk"><img src="/hotg/img/marks/archive-col.png" alt=""><img src="/hotg/img/marks/archive-cream.png" alt=""></span><strong>Archive</strong><b>03</b></a>
+      <a class="door door--y" href="#on-court" style="--g:var(--yellow)"><span class="mk"><img src="/hotg/img/marks/on-court-col.png" alt=""><img src="/hotg/img/marks/on-court-cream.png" alt=""></span><strong>On Court</strong><b>04</b></a>
     </div>
   </div></section>
 
   <section class="sec" id="front-row" style="--g:var(--red)"><div class="w">
-    <div class="sec__h"><span class="bm" data-g="#B3202E"></span><h2>Front Row</h2>
+    <div class="sec__h"><img class="bm" src="/hotg/img/marks/front-row-cream.png" alt=""><h2>Front Row</h2>
       <a class="go" href="/hotg/shows/">Go to Front Row <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 8h11M9 3l5 5-5 5"/></svg></a>
       <p>Sit at the table with the players from today's podcasts and send in a question for the show.</p></div>
     <a class="fr" href="/hotg/shows/"><img src="/hotg/img/home/front-row.webp" width="1800" height="534" alt="Front Row: player figures at the HOTG table"></a>
   </div></section>
 
   <section class="sec" id="reels" style="--g:var(--green)"><div class="w">
-    <div class="sec__h"><span class="bm" data-g="#17963F"></span><h2>Reels</h2>
+    <div class="sec__h"><img class="bm" src="/hotg/img/marks/reels-cream.png" alt=""><h2>Reels</h2>
       <a class="go" href="/hotg/reels/">Watch Reels <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 8h11M9 3l5 5-5 5"/></svg></a>
       <p>Stories from player podcasts, acted out by block figures in the player's own voice. New Reels every night.</p></div>
     <div class="reels" id="reel-grid"></div>
   </div></section>
 
   <section class="sec" id="archive" style="--g:var(--blue)"><div class="w">
-    <div class="sec__h"><span class="bm" data-g="#2E3FB0"></span><h2>Archive</h2>
+    <div class="sec__h"><img class="bm" src="/hotg/img/marks/archive-cream.png" alt=""><h2>Archive</h2>
       <a class="go" href="/hotg/archive/">Open the Archive <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 8h11M9 3l5 5-5 5"/></svg></a>
       <p>644 clips from 45 player podcasts. Search by player, team or story.</p></div>
     <form class="srch" action="/hotg/archive/" role="search"><input name="q" type="search" placeholder="Search players, teams, stories" aria-label="Search the archive"><button type="submit">Search</button></form>
@@ -151,7 +153,7 @@
   </div></section>
 
   <section class="sec sec--y" id="on-court" style="--g:var(--yellow)"><div class="w">
-    <div class="sec__h"><span class="bm" data-g="#F2A51A"></span><h2>On Court</h2>
+    <div class="sec__h"><img class="bm" src="/hotg/img/marks/on-court-cream.png" alt=""><h2>On Court</h2>
       <a class="go" href="/hotg/on-court/">See On Court <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 8h11M9 3l5 5-5 5"/></svg></a>
       <p>HOTG 3-on-3 tournaments and hangouts with former NBA players. The first one is in Los Angeles. Dates to come.</p></div>
     <div class="oc">
@@ -169,14 +171,8 @@
 
 <footer class="ft"><div class="w"><span>History of the Game</span><a href="#top" onclick="scrollTo({top:0,behavior:'smooth'});return false">Back to top</a></div></footer>
 
-<script>window.BLOOM_BASE='/hotg-app/lib/x/'</script>
-<script src="/hotg-app/lib/x/bloom.js"></script>
 <script>
 (() => {
-  // blooms: cream on their own colour (brand rule); seams take the ground colour
-  window.bloomReady && window.bloomReady.then(() => document.querySelectorAll('.bm[data-g]').forEach(e => {
-    e.innerHTML = window.bloom({ petals: Array(8).fill('#F2EBDD'), ball: '#B04B1C', bg: e.dataset.g });
-  }));
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const play = '<svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z"/></svg>';
