@@ -49,3 +49,12 @@
 .pg-foot .w{display:flex;justify-content:space-between;align-items:center;gap:16px;height:64px}
 .pg-foot img{width:26px;height:26px}
 @media (prefers-reduced-motion:reduce){.hn__nav a,.hn__nav a img,.hn__nav a::after{transition:none}}
+
+/* page transitions between HOTG pages: the nav stays put, the new page rises in over the old one */
+@view-transition{navigation:auto}
+.hn{view-transition-name:hn}
+::view-transition-old(root){animation:.5s cubic-bezier(.7,0,.25,1) both hn-out}
+::view-transition-new(root){animation:.7s cubic-bezier(.7,0,.25,1) both hn-in}
+@keyframes hn-out{to{opacity:.35;transform:scale(.965) translateY(-2vh)}}
+@keyframes hn-in{from{clip-path:inset(100% 0 0 0 round 40px 40px 0 0)}to{clip-path:inset(0 0 0 0 round 0)}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
