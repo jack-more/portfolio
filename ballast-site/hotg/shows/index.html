@@ -675,20 +675,45 @@ html,body{overflow-x:clip}
 .chip{background:var(--card)}
 @media (max-width:860px){.px__hero{padding-bottom:90px}}
 </style>
+<link rel="stylesheet" href="/hotg/hn.css?v=1">
+<style>
+/* the shared HOTG nav on Front Row; the 1-2-3 steps sit on their own row under it */
+.top.hn .hn__in{max-width:var(--max)}
+.top.hn .hud{margin:0;width:auto;order:0}
+.stepsbar{background:var(--ink);color:var(--paper);border-top:1px solid #2e2924}
+.stepsbar .wrap{height:56px;display:flex;align-items:center}
+.stepsbar .steps{margin:0}
+@media (max-width:820px){
+  .bar{top:56px}
+  .top.hn .hud{padding:4px 10px 4px 4px;gap:8px}
+  .top.hn .hud__row{width:30px;height:30px;font-size:16px}
+  .top.hn .hud__bar{width:72px}
+  .top.hn .hud__t small{display:none}
+  .stepsbar .wrap{height:52px}
+}
+</style>
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="#/"><img class="bm" src="img/bloom-red.png" alt=""><img class="wm" src="/hotg-app/mock2/wordmark.svg" alt="HOTG"><span>Front Row</span></a>
+<header class="top hn">
+  <div class="hn__in">
+    <a class="hn__logo" href="#/" aria-label="HOTG"><img class="hn__bm" src="img/bloom-red.png" alt=""><img class="hn__wm" src="/hotg-app/mock2/wordmark.svg" alt="HOTG"></a>
+    <nav class="hn__nav" aria-label="HOTG">
+      <a href="/hotg/shows/" style="--c:#B3202E" aria-current="page"><img src="img/bloom-red.png" alt="">Front Row</a>
+      <a href="/hotg/reels/" style="--c:#17963F"><img src="img/bloom-green.png" alt="">Reels</a>
+      <a href="/hotg/archive/" style="--c:#2E3FB0"><img src="img/bloom-blue.png" alt="">Archive</a>
+      <a href="/hotg/on-court/" style="--c:#F2A51A"><img src="img/bloom-yellow.png" alt="">On Court</a>
+    </nav>
+    <div class="hn__end"><button class="hud" id="hud" type="button" aria-label="Your row and points"><span class="hud__row" id="hud-row">E</span><span class="hud__t"><b id="hud-b">Row E · 0 XP</b><span class="hud__bar"><i id="hud-bar" style="width:0"></i></span><small id="hud-s">Earn your way to the front row</small></span></button></div>
+  </div>
+</header>
+<div class="stepsbar"><div class="wrap">
     <ol class="steps" id="steps">
       <li data-s="1"><a class="step" href="#/"><i>1</i><span>All shows</span></a></li>
       <li data-s="2"><a class="step" id="s2" href="#/"><i>2</i><span>The show</span></a></li>
       <li data-s="3"><span class="step"><i>3</i><span>Call in</span></span></li>
     </ol>
-    <button class="hud" id="hud" type="button" aria-label="Your row and points"><span class="hud__row" id="hud-row">E</span><span class="hud__t"><b id="hud-b">Row E · 0 XP</b><span class="hud__bar"><i id="hud-bar" style="width:0"></i></span><small id="hud-s">Earn your way to the front row</small></span></button>
-  </div>
-</header>
+</div></div>
 
 <main>
 <!-- 1: the network -->
@@ -868,7 +893,7 @@ html,body{overflow-x:clip}
   <button class="cta cta--ink" type="button" id="how-x">Got it</button></div></div>
 
 <script type="importmap">{"imports":{"three":"/hero/vendor/three.module.min.js"}}</script>
-<script src="front.js?v=1210c"></script>
+<script src="front.js?v=1211a"></script>
 <dialog class="ppick" id="ppick" aria-label="Pick your panel">
   <div class="ppick__h"><h2 class="disp">Pick your panel</h2><span class="mono" id="ppick-n">0 of 6</span><button type="button" class="pbar__btn" id="ppick-clear">Clear</button><button type="button" class="ppick__x" id="ppick-x" aria-label="Close">×</button></div>
   <div class="ppick__g" id="ppick-g"></div>

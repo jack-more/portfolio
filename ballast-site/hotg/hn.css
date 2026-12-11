@@ -1,0 +1,51 @@
+/* HOTG top nav and page shell: one ink bar on every page (Front Row, Reels, Archive, On Court).
+   Each tab carries its own bloom colour: Front Row red, Reels green, Archive blue, On Court yellow. */
+@font-face{font-family:Heros;src:url(/hotg-app/fonts/texgyreheros-bold.otf) format('opentype');font-weight:700 900;font-display:swap}
+@font-face{font-family:Heros;src:url(/hotg-app/fonts/texgyreheros-regular.otf) format('opentype');font-weight:400 600;font-display:swap}
+
+.hn{--hn-ink:#1A1716;--hn-paper:#F2EBDD;--hn-mute:#A39B8F;position:sticky;top:0;z-index:40;background:var(--hn-ink);color:var(--hn-paper);font-family:Heros,'Helvetica Neue',Helvetica,Arial,sans-serif}
+.hn__in{max-width:1780px;margin:0 auto;padding:0 clamp(16px,3vw,48px);height:68px;display:flex;align-items:center;gap:clamp(16px,3vw,48px)}
+.hn__logo{display:flex;align-items:center;gap:8px;text-decoration:none;flex:none}
+.hn__bm{width:34px;height:34px;object-fit:contain}
+.hn__wm{height:22px;width:auto;filter:invert(1)}
+.hn__nav{display:flex;align-items:stretch;align-self:stretch;gap:clamp(4px,1.4vw,22px)}
+.hn__nav a{position:relative;display:flex;align-items:center;gap:8px;padding:0 6px;color:var(--hn-mute);text-decoration:none;font:700 13px/1 Heros,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;transition:color .15s}
+.hn__nav a img{width:20px;height:20px;object-fit:contain;opacity:.5;transition:opacity .15s,transform .2s}
+.hn__nav a::after{content:"";position:absolute;left:6px;right:6px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--c);transform:scaleY(0);transform-origin:bottom;transition:transform .18s}
+.hn__nav a:hover{color:var(--hn-paper)} .hn__nav a:hover img{opacity:1;transform:rotate(-12deg)}
+.hn__nav a[aria-current=page]{color:var(--hn-paper)} .hn__nav a[aria-current=page] img{opacity:1}
+.hn__nav a[aria-current=page]::after{transform:scaleY(1)}
+.hn__nav a:focus-visible{outline:2px solid var(--c);outline-offset:-2px}
+.hn__end{margin-left:auto;display:flex;align-items:center;gap:12px}
+
+/* phone: the logo row scrolls away, the four tabs stay pinned as a tab bar */
+@media (max-width:820px){
+  .hn{top:-56px}
+  .hn__in{height:auto;flex-wrap:wrap;gap:0;padding:0}
+  .hn__logo{height:56px;padding:0 16px}
+  .hn__end{height:56px;padding-right:16px}
+  .hn__nav{order:3;flex-basis:100%;height:56px;gap:0;border-top:1px solid #2e2924}
+  .hn__nav a{flex:1;flex-direction:column;justify-content:center;gap:5px;padding:0;font-size:10.5px;letter-spacing:.07em}
+  .hn__nav a img{width:20px;height:20px}
+  .hn__nav a::after{left:22%;right:22%}
+}
+
+/* page shell for Reels, Archive and On Court */
+.pg{--paper:#F2EBDD;--card:#F7F3EA;--ink:#1A1716;--line:#DDD3C2;--mute:#6b655c;--red:#B3202E;--green:#17963F;--blue:#2E3FB0;--yellow:#F2A51A;--ball:#B04B1C;
+  --pad:clamp(16px,3vw,48px);margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.45 Heros,'Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%;min-height:100svh}
+.pg *{box-sizing:border-box}
+.pg .w{max-width:1780px;margin:0 auto;padding:0 var(--pad)}
+.pg-h{background:var(--ink);color:var(--paper);padding:clamp(36px,6vw,88px) 0 clamp(28px,4vw,56px)}
+.pg-h .w{display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,2.4vw,36px);align-items:end}
+.pg-h__bm{width:clamp(72px,9vw,140px);height:auto;aspect-ratio:1}
+.pg-h h1{margin:0;font:700 clamp(56px,9vw,150px)/.82 Heros,Arial,sans-serif;letter-spacing:-.055em}
+.pg-h p{grid-column:1/-1;margin:0;max-width:760px;font:400 clamp(17px,1.5vw,21px)/1.4 Heros,Arial,sans-serif;color:#cfc6b8}
+.pg-h p b{color:var(--paper);font-weight:700}
+.sh2{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:clamp(40px,5vw,72px) 0 clamp(16px,2vw,24px);padding-top:18px;border-top:2px solid var(--ink)}
+.sh2 img{width:40px;height:40px;object-fit:contain}
+.sh2 h2{margin:0;font:700 clamp(30px,3.4vw,52px)/.95 Heros,Arial,sans-serif;letter-spacing:-.045em}
+.sh2 p{margin:0;flex-basis:100%;font:700 12px/1.35 Heros,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.pg-foot{margin-top:clamp(56px,8vw,120px);background:var(--ink);color:#8f877a;font:700 12px/1 Heros,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.pg-foot .w{display:flex;justify-content:space-between;align-items:center;gap:16px;height:64px}
+.pg-foot img{width:26px;height:26px}
+@media (prefers-reduced-motion:reduce){.hn__nav a,.hn__nav a img,.hn__nav a::after{transition:none}}

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>On Court · HOTG</title>
+<meta name="description" content="HOTG 3-on-3 tournaments and hangouts with former NBA players.">
+<link rel="icon" href="/hotg/shows/img/bloom-yellow.png">
+<link rel="stylesheet" href="/hotg/hn.css?v=1">
+<style>
+.oc-yel{background:var(--yellow)}
+/* the weekend: three days side by side */
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,20px)}
+.day{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:clamp(20px,2vw,28px);display:flex;flex-direction:column;gap:14px}
+.day.sun{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.day__k{font:700 12px/1 Heros,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.day.sun .day__k{color:var(--yellow)}
+.day h3{margin:0;font:700 clamp(26px,2.4vw,36px)/1 Heros,Arial,sans-serif;letter-spacing:-.035em}
+.day ul{list-style:none;margin:0;padding:0;display:grid}
+.day li{padding:11px 0;border-top:1.5px solid var(--line);font-size:17px;line-height:1.3}
+.day.sun li{border-color:#3a342d;color:#e6ddcf}
+/* ways in */
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,20px)}
+.way{border-top:5px solid var(--c);padding-top:18px}
+.way b{display:block;font:700 clamp(22px,2vw,28px)/1.05 Heros,Arial,sans-serif;letter-spacing:-.03em;margin-bottom:8px}
+.way p{margin:0;font-size:17px;line-height:1.4;color:#3d3833;max-width:420px}
+/* the court map */
+.map{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:clamp(20px,3vw,56px);align-items:center}
+.map__art{background:var(--card);border-radius:22px;padding:clamp(12px,2vw,28px)}
+.map__art img{display:block;width:100%;height:auto}
+.map__pins{position:relative}
+.map__pins i{position:absolute;transform:translate(-50%,-50%);width:clamp(20px,2.2vw,30px);height:clamp(20px,2.2vw,30px);border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);border:2px solid var(--card);font:700 clamp(10px,1vw,14px)/1 Heros,Arial,sans-serif;font-style:normal}
+.zones{list-style:none;margin:0;padding:0;counter-reset:z;display:grid}
+.zones li{counter-increment:z;display:grid;grid-template-columns:34px 1fr;gap:0 12px;align-items:baseline;padding:10px 0;border-top:1.5px solid var(--line)}
+.zones li::before{content:counter(z);grid-row:span 2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);font:700 13px/1 Heros,Arial,sans-serif;align-self:center}
+.zones b{font:700 17px/1.2 Heros,Arial,sans-serif}
+.zones span{font-size:15px;color:var(--mute)}
+/* hangouts */
+.hang{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,56px);align-items:center}
+.hang__art{background:var(--card);border-radius:22px;padding:clamp(12px,2vw,24px)}
+.hang__art img{display:block;width:100%;height:auto}
+.hang__list{display:grid;gap:clamp(14px,1.6vw,22px)}
+.hang__list div{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;align-items:start}
+.hang__list img{width:44px;height:44px;grid-row:span 2}
+.hang__list b{font:700 clamp(20px,1.8vw,26px)/1.1 Heros,Arial,sans-serif;letter-spacing:-.025em}
+.hang__list p{margin:0;font-size:17px;line-height:1.4;color:#3d3833}
+/* the tour line */
+.tour{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-top:34px}
+.tour::before{content:"";position:absolute;left:14px;right:14px;top:13px;height:4px;border-radius:4px;background:var(--ink)}
+.stop{position:relative}
+.stop::before{content:"";position:absolute;top:-34px;left:0;width:30px;height:30px;border-radius:50%;background:var(--paper);border:4px solid var(--ink);box-sizing:border-box}
+.stop.on::before{background:var(--yellow)}
+.stop b{display:block;font:700 clamp(20px,2vw,30px)/1.05 Heros,Arial,sans-serif;letter-spacing:-.03em;margin:8px 0 4px}
+.stop span{font-size:16px;color:var(--mute)}
+@media (max-width:900px){
+  .days,.ways{grid-template-columns:1fr}
+  .map,.hang{grid-template-columns:1fr}
+  .tour{grid-template-columns:1fr;padding:0 0 0 46px;gap:26px}
+  .tour::before{left:13px;right:auto;top:6px;bottom:6px;width:4px;height:auto}
+  .stop::before{top:2px;left:-46px}
+  .stop b{margin-top:0}
+}
+</style>
+</head>
+<body class="pg">
+<header class="hn">
+  <div class="hn__in">
+    <a class="hn__logo" href="/hotg/shows/" aria-label="HOTG"><img class="hn__bm" src="/hotg/shows/img/bloom-red.png" alt=""><img class="hn__wm" src="/hotg-app/mock2/wordmark.svg" alt="HOTG"></a>
+    <nav class="hn__nav" aria-label="HOTG">
+      <a href="/hotg/shows/" style="--c:#B3202E"><img src="/hotg/shows/img/bloom-red.png" alt="">Front Row</a>
+      <a href="/hotg/reels/" style="--c:#17963F"><img src="/hotg/shows/img/bloom-green.png" alt="">Reels</a>
+      <a href="/hotg/archive/" style="--c:#2E3FB0"><img src="/hotg/shows/img/bloom-blue.png" alt="">Archive</a>
+      <a href="/hotg/on-court/" style="--c:#F2A51A" aria-current="page"><img src="/hotg/shows/img/bloom-yellow.png" alt="">On Court</a>
+    </nav>
+  </div>
+</header>
+
+<header class="pg-h">
+  <div class="w">
+    <img class="pg-h__bm" src="/hotg/shows/img/bloom-yellow.png" alt="">
+    <h1>On Court</h1>
+    <p>HOTG 3-on-3 tournaments and hangouts with former NBA players. <b>The first one is in Los Angeles.</b> Dates to come.</p>
+  </div>
+</header>
+
+<main class="w">
+  <div class="sh2"><img src="/hotg/shows/img/bloom-yellow.png" alt=""><h2>The Run</h2><p>A 3-on-3 weekend at one gym or outdoor court · 16 teams · pool play Saturday, knockouts Sunday</p></div>
+  <div class="days">
+    <div class="day"><span class="day__k">Friday</span><h3>Tip-off</h3><ul><li>The Bloom Bar truck opens with a city drop</li><li>Team draft party, legends picked</li><li>War Stories live, open to fans</li><li>Afterparty with the DJ</li></ul></div>
+    <div class="day"><span class="day__k">Saturday</span><h3>Pool play</h3><ul><li>Games on both courts all day</li><li>Signings in the tent</li><li>Creator challenges and 1-on-1s</li><li>New Bloom Bar merch drops</li><li>DJ set and open runs</li></ul></div>
+    <div class="day sun"><span class="day__k">Sunday</span><h3>Championship Sunday</h3><ul><li>The MC takes over</li><li>Ask a Legend, live on the stage</li><li>Semis, then a legends game</li><li>The final</li><li>Trophy, MVP and a closing drop</li></ul></div>
+  </div>
+
+  <div class="sh2"><img src="/hotg/shows/img/bloom-yellow.png" alt=""><h2>How to play</h2><p>Fans, local hoopers and legends on the same teams</p></div>
+  <div class="ways">
+    <div class="way" style="--c:var(--red)"><b>Bring a crew</b><p>Your team buys in. Every player gets XP and a tee.</p></div>
+    <div class="way" style="--c:var(--green)"><b>Come solo</b><p>Sign up as a free agent. You are placed on a team at Friday's draft party, matched by level.</p></div>
+    <div class="way" style="--c:var(--blue)"><b>Draft a legend</b><p>Teams buy a pick in Friday's draft. The legend you draft coaches or plays with your team all weekend.</p></div>
+  </div>
+
+  <div class="sh2"><img src="/hotg/shows/img/bloom-yellow.png" alt=""><h2>At the court</h2><p>Everything in one place for the weekend</p></div>
+  <div class="map">
+    <div class="map__art"><div class="map__pins"><img src="court-map.svg" alt="Map of The Run: the main court, a second court, the Bloom Bar truck, a podcast stage, a signing tent, a creator corner, an MC booth, food stalls, a sponsor wall and the entry"><i style="left:53.40%;top:49.64%">1</i><i style="left:23.43%;top:35.17%">2</i><i style="left:87.51%;top:50.94%">3</i><i style="left:77.00%;top:60.35%">4</i><i style="left:37.47%;top:14.76%">5</i><i style="left:61.07%;top:31.98%">6</i><i style="left:41.00%;top:69.61%">7</i><i style="left:64.86%;top:73.23%">8</i><i style="left:52.45%;top:78.15%">9</i><i style="left:10.85%;top:34.01%">10</i></div></div>
+    <ol class="zones">
+      <li><b>Main court</b><span>Games and the final</span></li>
+      <li><b>Court 2</b><span>Pool play and challenges</span></li>
+      <li><b>The Bloom Bar truck</b><span>Merch drops and XP</span></li>
+      <li><b>Live podcast stage</b><span>War Stories, live</span></li>
+      <li><b>Signing tent</b><span>Legends sign</span></li>
+      <li><b>Creator corner</b><span>Streams and clips</span></li>
+      <li><b>MC and DJ booth</b><span>Runs the show</span></li>
+      <li><b>Food and drink</b><span>Local vendors</span></li>
+      <li><b>Sponsor wall</b><span>Boards and photo wall</span></li>
+      <li><b>Entry</b><span>Check in for XP</span></li>
+    </ol>
+  </div>
+
+  <div class="sh2"><img src="/hotg/shows/img/bloom-yellow.png" alt=""><h2>Hangouts</h2><p>Between tournament weekends</p></div>
+  <div class="hang">
+    <div class="hang__art"><img src="truck.svg" alt="The Bloom Bar truck: a yellow truck with a serving window, a poster wall and a bloom on the roof"></div>
+    <div class="hang__list">
+      <div><img src="/hotg/shows/img/bloom-red.png" alt=""><b>War Stories live</b><p>Podcast nights with legends, recorded in front of fans.</p></div>
+      <div><img src="/hotg/shows/img/bloom-green.png" alt=""><b>Open runs</b><p>Pickup games with a DJ, open to everyone.</p></div>
+      <div><img src="/hotg/shows/img/bloom-yellow.png" alt=""><b>The Bloom Bar truck</b><p>Merch drops only sold at the truck. Tap your fan card for XP.</p></div>
+    </div>
+  </div>
+
+  <div class="sh2"><img src="/hotg/shows/img/bloom-yellow.png" alt=""><h2>The tour</h2><p>Los Angeles first, then on the road</p></div>
+  <div class="tour">
+    <div class="stop on"><b>Los Angeles</b><span>The first Run and the truck's first stop</span></div>
+    <div class="stop"><b>Three more cities</b><span>The Run and the truck, city to city</span></div>
+    <div class="stop"><b>All-Star or Summer League</b><span>A Run during the league's big week</span></div>
+  </div>
+</main>
+
+<footer class="pg-foot"><div class="w"><span>History of the Game</span><img src="/hotg/shows/img/bloom-yellow.png" alt=""></div></footer>
+</body>
+</html>
