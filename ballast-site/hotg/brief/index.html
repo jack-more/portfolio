@@ -103,8 +103,24 @@ label.q{display:block;font:600 15px var(--body);margin:18px 0 8px}
 .award .pl{margin-top:12px;padding:8px;border-radius:8px;background:#2b333d;color:#e9edf2;font:12.5px var(--mono);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+/* in your words */
+.vc{display:grid;gap:16px;margin-top:16px}
+.vc .box{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+.vc blockquote{font:400 17px/1.5 var(--body);color:var(--ink);padding-left:14px;border-left:4px solid var(--c)}
+.vc .to{font:600 13px var(--body);color:var(--mute);margin-bottom:6px}
+.vc textarea{min-height:70px;margin-top:10px}
+
+/* brand packages */
+.pkg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.pkg .box{display:flex;flex-direction:column;gap:6px}
+.pkg h4{font:400 22px var(--disp);text-transform:lowercase;transform:skewX(-12deg);transform-origin:left;color:var(--ink);margin-bottom:4px}
+.pkg h5{font:600 13px var(--body);color:var(--mute);margin-top:8px}
+.pkg .need{margin-top:auto;padding:10px 12px;border-radius:10px;background:var(--yellow-l)}
+.pkg .need li{margin-left:16px}
+.pkg .pr{font:12.5px var(--mono);color:var(--steel-d);margin-top:10px}
+
 .ft{padding:30px 0 50px;font-size:13px;color:var(--mute)}
-@media (max-width:900px){.auto{grid-template-columns:1fr 1fr}.aw{grid-template-columns:1fr}.two{grid-template-columns:1fr}.rv{grid-template-columns:repeat(3,1fr);gap:10px}}
+@media (max-width:900px){.pkg{grid-template-columns:1fr}.vc .box{grid-template-columns:1fr}.auto{grid-template-columns:1fr 1fr}.aw{grid-template-columns:1fr}.two{grid-template-columns:1fr}.rv{grid-template-columns:repeat(3,1fr);gap:10px}}
 @media (max-width:560px){.auto{grid-template-columns:1fr}.tb.stack thead{display:none}.tb.stack tr{display:block;padding:12px 0;border-bottom:1px solid #d3d8de}.tb.stack td{display:block;border:0;padding:4px 0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -114,7 +130,7 @@ label.q{display:block;font:600 15px var(--body);margin:18px 0 8px}
   <div class="top"><img src="/hotg/shows/img/bloom-red.png" alt=""><b>hotg</b><a href="/hotg/shows/">HOTG home →</a></div>
   <header class="hd">
     <h1><span class="disp">baron's brief</span></h1>
-    <p>What HOTG does on its own, and the four things that need you. Your answers save to the HOTG team.</p>
+    <p>What HOTG does on its own, and the six things that need you. Your answers save to the HOTG team.</p>
   </header>
 
   <section class="win" style="--c:var(--sky-d)">
@@ -131,10 +147,23 @@ label.q{display:block;font:600 15px var(--body);margin:18px 0 8px}
         <li><b>News clippings</b><span>Real news articles tied to the podcast clips that retell them. 9 checked by hand.</span><i class="st st--live">Live</i></li>
         <li><b>XP</b><span>Fans earn XP on Front Row. Saved in each fan's browser only; nothing to spend it on yet.</span><i class="st st--part">Part built</i></li>
         <li><b>3-on-3 page</b><span>Plan for a Los Angeles weekend: 16 teams, brand activation, merch truck. No dates.</span><i class="st st--part">Page only</i></li>
-        <li><b>Lockers awards</b><span>Awards given by players to players. Proposed below.</span><i class="st st--no">Not built</i></li>
+        <li><b>Lockers awards</b><span>Awards given by players to players. Shown on the home page; voting not built.</span><i class="st st--part">Page only</i></li>
       </ul>
     </div>
   </section>
+
+
+  <form class="win" data-part="voice" style="--c:var(--sky-d);--cd:#0d3c86">
+    <div class="win__bar"><img src="/hotg/shows/img/bloom-red.png" alt="">In your words<span class="ln"></span></div>
+    <div class="win__b">
+      <h2><span class="disp">in your words</span></h2>
+      <p class="lead">We drafted how HOTG could sound coming from you. Mark each one or rewrite it. Nothing goes out in your name until you sign off.</p>
+      <div class="vc" id="vc"></div>
+      <label class="q" for="voice-why">What HOTG is for, in one or two lines of your own</label>
+      <textarea id="voice-why" name="why"></textarea>
+      <div class="save"><button class="hk" type="submit">save</button><output></output></div>
+    </div>
+  </form>
 
   <form class="win" data-part="court" style="--c:var(--yellow);--cd:var(--yellow-d)">
     <div class="win__bar"><img src="/hotg/img/marks/on-court-col.png" alt="">3-on-3 first contacts<span class="ln"></span></div>
@@ -206,6 +235,55 @@ label.q{display:block;font:600 15px var(--body);margin:18px 0 8px}
     </div>
   </form>
 
+
+  <form class="win" data-part="brands" style="--c:var(--blue);--cd:var(--blue-d)">
+    <div class="win__bar"><img src="/hotg/img/marks/archive-col.png" alt="">Brand packages<span class="ln"></span></div>
+    <div class="win__b">
+      <h2><span class="disp">brand packages</span></h2>
+      <p class="lead">Brands can pay for a spot online, at an event, or both. What HOTG can promise depends on what you'll do, so each package lists what it needs from you. Prices get set after your answers.</p>
+      <div class="pkg">
+        <div class="box"><h4>online</h4><h5>The brand gets</h5><ul>
+          <li>A player or moment page carrying its name.</li>
+          <li>Reels made from those stories.</li>
+          <li>A Lockers award presented in its name.</li>
+          <li>A monthly report on what fans watched.</li>
+        </ul><div class="need"><h5>Needs from you</h5><ul><li>Nothing. HOTG runs it.</li></ul></div></div>
+        <div class="box"><h4>event</h4><h5>The brand gets</h5><ul>
+          <li>Everything in Online.</li>
+          <li>Its name on a HOTG 3-on-3 court.</li>
+          <li>Product and merch at the event.</li>
+          <li>Reels made from the day.</li>
+        </ul><div class="need"><h5>Needs from you</h5><ul><li>A city and dates you back.</li><li>Players you invite.</li></ul></div></div>
+        <div class="box"><h4>hosted by baron</h4><h5>The brand gets</h5><ul>
+          <li>Everything in Event.</li>
+          <li>You host the day.</li>
+          <li>A live podcast taping on stage.</li>
+          <li>A Lockers award handed out on the court.</li>
+        </ul><div class="need"><h5>Needs from you</h5><ul><li>Your time on the day.</li><li>The players you bring.</li></ul></div></div>
+      </div>
+      <label class="q">Packages you'd stand behind</label>
+      <div class="picks">
+        <label class="pk"><input type="checkbox" name="pkg" value="online">Online</label>
+        <label class="pk"><input type="checkbox" name="pkg" value="event">Event</label>
+        <label class="pk"><input type="checkbox" name="pkg" value="hosted">Hosted by Baron</label>
+      </div>
+      <label class="q">Events a year you'd attend</label>
+      <div class="picks">
+        <label class="pk"><input type="radio" name="events" value="0">None</label>
+        <label class="pk"><input type="radio" name="events" value="1-2">1 to 2</label>
+        <label class="pk"><input type="radio" name="events" value="3-5">3 to 5</label>
+        <label class="pk"><input type="radio" name="events" value="6+">6 or more</label>
+      </div>
+      <label class="q" for="brands-p">Players you could bring to an event</label>
+      <textarea id="brands-p" name="players"></textarea>
+      <label class="q" for="brands-c">Brands or people you'd call first, in sports, tech or anywhere else</label>
+      <textarea id="brands-c" name="call"></textarea>
+      <label class="q" for="brands-x">Brands you won't work with</label>
+      <textarea id="brands-x" name="no"></textarea>
+      <div class="save"><button class="hk" type="submit">save</button><output></output></div>
+    </div>
+  </form>
+
   <form class="win" data-part="lockers" id="lockers" style="--c:var(--chrome-d);--cd:#000">
     <div class="win__bar"><img src="/hotg/img/home/bloom-chrome.webp" alt="">Lockers<span class="ln"></span></div>
     <div class="win__b">
@@ -242,6 +320,12 @@ $('cities').innerHTML=['Los Angeles','Atlanta','Milwaukee','Spokane','Phoenix','
 const HOSTS=[["Matt Barnes","All The Smoke",15],["Stephen Jackson","All The Smoke",18],["Gilbert Arenas","Gil's Arena",10],["Nick Young","Gil's Arena",3],["Brendan Haywood","Gil's Arena",0],["Iman Shumpert","Gil's Arena, Shump Street Podcast",17],["Kevin Garnett","KG Certified",19],["Paul Pierce","KG Certified, The Truth After Dark",34],["Richard Jefferson","Road Trippin'",2],["Channing Frye","Road Trippin'",0],["Kendrick Perkins","Road Trippin'",3],["Zach Randolph","Out the Mud",15],["Tony Allen","Out the Mud",16],["Lou Williams","Run It Back, The Underground Lounge",19],["Blake Griffin","The Stepback",8],["Shaquille O'Neal","The Big Podcast with Shaq",20],["Quentin Richardson","Knuckleheads",16],["Darius Miles","Knuckleheads",15],["Byron Scott","Byron Scott's Fast Break",14],["Carmelo Anthony","7PM in Brooklyn",25],["Dwight Howard","Above the Rim with DH12",15],["Vince Carter","Cousins",13],["Tracy McGrady","Cousins",15],["Jason Williams","Hoopin' N Hollerin'",16],["Dwyane Wade","WY Network",16],["Raymond Felton","To The Baha",0],["J.R. Smith","Par 3 Podcast",17],["Jeff Teague","Club 520 Podcast",22],["Rudy Gay","7PM in Brooklyn",16],["Austin Rivers","Off Guard",1]];
 $('hosts').innerHTML=HOSTS.map(h=>`<label class="pk" title="${esc(h[1])} · ${h[2]} clips"><input type="checkbox" name="ask" value="${esc(h[0])}">${esc(h[0])}</label>`).join('');
 $('awards').innerHTML=['City legend','Best defender of an era','Best shooter of an era','Best passer of an era','Toughest player of an era','Best teammate'].map(a=>`<label class="pk"><input type="checkbox" name="award" value="${a}">${a}</label>`).join('');
+
+const VOICE=[
+  ['fans','To fans',"I want everyone to love this game the way we did growing up. HOTG takes the stories players tell on their podcasts and turns them into short videos you can watch for free. Then we bring it to your city with 3-on-3 runs where you can play next to guys you grew up watching."],
+  ['players','To players',"You're already telling these stories on your podcast. HOTG turns them into Reels at no cost to you, puts your clips where fans can find them, and brings you to 3-on-3 events. We agree on pay and who owns what before anything is made."],
+  ['brands','To brands',"HOTG reaches fans where they already watch, on TikTok and Instagram, and meets them in person at 3-on-3 events. A brand can back a player's story online, a court at an event, or a full day I host. You get a report on what people watched."]];
+$('vc').innerHTML=VOICE.map(v=>`<div class="box"><div><div class="to">${v[1]}</div><blockquote>${esc(v[2])}</blockquote></div><div><div class="picks"><label class="pk"><input type="radio" name="${v[0]}" value="yes">Sounds like me</label><label class="pk"><input type="radio" name="${v[0]}" value="close">Close</label><label class="pk"><input type="radio" name="${v[0]}" value="no">Not me</label></div><textarea name="${v[0]}-edit" aria-label="Your version, ${esc(v[1]).toLowerCase()}" placeholder="Your version"></textarea></div></div>`).join('');
 
 /* save: each form posts its answers to /api/hotg-brief */
 document.querySelectorAll('form[data-part]').forEach(f=>f.addEventListener('submit',async e=>{

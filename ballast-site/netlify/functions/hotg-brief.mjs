@@ -9,7 +9,7 @@ const same = (a, b) => timingSafeEqual(createHash("sha256").update(a).digest(), 
 const isAdmin = req => { const k = req.headers.get("x-admin-key") || "", pw = process.env.ADMIN_PASSWORD || "";
   return createHash("sha256").update(k).digest("hex") === KEY_SHA256 || (pw && same(k, pw)); };
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store", "x-robots-tag": "noindex" } });
-const PARTS = new Set(["court", "reels", "players", "lockers"]);
+const PARTS = new Set(["voice", "court", "reels", "players", "brands", "lockers"]);
 
 export default async (req) => {
   const st = getStore({ name: "hotg-brief", consistency: "strong" });
