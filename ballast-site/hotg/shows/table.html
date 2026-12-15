@@ -7,7 +7,7 @@
 <title>Front Row · HOTG</title>
 <meta name="description" content="Every NBA podcast in one place. Pick a show, pick your seat, sit in the front row.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Share+Tech+Mono&family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
 <style>
 @font-face{font-family:Heros;src:url(/hotg-app/fonts/texgyreheros-bold.otf) format('opentype');font-weight:700 900;font-display:swap}
 @font-face{font-family:Heros;src:url(/hotg-app/fonts/texgyreheros-regular.otf) format('opentype');font-weight:400 600;font-display:swap}
@@ -692,18 +692,60 @@ html,body{overflow-x:clip}
   .stepsbar .wrap{height:52px}
 }
 </style>
+<style>
+/* sky skin: Front Row in the home page's look (sky, glass, Audiowide, flip tiles, press keys) */
+:root{--sky:#3f8ef0;--sky-d:#1f63c9;--mist:#eaf3ff;--steel-d:#5e6670;
+  --red-d:#6E141D;--green-d:#0B5A25;--blue-d:#1A2670;--yellow-d:#8F5A00;--red-l:#FBE3E1;--green-l:#DDF3E3;--blue-l:#E3E7FA;--yellow-l:#FDF0D2;
+  --ink:#1d2733;--card:#fff;--paper2:#eef3fa;--line:#d3d8de;--mute:#5b6470;
+  --disp:'Audiowide',system-ui,sans-serif;--body:'Exo 2',system-ui,sans-serif;--mono:'Share Tech Mono',ui-monospace,monospace}
+html,body{background:var(--mist)}
+body{background:var(--mist) url(/hotg/img/mock-sky/sky.webp) center top/100% auto no-repeat}
+.disp{font-weight:400;letter-spacing:.01em;text-transform:lowercase;font-style:normal}
+h1.disp,h2.disp{display:inline-block;transform:skewX(-12deg);transform-origin:left}
+.mono{text-transform:none;letter-spacing:0;font-size:13px}
+.fl{--c:var(--sky-d);--cd:#123c7a;--cl:#e3eefc;--h:40px;display:inline-flex;align-items:stretch;perspective:420px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.fl>span{display:grid;transform-style:preserve-3d;transition:transform .36s cubic-bezier(.3,.7,.2,1)}
+.fl>span>span{grid-area:1/1;display:flex;align-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;height:var(--h)}
+.fl>span>span+span{transform:rotateX(180deg)}
+.fl__sw>span{width:var(--h);justify-content:center;border-radius:10px 0 0 10px}
+.fl__sw>span:first-child{background:var(--cl)}
+.fl__sw>span+span{background:var(--cd)}
+.fl__sw img{width:58%;height:58%;object-fit:contain}
+.fl__sw>span+span img{width:72%;height:72%}
+.fl__lb{transition-delay:.05s}
+.fl__lb>span{padding:0 14px 0 12px;white-space:nowrap;border-radius:0 10px 10px 0;background:rgba(255,255,255,.82);font:400 14px/1 var(--disp);text-transform:lowercase;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9)}
+.fl__lb>span+span{background:var(--c);color:#fff}
+.fl[style*="yellow"] .fl__lb>span+span{color:var(--ink)}
+.fl:hover>span,.fl:focus-visible>span,.fl[aria-selected=true]>span,.fl.on>span{transform:rotateX(-180deg)}
+.fl:focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:12px}
+.fl--lg{--h:56px}.fl--lg .fl__lb>span{font-size:17px;padding:0 18px 0 16px}
+.top.hn{background:rgba(255,255,255,.62);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);color:var(--ink);border-bottom:1px solid rgba(255,255,255,.9);box-shadow:0 6px 24px rgba(31,99,201,.12)}
+.top.hn .hn__wm{filter:none}
+.sknav{display:flex;gap:8px;align-self:center}
+.sknav .fl::after{display:none}
+.top.hn .hud{background:#fff;color:var(--ink);box-shadow:0 4px 0 #BFC8D4}
+.top.hn .hud small{color:var(--mute)}
+.stepsbar{background:rgba(255,255,255,.45);color:var(--ink);border-top:1px solid rgba(255,255,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.stepsbar .step{color:var(--ink)}
+.lobby{background:transparent}
+.pbar,.house,.crowd,.gm,.clock,.orig,.orig2,.lr__body,.cl__body,.px,.px__hero,.lvlup__c,.toast{background:#1d2733}
+.chip,.pchip,.lnk,.go,.how span,.find,.px__pill{border-radius:10px!important}
+.chip,.pchip.plain,.lnk{background:#fff;box-shadow:0 4px 0 #BFC8D4!important;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--sky-d);color:#fff;box-shadow:0 1px 0 #123c7a!important;transform:translateY(3px)}
+.go{box-shadow:0 4px 0 #05080c}
+.tk,.mini,.box,.hc,.qt{box-shadow:0 5px 0 #D3D9E1!important;border-radius:16px}
+.pex .mono{color:var(--mute)}
+.pq-ex{background:#fff!important;color:var(--ink)!important;border:1px solid #d3d8de!important;border-radius:10px!important;box-shadow:0 3px 0 #BFC8D4}
+.pq-ex:hover{background:var(--blue-l)!important}
+@media (max-width:820px){.sknav{display:none}body{background-size:220% auto}}
+</style>
 </head>
 <body>
 
 <header class="top hn">
   <div class="hn__in">
     <a class="hn__logo" href="/hotg/shows/" aria-label="HOTG"><img class="hn__bm" src="img/bloom-red.png" alt=""><img class="hn__wm" src="/hotg-app/mock2/wordmark.svg" alt="HOTG"></a>
-    <nav class="hn__nav" aria-label="HOTG">
-      <a href="/hotg/shows/table.html" style="--c:#B3202E" aria-current="page"><img src="/hotg/img/marks/front-row-col.png" alt="">Front Row</a>
-      <a href="/hotg/reels/" style="--c:#17963F"><img src="/hotg/img/marks/reels-col.png" alt="">Reels</a>
-      <a href="/hotg/archive/" style="--c:#2E3FB0"><img src="/hotg/img/marks/archive-col.png" alt="">Archive</a>
-      <a href="/hotg/on-court/" style="--c:#F2A51A"><img src="/hotg/img/marks/on-court-col.png" alt="">On Court</a>
-    </nav>
+    <nav class="hn__nav sknav" aria-label="HOTG"><a class="fl on" href="/hotg/shows/table.html" aria-current="page" style="--c:var(--red);--cd:var(--red-d);--cl:var(--red-l)"><span class="fl__sw"><span><img src="/hotg/img/marks/front-row-col.png" alt=""></span><span><img src="/hotg/shows/img/bloom-red.png" alt=""></span></span><span class="fl__lb"><span>Front Row</span><span>Front Row</span></span></a><a class="fl" href="/hotg/reels/" style="--c:var(--green);--cd:var(--green-d);--cl:var(--green-l)"><span class="fl__sw"><span><img src="/hotg/img/marks/reels-col.png" alt=""></span><span><img src="/hotg/shows/img/bloom-green.png" alt=""></span></span><span class="fl__lb"><span>Reels</span><span>Reels</span></span></a><a class="fl" href="/hotg/archive/" style="--c:var(--blue);--cd:var(--blue-d);--cl:var(--blue-l)"><span class="fl__sw"><span><img src="/hotg/img/marks/archive-col.png" alt=""></span><span><img src="/hotg/shows/img/bloom-blue.png" alt=""></span></span><span class="fl__lb"><span>Archive</span><span>Archive</span></span></a><a class="fl" href="/hotg/on-court/" style="--c:var(--yellow);--cd:var(--yellow-d);--cl:var(--yellow-l)"><span class="fl__sw"><span><img src="/hotg/img/marks/on-court-col.png" alt=""></span><span><img src="/hotg/shows/img/bloom-yellow.png" alt=""></span></span><span class="fl__lb"><span>On Court</span><span>On Court</span></span></a></nav>
     <div class="hn__end"><button class="hud" id="hud" type="button" aria-label="Your row and points"><span class="hud__row" id="hud-row">E</span><span class="hud__t"><b id="hud-b">Row E · 0 XP</b><span class="hud__bar"><i id="hud-bar" style="width:0"></i></span><small id="hud-s">Earn your way to the front row</small></span></button></div>
   </div>
 </header>

@@ -6,51 +6,54 @@
 <title>On Court · HOTG</title>
 <meta name="description" content="HOTG 3-on-3 tournaments and hangouts with former NBA players.">
 <link rel="icon" href="/hotg/shows/img/bloom-yellow.png">
-<link rel="stylesheet" href="/hotg/hn.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Share+Tech+Mono&family=Exo+2:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hotg/sky.css?v=1">
 <style>
 .oc-yel{background:var(--yellow)}
 /* the weekend: three days side by side */
 .days{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,20px)}
-.day{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:clamp(20px,2vw,28px);display:flex;flex-direction:column;gap:14px}
-.day.sun{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.day__k{font:700 12px/1 Heros,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.day{background:#fff;border:0;box-shadow:0 6px 0 #D3D9E1;border-radius:18px;padding:clamp(20px,2vw,28px);display:flex;flex-direction:column;gap:14px}
+.day.sun{background:var(--ink);box-shadow:0 6px 0 #05080c;color:#fff}
+.day__k{font:14px/1 var(--mono);color:var(--yellow-d)}
 .day.sun .day__k{color:var(--yellow)}
-.day h3{margin:0;font:700 clamp(26px,2.4vw,36px)/1 Heros,Arial,sans-serif;letter-spacing:-.035em}
+.day h3{margin:0;font:400 clamp(24px,2.2vw,32px)/1.05 var(--disp);text-transform:lowercase;transform:skewX(-12deg);transform-origin:left}
 .day ul{list-style:none;margin:0;padding:0;display:grid}
 .day li{padding:11px 0;border-top:1.5px solid var(--line);font-size:17px;line-height:1.3}
-.day.sun li{border-color:#3a342d;color:#e6ddcf}
+.day.sun li{border-color:#334150;color:#dfe6ee}
 /* ways in */
 .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,20px)}
-.way{border-top:5px solid var(--c);padding-top:18px}
-.way b{display:block;font:700 clamp(22px,2vw,28px)/1.05 Heros,Arial,sans-serif;letter-spacing:-.03em;margin-bottom:8px}
-.way p{margin:0;font-size:17px;line-height:1.4;color:#3d3833;max-width:420px}
+.way{background:#fff;border-radius:18px;padding:20px;box-shadow:0 6px 0 color-mix(in srgb,var(--c) 35%,#d3d9e1)}
+.way b{display:block;font:600 clamp(22px,2vw,28px)/1.05 var(--body);letter-spacing:-.03em;margin-bottom:8px}
+.way p{margin:0;font-size:17px;line-height:1.4;color:#2c3946;max-width:420px}
 /* the court map */
 .map{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:clamp(20px,3vw,56px);align-items:center}
-.map__art{background:var(--card);border-radius:22px;padding:clamp(12px,2vw,28px)}
+.map__art{background:#fff;border-radius:22px;padding:clamp(12px,2vw,28px)}
 .map__art img{display:block;width:100%;height:auto}
 .map__pins{position:relative}
-.map__pins i{position:absolute;transform:translate(-50%,-50%);width:clamp(20px,2.2vw,30px);height:clamp(20px,2.2vw,30px);border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);border:2px solid var(--card);font:700 clamp(10px,1vw,14px)/1 Heros,Arial,sans-serif;font-style:normal}
+.map__pins i{position:absolute;transform:translate(-50%,-50%);width:clamp(20px,2.2vw,30px);height:clamp(20px,2.2vw,30px);border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);border:2px solid var(--card);font:600 clamp(10px,1vw,14px)/1 var(--body);font-style:normal}
 .zones{list-style:none;margin:0;padding:0;counter-reset:z;display:grid}
 .zones li{counter-increment:z;display:grid;grid-template-columns:34px 1fr;gap:0 12px;align-items:baseline;padding:10px 0;border-top:1.5px solid var(--line)}
-.zones li::before{content:counter(z);grid-row:span 2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);font:700 13px/1 Heros,Arial,sans-serif;align-self:center}
-.zones b{font:700 17px/1.2 Heros,Arial,sans-serif}
+.zones li::before{content:counter(z);grid-row:span 2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);font:600 13px/1 var(--body);align-self:center}
+.zones b{font:600 17px/1.2 var(--body)}
 .zones span{font-size:15px;color:var(--mute)}
 /* hangouts */
 .hang{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,56px);align-items:center}
-.hang__art{background:var(--card);border-radius:22px;padding:clamp(12px,2vw,24px)}
+.hang__art{background:#fff;border-radius:22px;padding:clamp(12px,2vw,24px)}
 .hang__art img{display:block;width:100%;height:auto}
 .hang__list{display:grid;gap:clamp(14px,1.6vw,22px)}
 .hang__list div{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;align-items:start}
 .hang__list img{width:44px;height:44px;grid-row:span 2}
-.hang__list b{font:700 clamp(20px,1.8vw,26px)/1.1 Heros,Arial,sans-serif;letter-spacing:-.025em}
-.hang__list p{margin:0;font-size:17px;line-height:1.4;color:#3d3833}
+.hang__list b{font:600 clamp(20px,1.8vw,26px)/1.1 var(--body);letter-spacing:-.025em}
+.hang__list p{margin:0;font-size:17px;line-height:1.4;color:#2c3946}
 /* the tour line */
 .tour{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-top:34px}
 .tour::before{content:"";position:absolute;left:14px;right:14px;top:13px;height:4px;border-radius:4px;background:var(--ink)}
 .stop{position:relative}
-.stop::before{content:"";position:absolute;top:-34px;left:0;width:30px;height:30px;border-radius:50%;background:var(--paper);border:4px solid var(--ink);box-sizing:border-box}
+.stop::before{content:"";position:absolute;top:-34px;left:0;width:30px;height:30px;border-radius:50%;background:#fff;border:4px solid var(--ink);box-sizing:border-box}
 .stop.on::before{background:var(--yellow)}
-.stop b{display:block;font:700 clamp(20px,2vw,30px)/1.05 Heros,Arial,sans-serif;letter-spacing:-.03em;margin:8px 0 4px}
+.stop b{display:block;font:600 clamp(20px,2vw,30px)/1.05 var(--body);letter-spacing:-.03em;margin:8px 0 4px}
 .stop span{font-size:16px;color:var(--mute)}
 @media (max-width:900px){
   .days,.ways{grid-template-columns:1fr}
@@ -60,45 +63,80 @@
   .stop::before{top:2px;left:-46px}
   .stop b{margin-top:0}
 }
+/* merch */
+.mz{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:clamp(20px,3vw,44px);align-items:center}
+.mz__art{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mz__art img{width:100%;border-radius:14px;border:3px solid #fff;box-shadow:0 5px 0 #D3D9E1}
+.mz__l{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mi{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 5px 0 #D3D9E1;display:grid;grid-template-columns:40px 1fr;gap:4px 12px;align-items:start}
+.mi img{width:40px;height:40px;grid-row:span 2}
+.mi b{font:600 18px/1.2 var(--body)}
+.mi p{font-size:15px;line-height:1.4;color:#2c3946}
+/* lockers */
+.lkr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.door{position:relative;border-radius:18px;padding:18px;background:linear-gradient(160deg,#f7f9fb,#d9dfe6 55%,#bcc4ce);box-shadow:0 8px 0 #9aa3ae,0 26px 40px -20px rgba(20,50,110,.55)}
+.door__top{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid rgba(0,0,0,.12)}
+.door__top img{width:56px;height:56px;animation:spin 50s linear infinite}
+.door__top b{font:400 22px/1 var(--disp);text-transform:lowercase;transform:skewX(-12deg);transform-origin:left;display:block}
+.door__top small{font:13px var(--mono);color:var(--steel-d)}
+.vents{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0}
+.vents i{height:6px;border-radius:3px;background:rgba(40,50,62,.35);box-shadow:inset 0 1px 1px rgba(0,0,0,.35)}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.shelf div{background:rgba(255,255,255,.75);border-radius:12px;padding:12px 10px;text-align:center;font-size:13.5px;line-height:1.3;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9)}
+.shelf div b{display:block;font:600 14px/1.2 var(--body);margin-bottom:4px}
+.shelf div span{color:var(--steel-d)}
+.door__note{margin-top:12px;padding:8px;border-radius:8px;background:#2b333d;color:#e9edf2;font:12.5px var(--mono);text-align:center}
+.gifts{display:grid;gap:10px}
+.gifts li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 4px 0 #D3D9E1;font-size:16px;line-height:1.35}
+.gifts img{width:36px;height:36px}
+.lkr h3{font:600 19px var(--body);margin:0 0 12px}
+.lkr p.n{margin-top:14px;font-size:15.5px;color:#2c3946}
+@media (max-width:900px){.mz,.lkr{grid-template-columns:1fr}.mz__l{grid-template-columns:1fr}.shelf{grid-template-columns:1fr 1fr}}
 </style>
 </head>
-<body class="pg">
-<header class="hn">
-  <div class="hn__in">
-    <a class="hn__logo" href="/hotg/shows/" aria-label="HOTG"><img class="hn__bm" src="/hotg/shows/img/bloom-red.png" alt=""><img class="hn__wm" src="/hotg-app/mock2/wordmark.svg" alt="HOTG"></a>
-    <nav class="hn__nav" aria-label="HOTG">
-      <a href="/hotg/shows/table.html" style="--c:#B3202E"><img src="/hotg/img/marks/front-row-col.png" alt="">Front Row</a>
-      <a href="/hotg/reels/" style="--c:#17963F"><img src="/hotg/img/marks/reels-col.png" alt="">Reels</a>
-      <a href="/hotg/archive/" style="--c:#2E3FB0"><img src="/hotg/img/marks/archive-col.png" alt="">Archive</a>
-      <a href="/hotg/on-court/" style="--c:#F2A51A" aria-current="page"><img src="/hotg/img/marks/on-court-col.png" alt="">On Court</a>
-    </nav>
+<body class="sk">
+<header class="nv">
+  <div class="nv__in">
+    <a class="nv__logo" href="/hotg/shows/" aria-label="HOTG home"><img class="bm" src="/hotg/shows/img/bloom-red.png" alt=""><img class="wm" src="/hotg-app/mock2/wordmark.svg" alt="HOTG"></a>
+    <nav aria-label="HOTG"><a class="fl" href="/hotg/shows/table.html" style="--c:var(--red);--cd:var(--red-d);--cl:var(--red-l)"><span class="fl__sw"><span><img src="/hotg/img/marks/front-row-col.png" alt=""></span><span><img src="/hotg/shows/img/bloom-red.png" alt=""></span></span><span class="fl__lb"><span>Front Row</span><span>Front Row</span></span></a><a class="fl" href="/hotg/reels/" style="--c:var(--green);--cd:var(--green-d);--cl:var(--green-l)"><span class="fl__sw"><span><img src="/hotg/img/marks/reels-col.png" alt=""></span><span><img src="/hotg/shows/img/bloom-green.png" alt=""></span></span><span class="fl__lb"><span>Reels</span><span>Reels</span></span></a><a class="fl" href="/hotg/archive/" style="--c:var(--blue);--cd:var(--blue-d);--cl:var(--blue-l)"><span class="fl__sw"><span><img src="/hotg/img/marks/archive-col.png" alt=""></span><span><img src="/hotg/shows/img/bloom-blue.png" alt=""></span></span><span class="fl__lb"><span>Archive</span><span>Archive</span></span></a><a class="fl on" href="/hotg/on-court/" aria-current="page" style="--c:var(--yellow);--cd:var(--yellow-d);--cl:var(--yellow-l)"><span class="fl__sw"><span><img src="/hotg/img/marks/on-court-col.png" alt=""></span><span><img src="/hotg/shows/img/bloom-yellow.png" alt=""></span></span><span class="fl__lb"><span>On Court</span><span>On Court</span></span></a></nav>
   </div>
 </header>
 
-<header class="pg-h">
-  <div class="w">
-    <img class="pg-h__bm" src="/hotg/img/marks/on-court-col.png" alt="">
-    <h1>On Court</h1>
-    <p>HOTG 3-on-3 tournaments and hangouts with former NBA players. <b>The first one is in Los Angeles.</b> Dates to come.</p>
-  </div>
-</header>
+<header class="pt" id="top"><div class="w">
+  <img class="pt__b" src="/hotg/shows/img/bloom-yellow.png" alt="">
+  <h1><span class="disp">on court</span></h1>
+  <p>HOTG 3-on-3 tournaments and hangouts with former NBA players. <b>The first one is in Los Angeles.</b> Dates to come.</p>
+</div></header>
 
 <main class="w">
-  <div class="sh2"><img src="/hotg/shows/img/bloom-yellow.png" alt=""><h2>The Run</h2><p>A 3-on-3 weekend at one gym or outdoor court · 16 teams · pool play Saturday, knockouts Sunday</p></div>
+  <section class="win" style="--c:var(--yellow)">
+    <div class="win__bar"><img src="/hotg/img/marks/on-court-col.png" alt="">The Run<span class="ln"></span><span class="dt"><i></i><i></i><i></i></span></div>
+    <div class="win__b">
+      <div class="wh"><h2><span class="disp">the run</span></h2><p>A 3-on-3 weekend at one gym or outdoor court · 16 teams · pool play Saturday, knockouts Sunday</p></div>
   <div class="days">
     <div class="day"><span class="day__k">Friday</span><h3>Tip-off</h3><ul><li>The Bloom Bar truck opens with a city drop</li><li>Team draft party, legends picked</li><li>War Stories live, open to fans</li><li>Afterparty with the DJ</li></ul></div>
     <div class="day"><span class="day__k">Saturday</span><h3>Pool play</h3><ul><li>Games on both courts all day</li><li>Signings in the tent</li><li>Creator challenges and 1-on-1s</li><li>New Bloom Bar merch drops</li><li>DJ set and open runs</li></ul></div>
     <div class="day sun"><span class="day__k">Sunday</span><h3>Championship Sunday</h3><ul><li>The MC takes over</li><li>Ask a Legend, live on the stage</li><li>Semis, then a legends game</li><li>The final</li><li>Trophy, MVP and a closing drop</li></ul></div>
   </div>
+    </div>
+  </section>
 
-  <div class="sh2"><img src="/hotg/shows/img/bloom-yellow.png" alt=""><h2>How to play</h2><p>Fans, local hoopers and legends on the same teams</p></div>
+  <section class="win" style="--c:var(--yellow)">
+    <div class="win__bar"><img src="/hotg/img/marks/on-court-col.png" alt="">How to play<span class="ln"></span><span class="dt"><i></i><i></i><i></i></span></div>
+    <div class="win__b">
+      <div class="wh"><h2><span class="disp">how to play</span></h2><p>Fans, local hoopers and legends on the same teams</p></div>
   <div class="ways">
     <div class="way" style="--c:var(--red)"><b>Bring a crew</b><p>Your team buys in. Every player gets XP and a tee.</p></div>
     <div class="way" style="--c:var(--green)"><b>Come solo</b><p>Sign up as a free agent. You are placed on a team at Friday's draft party, matched by level.</p></div>
     <div class="way" style="--c:var(--blue)"><b>Draft a legend</b><p>Teams buy a pick in Friday's draft. The legend you draft coaches or plays with your team all weekend.</p></div>
   </div>
+    </div>
+  </section>
 
-  <div class="sh2"><img src="/hotg/shows/img/bloom-yellow.png" alt=""><h2>At the court</h2><p>Everything in one place for the weekend</p></div>
+  <section class="win" style="--c:var(--yellow)">
+    <div class="win__bar"><img src="/hotg/img/marks/on-court-col.png" alt="">At the court<span class="ln"></span><span class="dt"><i></i><i></i><i></i></span></div>
+    <div class="win__b">
+      <div class="wh"><h2><span class="disp">at the court</span></h2><p>Everything in one place for the weekend</p></div>
   <div class="map">
     <div class="map__art"><div class="map__pins"><img src="court-map.svg" alt="Map of The Run: the main court, a second court, the Bloom Bar truck, a podcast stage, a signing tent, a creator corner, an MC booth, food stalls, a sponsor wall and the entry"><i style="left:53.40%;top:49.64%">1</i><i style="left:23.43%;top:35.17%">2</i><i style="left:87.51%;top:50.94%">3</i><i style="left:77.00%;top:60.35%">4</i><i style="left:37.47%;top:14.76%">5</i><i style="left:61.07%;top:31.98%">6</i><i style="left:41.00%;top:69.61%">7</i><i style="left:64.86%;top:73.23%">8</i><i style="left:52.45%;top:78.15%">9</i><i style="left:10.85%;top:34.01%">10</i></div></div>
     <ol class="zones">
@@ -114,25 +152,94 @@
       <li><b>Entry</b><span>Check in for XP</span></li>
     </ol>
   </div>
+    </div>
+  </section>
 
-  <div class="sh2"><img src="/hotg/shows/img/bloom-yellow.png" alt=""><h2>Hangouts</h2><p>Between tournament weekends</p></div>
+  <section class="win" style="--c:var(--yellow)">
+    <div class="win__bar"><img src="/hotg/img/marks/on-court-col.png" alt="">Hangouts<span class="ln"></span><span class="dt"><i></i><i></i><i></i></span></div>
+    <div class="win__b">
+      <div class="wh"><h2><span class="disp">hangouts</span></h2><p>Between tournament weekends</p></div>
   <div class="hang">
     <div class="hang__art"><img src="truck.svg" alt="The Bloom Bar truck: a yellow truck with a serving window, a poster wall and a bloom on the roof"></div>
     <div class="hang__list">
       <div><img src="/hotg/shows/img/bloom-red.png" alt=""><b>War Stories live</b><p>Podcast nights with legends, recorded in front of fans.</p></div>
       <div><img src="/hotg/shows/img/bloom-green.png" alt=""><b>Open runs</b><p>Pickup games with a DJ, open to everyone.</p></div>
-      <div><img src="/hotg/shows/img/bloom-yellow.png" alt=""><b>The Bloom Bar truck</b><p>Merch drops only sold at the truck. Tap your fan card for XP.</p></div>
+      <div><img src="/hotg/shows/img/bloom-yellow.png" alt=""><b>The Bloom Bar truck</b><p>Merch, signings and award pieces at each stop.</p></div>
     </div>
   </div>
+    </div>
+  </section>
 
-  <div class="sh2"><img src="/hotg/shows/img/bloom-yellow.png" alt=""><h2>The tour</h2><p>Los Angeles first, then on the road</p></div>
+  <section class="win" id="merch" style="--c:var(--yellow)">
+    <div class="win__bar"><img src="/hotg/img/marks/on-court-col.png" alt="">Merch<span class="ln"></span><span class="dt"><i></i><i></i><i></i></span></div>
+    <div class="win__b">
+      <div class="wh"><h2><span class="disp">merch</span></h2><p>Sold online and at the Bloom Bar truck. Dates to come.</p></div>
+      <div class="mz">
+        <div class="mz__art"><img src="/hotg/img/home/shorts-red.webp" alt="HOTG mesh shorts, red" loading="lazy"><img src="/hotg/img/home/shorts-blue.webp" alt="HOTG mesh shorts, blue" loading="lazy"><img src="/hotg/img/home/shorts-gold.webp" alt="HOTG mesh shorts, gold" loading="lazy"><img src="/hotg/img/home/shorts-green.webp" alt="HOTG mesh shorts, green" loading="lazy"></div>
+        <div class="mz__l">
+          <div class="mi"><img src="/hotg/shows/img/bloom-red.png" alt=""><b>Signed merch</b><p>Jerseys, balls and prints signed by the players at HOTG events. Each piece is numbered.</p></div>
+          <div class="mi"><img src="/hotg/img/home/bloom-chrome.webp" alt=""><b>Award editions</b><p>A short run of tees, pins and prints for each Lockers award, with the winner's name. Sold after the award is given.</p></div>
+          <div class="mi"><img src="/hotg/shows/img/bloom-green.png" alt=""><b>Everyday merch</b><p>Mesh shorts in ten colours, tees, pins and hats.</p></div>
+          <div class="mi"><img src="/hotg/shows/img/bloom-blue.png" alt=""><b>XP</b><p>Every purchase adds XP to your fan card, online or at the truck.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="win" id="lockers" style="--c:var(--chrome-d)">
+    <div class="win__bar"><img src="/hotg/img/home/bloom-chrome.webp" alt="">Lockers<span class="ln"></span><span class="dt"><i></i><i></i><i></i></span></div>
+    <div class="win__b">
+      <div class="wh"><h2><span class="disp">lockers</span></h2><p>Every player in HOTG gets a locker: one page with their awards, gifts from other players, signed drops, Reels and clips.</p></div>
+      <div class="lkr">
+        <div class="door" aria-label="Example locker">
+          <div class="door__top"><img src="/hotg/img/home/bloom-chrome.webp" alt=""><div><b>player name</b><small>example locker</small></div></div>
+          <div class="vents"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="shelf">
+            <div><b>Awards</b><span>Voted by players</span></div>
+            <div><b>Gifts</b><span>Who gave them, and why</span></div>
+            <div><b>Signed drops</b><span>Merch they signed</span></div>
+            <div><b>Reels</b><span>Their stories</span></div>
+            <div><b>Clips</b><span>From the archive</span></div>
+            <div><b>Events</b><span>Runs they played</span></div>
+          </div>
+          <div class="door__note">Lockers open when players join</div>
+        </div>
+        <div>
+          <h3>Gifts a player can be given</h3>
+          <ul class="gifts">
+            <li><img src="/hotg/img/home/bloom-chrome.webp" alt="">A one-off award piece, engraved with their name</li>
+            <li><img src="/hotg/shows/img/bloom-red.png" alt="">A jersey or ball signed by another legend</li>
+            <li><img src="/hotg/shows/img/bloom-yellow.png" alt="">A court named after them at a 3-on-3</li>
+            <li><img src="/hotg/shows/img/bloom-green.png" alt="">A Reel made from a story about them</li>
+          </ul>
+          <p class="n">Baron and the other players give them. Each gift shows in the player's locker with who gave it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="win" style="--c:var(--yellow)">
+    <div class="win__bar"><img src="/hotg/img/marks/on-court-col.png" alt="">The tour<span class="ln"></span><span class="dt"><i></i><i></i><i></i></span></div>
+    <div class="win__b">
+      <div class="wh"><h2><span class="disp">the tour</span></h2><p>Los Angeles first, then on the road</p></div>
   <div class="tour">
     <div class="stop on"><b>Los Angeles</b><span>The first Run and the truck's first stop</span></div>
     <div class="stop"><b>Three more cities</b><span>The Run and the truck, city to city</span></div>
     <div class="stop"><b>All-Star or Summer League</b><span>A Run during the league's big week</span></div>
   </div>
+    </div>
+  </section>
+
+  <section class="win" style="--c:var(--sky-d)">
+    <div class="win__bar"><img src="/hotg/shows/img/bloom-red.png" alt="">More HOTG<span class="ln"></span><span class="dt"><i></i><i></i><i></i></span></div>
+    <div class="win__b"><div class="nx"><a href="/hotg/shows/table.html" style="--c:var(--red)"><img src="/hotg/shows/img/bloom-red.png" alt=""><b>Front Row</b><span>The podcast table. Take a seat and send the shows a question.</span></a><a href="/hotg/reels/" style="--c:var(--green)"><img src="/hotg/shows/img/bloom-green.png" alt=""><b>Reels</b><span>Player stories acted out in their own voice. New every night.</span></a><a href="/hotg/archive/" style="--c:var(--blue)"><img src="/hotg/shows/img/bloom-blue.png" alt=""><b>Archive</b><span>Every story clip from 45 player shows, searchable.</span></a></div></div>
+  </section>
 </main>
 
-<footer class="pg-foot"><div class="w"><span>History of the Game</span><img src="/hotg/shows/img/bloom-yellow.png" alt=""></div></footer>
+<footer class="ft"><div class="w">
+  <div class="ft__in"><img src="/hotg/shows/img/bloom-red.png" alt="" width="34" height="34"><span class="disp">history of the game</span><nav><a href="/hotg/shows/table.html">Front Row</a><a href="/hotg/reels/">Reels</a><a href="/hotg/archive/">Archive</a><a href="/hotg/on-court/">On Court</a></nav></div>
+  <div class="ft__b"><span>History of the Game</span><a href="#top">Back to top ↑</a></div>
+</div></footer>
+<nav class="dock" aria-label="HOTG sections"><a href="/hotg/shows/table.html" style="--cl:var(--red-l)"><img src="/hotg/shows/img/bloom-red.png" alt="">Front Row</a><a href="/hotg/reels/" style="--cl:var(--green-l)"><img src="/hotg/shows/img/bloom-green.png" alt="">Reels</a><a href="/hotg/archive/" style="--cl:var(--blue-l)"><img src="/hotg/shows/img/bloom-blue.png" alt="">Archive</a><a href="/hotg/on-court/" aria-current="page" style="--cl:var(--yellow-l)"><img src="/hotg/shows/img/bloom-yellow.png" alt="">On Court</a></nav>
 </body>
 </html>
