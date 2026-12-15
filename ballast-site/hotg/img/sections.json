@@ -1,0 +1,91 @@
+{
+  "hotg": {
+    "name": "History of the Game",
+    "bloom_chrome": "/hotg/img/home/bloom-chrome.webp",
+    "bloom_gold": "/hotg/img/home/bloom-gold.webp",
+    "bloom_metal_red": "/hotg/img/home/bloom-met-red.webp",
+    "bloom_3d": "/hotg/shows/img/bloom-red.png",
+    "bloom_mask": "/hotg/shows/img/bloom-mask.png",
+    "wordmark": "/hotg-app/mock2/wordmark.svg",
+    "sky": [
+      "/hotg/img/mock-sky/sky.webp",
+      "/hotg/img/mock-sky/sky2.webp"
+    ]
+  },
+  "front-row": {
+    "name": "Front Row",
+    "colour": "#B3202E",
+    "href": "/hotg/shows/table.html",
+    "mark": "/hotg/img/marks/front-row-col.png",
+    "mark_tint": "/hotg/img/marks/front-row-tint.png",
+    "mark_cream": "/hotg/img/marks/front-row-cream.png",
+    "bloom_3d": "/hotg/shows/img/bloom-red.png",
+    "preview": [
+      "/hotg/img/home/front-row-mini.webp"
+    ],
+    "data": [
+      "/hotg/shows/shows.json",
+      "/hotg/shows/panel.json"
+    ]
+  },
+  "reels": {
+    "name": "Reels",
+    "colour": "#17963F",
+    "href": "/hotg/reels/",
+    "mark": "/hotg/img/marks/reels-col.png",
+    "mark_tint": "/hotg/img/marks/reels-tint.png",
+    "mark_cream": "/hotg/img/marks/reels-cream.png",
+    "bloom_3d": "/hotg/shows/img/bloom-green.png",
+    "preview": [
+      "/hotg/shows/reels/<id>.jpg",
+      "/hotg/shows/reels/<id>.mp4"
+    ],
+    "data": [
+      "/hotg/shows/reels/reels.json"
+    ]
+  },
+  "archive": {
+    "name": "Archive",
+    "colour": "#2E3FB0",
+    "href": "/hotg/archive/",
+    "mark": "/hotg/img/marks/archive-col.png",
+    "mark_tint": "/hotg/img/marks/archive-tint.png",
+    "mark_cream": "/hotg/img/marks/archive-cream.png",
+    "bloom_3d": "/hotg/shows/img/bloom-blue.png",
+    "preview": [
+      "/hotg/img/ball-red.webp"
+    ],
+    "data": [
+      "/hotg/archive/news.json",
+      "/hotg/shows/moments.json",
+      "/hotg/shows/shows.json"
+    ]
+  },
+  "on-court": {
+    "name": "On Court",
+    "colour": "#F2A51A",
+    "href": "/hotg/on-court/",
+    "mark": "/hotg/img/marks/on-court-col.png",
+    "mark_tint": "/hotg/img/marks/on-court-tint.png",
+    "mark_cream": "/hotg/img/marks/on-court-cream.png",
+    "bloom_3d": "/hotg/shows/img/bloom-yellow.png",
+    "preview": [
+      "/hotg/on-court/court-map.svg",
+      "/hotg/on-court/truck.svg",
+      "/hotg/img/home/backboard.webp"
+    ],
+    "merch": [
+      "red",
+      "orange",
+      "gold",
+      "green",
+      "teal",
+      "blue",
+      "purple",
+      "rose",
+      "cream",
+      "black"
+    ],
+    "merch_path": "/hotg/img/home/shorts-<colour>.webp"
+  }
+}

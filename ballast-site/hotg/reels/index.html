@@ -66,7 +66,7 @@
   <div class="hn__in">
     <a class="hn__logo" href="/hotg/shows/" aria-label="HOTG"><img class="hn__bm" src="/hotg/shows/img/bloom-red.png" alt=""><img class="hn__wm" src="/hotg-app/mock2/wordmark.svg" alt="HOTG"></a>
     <nav class="hn__nav" aria-label="HOTG">
-      <a href="/hotg/shows/" style="--c:#B3202E"><img src="/hotg/img/marks/front-row-col.png" alt="">Front Row</a>
+      <a href="/hotg/shows/table.html" style="--c:#B3202E"><img src="/hotg/img/marks/front-row-col.png" alt="">Front Row</a>
       <a href="/hotg/reels/" style="--c:#17963F" aria-current="page"><img src="/hotg/img/marks/reels-col.png" alt="">Reels</a>
       <a href="/hotg/archive/" style="--c:#2E3FB0"><img src="/hotg/img/marks/archive-col.png" alt="">Archive</a>
       <a href="/hotg/on-court/" style="--c:#F2A51A"><img src="/hotg/img/marks/on-court-col.png" alt="">On Court</a>
@@ -112,7 +112,7 @@
   // the feed
   $('fds').innerHTML = R.map((r, i) => { const s = SH[r.show];
     return `<div class="fd__it" data-i="${i}"><video src="${B}${esc(r.id)}.mp4" poster="${B}${esc(r.id)}.jpg" playsinline loop preload="none"></video>` +
-      `<div class="fd__i"><b>${esc(r.title)}</b><span>${esc(r.player)} · ${esc(s ? s.name : r.show)} · ${r.secs}s</span><a href="/hotg/shows/#/${esc(r.show)}">More from ${esc(s ? s.name : r.show)} →</a></div></div>` }).join('');
+      `<div class="fd__i"><b>${esc(r.title)}</b><span>${esc(r.player)} · ${esc(s ? s.name : r.show)} · ${r.secs}s</span><a href="/hotg/shows/table.html#/${esc(r.show)}">More from ${esc(s ? s.name : r.show)} →</a></div></div>` }).join('');
   const its = [...$('fds').children], vs = its.map(x => x.querySelector('video'));
   let cur = 0, snd = true, last = null;
   const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target.querySelector('video');

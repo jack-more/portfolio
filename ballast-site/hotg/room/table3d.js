@@ -17,7 +17,7 @@ const HIGH = { w: 1376, h: 768, src: 'img/table/plate-sm.webp', you: [688, 700],
 // desktop: the low plate (gen/locker3d/plate-h.png), a fan's eye from the front row, 21:9; fitted by gen/locker3d/fitcam2.py
 // (the table top's back edge, 32 points, and its two ends; under 1 px rms)
 const LOW = { w: 2816, h: 1195, src: 'img/table/plate-low.webp', you: [1408, 960], cam: { fov: 38.95, el: 13.96, d: 2.855, tx: -.0118, tz: -.1042 } };
-const TABLE = { a: .78, b: .78, h: .3 };
+const TABLE = { a: .78, b: .78, h: .22 };
 // bodies (gen/locker3d/bodies.jsonl): height, neck height as a fraction, neck and base offsets, all in model units
 const BODY0 = {"baron":{"H":1.1024,"neck":0.6859,"nx":0.0068,"nz":-0.0325},"blake":{"H":1.1037,"neck":0.7141,"nx":-0.0028,"nz":-0.0041},"barnes":{"H":1.0986,"neck":0.7353,"nx":-0.0018,"nz":-0.0057},"jackson":{"H":1.104,"neck":0.7212,"nx":0.0055,"nz":-0.0032},"kg":{"H":1.0942,"neck":0.6482,"nx":-0.0014,"nz":-0.0239},"pierce":{"H":1.1146,"neck":0.6929,"nx":0.0111,"nz":-0.0219},"gil":{"H":1.1029,"neck":0.6318,"nx":0.0013,"nz":0.0185},"nick":{"H":1.0727,"neck":0.7094,"nx":0.0042,"nz":-0.0293},"jrich":{"H":1.107,"neck":0.6906,"nx":-0.0004,"nz":-0.0047},"tallen":{"H":1.0896,"neck":0.6859,"nx":0.0018,"nz":-0.0246}};
 // heads (img/h25/heads.json): aspect w/h, neck point (fraction of the crop, from the top), face width as a fraction of the crop
@@ -31,13 +31,15 @@ const bodiesReady = fetch(new URL('m/bodies.json', import.meta.url)).then(r => r
 const HEAD = { ...HEAD0 };
 const headsReady = fetch(new URL('img/h25/heads.json?v=6', import.meta.url)).then(r => r.json()).then(j => {
   for (const [k, m] of Object.entries(j)) HEAD[k] = { a: m.w / m.h, n: m.neck, fw: m.fw, f: m.face } }).catch(() => {});
-const NECK_H = .46;      // floor to neck, world units
-const FACE_W = .056;     // width of a face, world units (real proportions: about 1/12 of standing height)
+/* proportions: the mini-figure look (big head, small stubby body, about two and a half heads tall, standing on a base) */
+const NECK_H = .34;      // base to neck, world units
+const FACE_W = .22;      // width of a face, world units: the head comes out about as tall as the body below the neck
+const CHUNK = 1.28;      // bodies are widened this much against their height, so they read as toys
 const SEAT_R = .2;     // how far behind the table edge a player stands
 const SEATS = 6;
 const HOP = .36;        // seconds per hop
-const BASE_H = 0;       // players stand straight on the floor (no bobblehead base)
-const NECK_R = .014;    // the neck
+const BASE_H = .05;     // the round lacquered base every figure stands on
+const NECK_R = .03;     // the neck the head bobbles on
 
 /* the bodies were generated standing on a round base: cut it off so the players stand on the floor.
    Returns the height of the base top in model units (the model's feet). */
@@ -168,9 +170,9 @@ export async function createTable(stage, { players, lineup, bench = [], seats, o
   }
 
   /* every figure gets the same lacquered base, and a neck in his own skin tone (sampled from under his chin) so the cut never shows */
-  const baseGeo = new THREE.CylinderGeometry(.118, .128, BASE_H, 48); baseGeo.translate(0, BASE_H / 2, 0);
+  const baseGeo = new THREE.CylinderGeometry(.15, .16, BASE_H, 48); baseGeo.translate(0, BASE_H / 2, 0);
   const baseMat = new THREE.MeshPhysicalMaterial({ color: 0x0d0b0a, roughness: .28, clearcoat: 1, clearcoatRoughness: .18, envMapIntensity: .9 });
-  const rimGeo = new THREE.TorusGeometry(.1235, .0035, 8, 64); rimGeo.rotateX(Math.PI / 2); rimGeo.translate(0, BASE_H * .82, 0);
+  const rimGeo = new THREE.TorusGeometry(.155, .004, 8, 64); rimGeo.rotateX(Math.PI / 2); rimGeo.translate(0, BASE_H * .82, 0);
   const rimMat = new THREE.MeshStandardMaterial({ color: 0xb08a4e, metalness: 1, roughness: .32, envMapIntensity: 1.2 });
   const neckGeo = new THREE.CylinderGeometry(NECK_R * .9, NECK_R, .045, 24); neckGeo.translate(0, .0225, 0);
   const skinOf = (img, nx, ny, f) => { try {
@@ -187,7 +189,7 @@ export async function createTable(stage, { players, lineup, bench = [], seats, o
   const headMat = (k, map, dmap) => new THREE.ShaderMaterial({
     alphaToCoverage: true,   // soft, antialiased head outline instead of a hard pixel cut
     uniforms: { map: { value: map }, dmap: { value: dmap }, amp: { value: 0 }, size: { value: new THREE.Vector2(1, 1) },
-      lightDir: { value: new THREE.Vector3(-.15, .85, .5).normalize() }, warm: { value: new THREE.Color(1.0, .87, .72) }, lift: { value: .22 } },
+      nx: { value: .5 }, lightDir: { value: new THREE.Vector3(-.15, .85, .5).normalize() }, warm: { value: new THREE.Color(1.0, .87, .72) }, lift: { value: .22 } },
     vertexShader: `uniform sampler2D dmap; uniform float amp; uniform vec2 size; varying vec2 vUv; varying vec3 vN;
       float D(vec2 u){ return texture2D(dmap, u).r; }
       void main(){
@@ -198,9 +200,12 @@ export async function createTable(stage, { players, lineup, bench = [], seats, o
         vN = normalize(normalMatrix * normalize(vec3(-dx, -dy, 1.)));
         gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.);
       }`,
-    fragmentShader: `uniform sampler2D map, dmap; uniform vec3 lightDir, warm; uniform float lift; varying vec2 vUv; varying vec3 vN;
+    fragmentShader: `uniform sampler2D map, dmap; uniform vec3 lightDir, warm; uniform float lift, nx; varying vec2 vUv; varying vec3 vN;
       void main(){
-        vec4 c = texture2D(map, vUv); float al = clamp((c.a - .5) / max(fwidth(c.a), 1e-4) + .5, 0., 1.); if (al <= .01) discard;
+        vec4 c = texture2D(map, vUv); float al = clamp((c.a - .5) / max(fwidth(c.a), 1e-4) + .5, 0., 1.);
+        // round off the bottom of the cut-out (square neck and shoulder corners) into a jaw, so the big head reads as one sculpted piece
+        if (vUv.y < .56) { float e = length(vec2((vUv.x - nx) / .43, (vUv.y - .56) / .5)); al *= 1. - smoothstep(.96, 1.0, e); }
+        if (al <= .01) discard;
         vec3 N = normalize(vN);
         // the face is a studio photo; pull it into the room: warmer, a touch darker, more contrast, lit from the lamp above the table
         vec3 base = pow(c.rgb, vec3(1.12)) * warm;
@@ -232,11 +237,11 @@ export async function createTable(stage, { players, lineup, bench = [], seats, o
     const B = BODY[p.body], Hd = HEAD[p.head];
     const s = NECK_H / (B.H * B.neck - g.top);
     const fig = new THREE.Group(), body = g.scene;
-    body.scale.setScalar(s); body.position.set(-B.nx * s, BASE_H - g.top * s, -B.nz * s);
+    body.scale.set(s * CHUNK, s, s * CHUNK); body.position.set(-B.nx * s * CHUNK, BASE_H - g.top * s, -B.nz * s * CHUNK);
     body.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.material.envMapIntensity = .5; o.material.roughness = Math.max(.42, o.material.roughness ?? .5) } });
     fig.add(body);
     const base = new THREE.Mesh(baseGeo, baseMat), rimg = new THREE.Mesh(rimGeo, rimMat);
-    base.castShadow = base.receiveShadow = true;
+    base.castShadow = base.receiveShadow = true; fig.add(base, rimg);
     const skin = skinOf(map.image, Hd.n[0], Hd.n[1], Hd.f);
     skin.convertSRGBToLinear();
     const neck = new THREE.Mesh(neckGeo, new THREE.MeshStandardMaterial({ color: skin.multiplyScalar(.82), roughness: .45, envMapIntensity: .4 }));
@@ -246,14 +251,14 @@ export async function createTable(stage, { players, lineup, bench = [], seats, o
     // the head: a displaced sheet, its neck point at the pivot
     map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4; dmap.colorSpace = THREE.NoColorSpace;
     const W = FACE_W / Hd.fw, Ht = W / Hd.a, amp = W * .42;
-    const hm = headMat(p.k, map, dmap); hm.uniforms.amp.value = amp; hm.uniforms.size.value.set(W, Ht);
+    const hm = headMat(p.k, map, dmap); hm.uniforms.amp.value = amp; hm.uniforms.size.value.set(W, Ht); hm.uniforms.nx.value = Hd.n[0];
     const head = new THREE.Mesh(new THREE.PlaneGeometry(W, Ht, 96, 128), hm);
     head.position.set((.5 - Hd.n[0]) * W, (Hd.n[1] - .5) * Ht, -amp * .55);
     head.castShadow = true;
     head.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map, alphaTest: .5 });
     const pivot = new THREE.Group(); pivot.rotation.order = 'YXZ'; pivot.add(head); scene.add(pivot);
     // hit area for hover and click
-    const hit = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, NECK_H + Ht * .95, 8), new THREE.MeshBasicMaterial());
+    const hit = new THREE.Mesh(new THREE.CylinderGeometry(.17, .17, NECK_H + Ht * .95, 8), new THREE.MeshBasicMaterial());
     hit.position.y = BASE_H + (NECK_H + Ht * .95) / 2; hit.visible = false; hit.userData.k = p.k; fig.add(hit);
     scene.add(fig);
     F.set(p.k, { p, fig, body, neck, pivot, head, hit, s, Ht, W,
@@ -355,18 +360,18 @@ export async function createTable(stage, { players, lineup, bench = [], seats, o
       const want = f.yawTo != null ? f.yawTo : toCam * .55 + Math.sin(t * .6 + f.ph) * .06;
       f.yaw += (Math.atan2(Math.sin(want - f.yaw), Math.cos(want - f.yaw))) * Math.min(1, dt * 7);
       f.fig.rotation.y = f.yaw;
-      const sq = f.squash * .06, talkB = f.talk ? (f.lv != null ? f.lv * .01 : Math.max(0, Math.sin(t * 9)) * .006) : 0;
-      f.body.scale.set(f.s * (1 - sq * .5), f.s * (1 + sq + talkB), f.s * (1 - sq * .5));
+      const sq = f.squash * .09, talkB = f.talk ? (f.lv != null ? f.lv * .01 : Math.max(0, Math.sin(t * 9)) * .006) : 0;
+      f.body.scale.set(f.s * CHUNK * (1 - sq * .5), f.s * (1 + sq + talkB), f.s * CHUNK * (1 - sq * .5));
       f.neck.position.y = BASE_H + NECK_H * (1 + sq + talkB) - .042;
       // the spring: pitch (ax) and roll (az) around the neck
-      const K = 160, C = 9;
+      const K = 95, C = 5;
       const nod = f.talk ? (f.lv != null ? f.lv * .12 - .02 : Math.max(0, Math.sin(t * 7.5 + f.ph)) * .05 - .02) : 0;
       f.vx += (-K * (f.ax - nod) - C * f.vx) * dt; f.vz += (-K * f.az - C * f.vz) * dt;
       f.ax += f.vx * dt; f.az += f.vz * dt;
       // a slow idle wobble so the room is never still
-      const idle = Math.sin(t * 1.7 + f.ph) * .008, idle2 = Math.sin(t * 1.1 + f.ph * 1.7) * .03;
+      const idle = Math.sin(t * 1.7 + f.ph) * .018, idle2 = Math.sin(t * 1.1 + f.ph * 1.7) * .03;
       // the head sits on the neck, faces the fans, and turns toward whoever is talking
-      tmp.set(0, BASE_H + NECK_H * (1 + sq + talkB) + .004, 0).applyEuler(f.fig.rotation).add(f.fig.position);
+      tmp.set(0, BASE_H + NECK_H * (1 + sq + talkB) - .03, 0).applyEuler(f.fig.rotation).add(f.fig.position);
       f.pivot.position.copy(tmp);
       const camYaw = Math.atan2(camera.position.x - tmp.x, camera.position.z - tmp.z);
       let g = 0;
