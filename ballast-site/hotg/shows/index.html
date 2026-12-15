@@ -15,7 +15,7 @@
   --sky:#3f8ef0;--sky-d:#1f63c9;--sky-l:#a9d0ff;--mist:#eaf3ff;
   --panel:#e6e9ed;--panel-2:#d4d9df;--steel:#9aa2ab;--steel-d:#5e6670;--ink:#1d2733;
   --white:#fff;--red:#B3202E;--green:#17963F;--blue:#2E3FB0;--yellow:#F2A51A;
-  --red-d:#6E141D;--green-d:#0B5A25;--blue-d:#1A2670;--yellow-d:#8F5A00;--red-l:#FBE3E1;--green-l:#DDF3E3;--blue-l:#E3E7FA;--yellow-l:#FDF0D2;
+  --red-d:#6E141D;--green-d:#0B5A25;--blue-d:#1A2670;--yellow-d:#8F5A00;--red-l:#FBE3E1;--green-l:#DDF3E3;--blue-l:#E3E7FA;--yellow-l:#FDF0D2;--chrome:#8A94A0;--chrome-d:#3B434C;--chrome-l:#EEF1F4;
   --disp:'Audiowide',system-ui,sans-serif;--mono:'Share Tech Mono',ui-monospace,monospace;--body:'Exo 2',system-ui,sans-serif;
   --g:clamp(16px,3.2vw,44px);
 }
@@ -45,6 +45,15 @@ ul{list-style:none}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,99,201,.25),rgba(31,99,201,0) 35%,rgba(234,243,255,0) 70%,rgba(234,243,255,.35))}
 .hero__sky{position:relative;flex:1 0 auto;min-height:560px}
 @keyframes spin{to{transform:rotate(360deg)}}
+.lk{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.award{position:relative;padding:22px 18px 18px;border-radius:18px;text-align:center;background:linear-gradient(160deg,#fbfcfd,#dfe4ea 60%,#c9d0d8);box-shadow:0 6px 0 #aab3be,0 22px 30px -16px rgba(20,50,110,.5);overflow:hidden}
+.award::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.75) 45%,transparent 60%);transform:translateX(-60%);transition:transform .9s;pointer-events:none}
+.award:hover::before{transform:translateX(60%)}
+.award img{width:104px;height:104px;margin:0 auto 10px;animation:spin 40s linear infinite;filter:drop-shadow(0 8px 12px rgba(20,50,110,.3))}
+.award .k{font-size:22px;color:var(--ink)}
+.award p{font-size:14px;color:var(--steel-d);margin-top:6px}
+.award .pl{margin-top:12px;padding:8px;border-radius:8px;background:#2b333d;color:#e9edf2;font:12.5px var(--mono);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+@media (max-width:760px){.lk{grid-template-columns:1fr}}
 .par{position:absolute;will-change:transform}
 .dots--hot{opacity:0;mix-blend-mode:normal;background-image:radial-gradient(rgba(255,255,255,.95) 1.5px,transparent 2.1px);transition:opacity .4s;
   -webkit-mask:radial-gradient(circle 230px at var(--px,50%) var(--py,50%),#000 20%,transparent);mask:radial-gradient(circle 230px at var(--px,50%) var(--py,50%),#000 20%,transparent)}
@@ -601,6 +610,22 @@ ul{list-style:none}
           </div>
         </div>
         <div class="mq" aria-label="HOTG mesh shorts"><div class="mq__t" id="mq"></div></div>
+      </div>
+    </section>
+
+    <section class="win" id="lockers" style="--c:var(--chrome)">
+      <img class="win__bloom" src="/hotg/img/home/bloom-chrome.webp" alt="">
+      <div class="win__bar"><img src="/hotg/img/home/bloom-chrome.webp" alt="">Lockers<span class="ln"></span><span class="dt"><i></i><i></i><i></i></span></div>
+      <div class="win__b">
+        <div class="sh">
+          <h2><span class="disp">lockers</span></h2>
+          <div><p>Awards given by players to players. Players nominate and vote. HOTG makes a one-off award for each winner and presents it on a show or at a 3-on-3.</p></div>
+        </div>
+        <div class="lk">
+          <div class="award"><img src="/hotg/img/home/bloom-chrome.webp" alt=""><h3 class="k disp">city legend</h3><p>A street player from one city, picked by the pros who grew up there.</p><div class="pl">Los Angeles · to be voted</div></div>
+          <div class="award"><img src="/hotg/img/home/bloom-chrome.webp" alt=""><h3 class="k disp">best defender</h3><p>The defender players least wanted to face in a given decade.</p><div class="pl">1990s · to be voted</div></div>
+          <div class="award"><img src="/hotg/img/home/bloom-chrome.webp" alt=""><h3 class="k disp">best shooter</h3><p>The shooter players trusted most in a given decade.</p><div class="pl">2000s · to be voted</div></div>
+        </div>
       </div>
     </section>
 

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>HOTG brief for Baron</title>
+<meta name="theme-color" content="#3f8ef0">
+<link rel="icon" href="/hotg/shows/img/bloom-red.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Share+Tech+Mono&family=Exo+2:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#3f8ef0;--sky-d:#1f63c9;--mist:#eaf3ff;--panel:#e6e9ed;--panel-2:#d4d9df;--steel:#9aa2ab;--steel-d:#5e6670;--ink:#1d2733;--mute:#5b6470;
+  --red:#B3202E;--green:#17963F;--blue:#2E3FB0;--yellow:#F2A51A;--chrome:#8A94A0;
+  --red-d:#6E141D;--green-d:#0B5A25;--blue-d:#1A2670;--yellow-d:#8F5A00;--chrome-d:#3B434C;
+  --red-l:#FBE3E1;--green-l:#DDF3E3;--blue-l:#E3E7FA;--yellow-l:#FDF0D2;--chrome-l:#EEF1F4;
+  --disp:'Audiowide',system-ui,sans-serif;--mono:'Share Tech Mono',ui-monospace,monospace;--body:'Exo 2',system-ui,sans-serif;--g:clamp(16px,3.2vw,44px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--mist)}
+body{font:16px/1.5 var(--body);color:var(--ink);background:var(--mist) url(/hotg/img/mock-sky/sky.webp) center top/100% auto no-repeat;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.disp{font-family:var(--disp);font-weight:400;text-transform:lowercase;display:inline-block;transform:skewX(-12deg)}
+.w{max-width:1180px;margin:0 auto;padding:0 var(--g)}
+.top{display:flex;align-items:center;gap:12px;padding:18px 0}
+.top img{width:40px;height:40px}
+.top b{font:400 20px var(--disp);color:#fff;text-shadow:0 1px 10px rgba(20,70,160,.5)}
+.top a{margin-left:auto;font:600 14px var(--body);color:#fff;text-decoration:none;text-shadow:0 1px 8px rgba(20,70,160,.5)}
+.hd{padding:40px 0 46px;color:#fff}
+.hd h1{font-size:clamp(40px,6.4vw,92px);line-height:.95;text-shadow:0 2px 30px rgba(20,70,160,.35)}
+.hd p{max-width:720px;margin-top:16px;font:400 clamp(16px,1.4vw,20px)/1.45 var(--body);text-shadow:0 1px 10px rgba(20,70,160,.5)}
+.win{position:relative;border-radius:24px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);border:1px solid rgba(255,255,255,.95);box-shadow:0 20px 60px rgba(31,99,201,.14);margin-bottom:34px}
+.win__bar{display:flex;align-items:center;gap:10px;padding:12px 20px;border-bottom:1px solid rgba(255,255,255,.9);font:600 15px var(--body)}
+.win__bar img{width:24px;height:24px}
+.win__bar .ln{flex:1;height:1px;background:linear-gradient(90deg,#c7ccd2,transparent)}
+.win__b{padding:clamp(18px,2.4vw,32px)}
+h2{font-size:clamp(30px,3.4vw,48px);line-height:1;margin-bottom:12px}
+.lead{max-width:760px;color:var(--mute);font-size:17px}
+h3{font:600 19px var(--body);margin:26px 0 10px}
+
+/* what runs without Baron */
+.auto{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.auto li{list-style:none;padding:14px 16px;border-radius:14px;background:#fff;box-shadow:0 4px 0 #D3D9E1}
+.auto b{display:block;font:600 15px var(--body)}
+.auto span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.st{display:inline-block;margin-top:10px;padding:3px 8px;border-radius:6px;font:12px var(--mono)}
+.st--live{background:var(--green-l);color:var(--green-d)}
+.st--part{background:var(--yellow-l);color:var(--yellow-d)}
+.st--no{background:var(--panel);color:var(--steel-d)}
+
+/* tables */
+.tb{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.tb th{text-align:left;font:600 13px var(--body);color:var(--mute);padding:8px 10px 8px 0;border-bottom:2px solid var(--ink)}
+.tb td{padding:12px 10px 12px 0;border-bottom:1px solid #d3d8de;vertical-align:top}
+.tb td b{display:block;font-size:15px}
+.tb td small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.tb td a{font:12px var(--mono);color:var(--sky-d)}
+.tb input[type=text]{width:100%;min-width:140px;height:36px;padding:0 10px;border:0;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1.5px #c7ccd2;font:14px var(--body)}
+.scroll{overflow-x:auto}
+
+/* pick: a press key that stays down when chosen */
+.pk{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:10px;background:#fff;box-shadow:0 4px 0 #BFC8D4;font:600 13px var(--body);cursor:pointer;user-select:none;transition:transform .1s,box-shadow .1s,background .15s;white-space:nowrap}
+.pk input{position:absolute;opacity:0;pointer-events:none}
+.pk:hover{transform:translateY(-1px);box-shadow:0 5px 0 #BFC8D4}
+.pk:has(input:checked){background:var(--c,var(--ink));color:#fff;transform:translateY(3px);box-shadow:0 1px 0 var(--cd,#000)}
+.pk:has(input:focus-visible){outline:3px solid var(--sky);outline-offset:2px}
+.picks{display:flex;flex-wrap:wrap;gap:12px 10px;margin-top:8px}
+
+.hk{--k:var(--ink);--ks:#05080c;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border:0;border-radius:12px;background:var(--k);color:#fff;font:400 15px/1 var(--disp);text-transform:lowercase;cursor:pointer;box-shadow:0 5px 0 var(--ks),0 17px 22px -12px rgba(20,50,110,.5);transition:transform .12s,box-shadow .12s}
+.hk:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ks),0 21px 24px -12px rgba(20,50,110,.5)}
+.hk:active{transform:translateY(5px);box-shadow:0 0 0 var(--ks)}
+.hk:disabled{opacity:.5}
+.save{display:flex;align-items:center;gap:16px;margin-top:22px;flex-wrap:wrap}
+.save output{font-size:14px;color:var(--mute)}
+textarea{width:100%;min-height:84px;padding:12px 14px;border:0;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1.5px #c7ccd2;font:15px/1.45 var(--body);color:var(--ink);resize:vertical}
+textarea:focus,.tb input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--sky)}
+label.q{display:block;font:600 15px var(--body);margin:18px 0 8px}
+
+/* reels */
+.rv{display:grid;grid-template-columns:repeat(3,minmax(0,220px));gap:16px;margin-top:14px}
+.rv figure{display:flex;flex-direction:column;gap:8px}
+.rv .ph{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:3px solid #fff;box-shadow:0 10px 26px rgba(31,99,201,.18);background:#cfd4da}
+.rv .ph video,.rv .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rv figcaption{font-size:13px;color:var(--mute)}
+.rv figcaption b{display:block;color:var(--ink);font-size:14px}
+
+/* offer */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}
+.box{padding:16px 18px;border-radius:14px;background:#fff;box-shadow:0 4px 0 #D3D9E1}
+.box h4{font:600 15px var(--body);margin-bottom:8px}
+.box li{margin:6px 0 6px 18px;font-size:14.5px}
+.box--open{background:var(--yellow-l);box-shadow:0 4px 0 #EED9A6}
+
+/* lockers */
+.aw{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.award{position:relative;padding:22px 18px 18px;border-radius:18px;text-align:center;background:linear-gradient(160deg,#fbfcfd,#dfe4ea 60%,#c9d0d8);box-shadow:0 6px 0 #aab3be,0 22px 30px -16px rgba(20,50,110,.5);overflow:hidden}
+.award::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.75) 45%,transparent 60%);transform:translateX(-60%);transition:transform .9s}
+.award:hover::before{transform:translateX(60%)}
+.award img{width:104px;height:104px;margin:0 auto 10px;animation:spin 40s linear infinite;filter:drop-shadow(0 8px 12px rgba(20,50,110,.3))}
+.award .k{font-size:22px;color:var(--ink)}
+.award p{font-size:14px;color:var(--mute);margin-top:6px}
+.award .pl{margin-top:12px;padding:8px;border-radius:8px;background:#2b333d;color:#e9edf2;font:12.5px var(--mono);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.ft{padding:30px 0 50px;font-size:13px;color:var(--mute)}
+@media (max-width:900px){.auto{grid-template-columns:1fr 1fr}.aw{grid-template-columns:1fr}.two{grid-template-columns:1fr}.rv{grid-template-columns:repeat(3,1fr);gap:10px}}
+@media (max-width:560px){.auto{grid-template-columns:1fr}.tb.stack thead{display:none}.tb.stack tr{display:block;padding:12px 0;border-bottom:1px solid #d3d8de}.tb.stack td{display:block;border:0;padding:4px 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top"><img src="/hotg/shows/img/bloom-red.png" alt=""><b>hotg</b><a href="/hotg/shows/">HOTG home →</a></div>
+  <header class="hd">
+    <h1><span class="disp">baron's brief</span></h1>
+    <p>What HOTG does on its own, and the four things that need you. Your answers save to the HOTG team.</p>
+  </header>
+
+  <section class="win" style="--c:var(--sky-d)">
+    <div class="win__bar"><img src="/hotg/img/home/bloom-chrome.webp" alt="">Runs on its own<span class="ln"></span></div>
+    <div class="win__b">
+      <h2><span class="disp">runs on its own</span></h2>
+      <p class="lead">Status as of December 15, 2026.</p>
+      <ul class="auto">
+        <li><b>Clip archive</b><span>644 clips from 45 player podcasts, searchable by player and story.</span><i class="st st--live">Live</i></li>
+        <li><b>Reels</b><span>Podcast stories acted out by block figures in the player's own voice. Rendered in the browser, no GPU cost.</span><i class="st st--live">Live</i></li>
+        <li><b>GPU Reels</b><span>Higher-quality Blender renders on a rented GPU. Test frames done; full render not run.</span><i class="st st--part">Built, not run</i></li>
+        <li><b>Front Row table</b><span>Fans take seats, play games for XP and send questions to the shows.</span><i class="st st--live">Live</i></li>
+        <li><b>Ask HOTG</b><span>One box on the home page that sends fans to questions, Front Row, 3-on-3, Reels, merch or the archive.</span><i class="st st--live">Live</i></li>
+        <li><b>News clippings</b><span>Real news articles tied to the podcast clips that retell them. 9 checked by hand.</span><i class="st st--live">Live</i></li>
+        <li><b>XP</b><span>Fans earn XP on Front Row. Saved in each fan's browser only; nothing to spend it on yet.</span><i class="st st--part">Part built</i></li>
+        <li><b>3-on-3 page</b><span>Plan for a Los Angeles weekend: 16 teams, brand activation, merch truck. No dates.</span><i class="st st--part">Page only</i></li>
+        <li><b>Lockers awards</b><span>Awards given by players to players. Proposed below.</span><i class="st st--no">Not built</i></li>
+      </ul>
+    </div>
+  </section>
+
+  <form class="win" data-part="court" style="--c:var(--yellow);--cd:var(--yellow-d)">
+    <div class="win__bar"><img src="/hotg/img/marks/on-court-col.png" alt="">3-on-3 first contacts<span class="ln"></span></div>
+    <div class="win__b">
+      <h2><span class="disp">3-on-3: who to call</span></h2>
+      <p class="lead">The biggest 3-on-3 organizers in the US. Pick the ones you'd call first and add anyone you already know.</p>
+      <div class="scroll"><table class="tb stack">
+        <thead><tr><th>Organizer</th><th>Where</th><th>Facts</th><th>Call?</th><th>Notes</th></tr></thead>
+        <tbody id="orgs"></tbody>
+      </table></div>
+      <label class="q" for="court-who">People you know who run events, courts or city programs</label>
+      <textarea id="court-who" name="who" placeholder="Name, city, what they run"></textarea>
+      <label class="q">First city</label>
+      <div class="picks" id="cities"></div>
+      <div class="save"><button class="hk" type="submit">save</button><output></output></div>
+    </div>
+  </form>
+
+  <form class="win" data-part="reels" style="--c:var(--green);--cd:var(--green-d)">
+    <div class="win__bar"><img src="/hotg/img/marks/reels-col.png" alt="">Reels<span class="ln"></span></div>
+    <div class="win__b">
+      <h2><span class="disp">reels</span></h2>
+      <p class="lead">The system picks a story from a player podcast, writes the scenes and renders a Reel with the player's own audio. Nobody edits them by hand. The plan is one a night.</p>
+      <div class="rv">
+        <figure><span class="ph"><video src="/hotg/shows/reels/gilbert-arenas.mp4" poster="/hotg/shows/reels/gilbert-arenas.jpg" controls playsinline preload="none"></video></span><figcaption><b>Browser render</b>Gilbert Arenas' first NBA field goal</figcaption></figure>
+        <figure><span class="ph"><video src="/hotg/shows/reels/vince-carter-faces.mp4" poster="/hotg/shows/reels/vince-carter-faces.jpg" controls playsinline preload="none"></video></span><figcaption><b>Browser render</b>Vince Carter</figcaption></figure>
+        <figure><span class="ph"><img src="/hotg/img/home/gpu/mp-08.webp" alt="Blender test frame"></span><figcaption><b>GPU render, test frame</b>Marbury and Payton story</figcaption></figure>
+      </div>
+      <label class="q">Your call</label>
+      <div class="picks">
+        <label class="pk"><input type="radio" name="call" value="keep">Keep making them as is</label>
+        <label class="pk"><input type="radio" name="call" value="gpu">Move to the GPU look</label>
+        <label class="pk"><input type="radio" name="call" value="change">Change something first</label>
+        <label class="pk"><input type="radio" name="call" value="stop">Stop</label>
+      </div>
+      <label class="q" for="reels-n">What would you change, and whose stories should come first?</label>
+      <textarea id="reels-n" name="notes"></textarea>
+      <div class="save"><button class="hk" type="submit">save</button><output></output></div>
+    </div>
+  </form>
+
+  <form class="win" data-part="players" style="--c:var(--red);--cd:var(--red-d)">
+    <div class="win__bar"><img src="/hotg/img/marks/front-row-col.png" alt="">Players to invite<span class="ln"></span></div>
+    <div class="win__b">
+      <h2><span class="disp">players to invite</span></h2>
+      <p class="lead">Retired players who already host podcasts in the HOTG archive. Pick who you'd ask to join HOTG with you.</p>
+      <div class="two">
+        <div class="box"><h4>What HOTG already gives a player</h4><ul>
+          <li>Their podcast clips in the archive, searchable by fans.</li>
+          <li>Reels of their stories, made every night at no cost to them.</li>
+          <li>A seat at the Front Row table, with fan questions sent to their show.</li>
+          <li>A vote in the Lockers awards.</li>
+          <li>A spot at HOTG 3-on-3 events.</li>
+        </ul></div>
+        <div class="box box--open"><h4>Open: yours to decide</h4><ul>
+          <li>Pay, revenue share or equity.</li>
+          <li>Appearance fees at events.</li>
+          <li>How much time HOTG asks of them each month.</li>
+          <li>Who owns the Reels made from their stories.</li>
+        </ul></div>
+      </div>
+      <h3>Hosts in the archive</h3>
+      <div class="picks" id="hosts"></div>
+      <label class="q" for="players-n">Players without a podcast you'd ask, and what you'd offer</label>
+      <textarea id="players-n" name="notes"></textarea>
+      <label class="q" for="players-y">What would get a player to say yes?</label>
+      <textarea id="players-y" name="yes"></textarea>
+      <div class="save"><button class="hk" type="submit">save</button><output></output></div>
+    </div>
+  </form>
+
+  <form class="win" data-part="lockers" id="lockers" style="--c:var(--chrome-d);--cd:#000">
+    <div class="win__bar"><img src="/hotg/img/home/bloom-chrome.webp" alt="">Lockers<span class="ln"></span></div>
+    <div class="win__b">
+      <h2><span class="disp">lockers</span></h2>
+      <p class="lead">Awards given by players to players. Players nominate and vote. HOTG makes a one-off award for each winner and presents it on a show or at a 3-on-3.</p>
+      <div class="aw">
+        <div class="award"><img src="/hotg/img/home/bloom-chrome.webp" alt=""><span class="disp k">city legend</span><p>A street basketball legend from one city</p><div class="pl">Los Angeles · to be voted</div></div>
+        <div class="award"><img src="/hotg/img/home/bloom-chrome.webp" alt=""><span class="disp k">best defender</span><p>Best defender of an era</p><div class="pl">1990s · to be voted</div></div>
+        <div class="award"><img src="/hotg/img/home/bloom-chrome.webp" alt=""><span class="disp k">best shooter</span><p>Best shooter of an era</p><div class="pl">2000s · to be voted</div></div>
+      </div>
+      <label class="q">Awards to start with</label>
+      <div class="picks" id="awards"></div>
+      <label class="q" for="lockers-n">Names you'd nominate first, and other awards you'd add</label>
+      <textarea id="lockers-n" name="notes"></textarea>
+      <div class="save"><button class="hk" type="submit">save</button><output></output></div>
+    </div>
+  </form>
+
+  <p class="ft">Sources for the 3-on-3 list are linked in each row. Dates for 2027 come from local listings and may change.</p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ORGS=[
+  ['hoopitup','Hoop It Up','Atlanta · Milwaukee · Denver area','3-on-3 tour that partners with NBA teams. Atlanta Hawks event Oct 17, 2026. Milwaukee Deer District Aug 14–16, 2026.','https://www.nba.com/hawks/hoopitup'],
+  ['hoopfest','Spokane Hoopfest Association','Spokane, WA','Nonprofit. 2026: June 27–28, 450 courts over 45 city blocks. 2027 listed for June 26–27.','https://www.visitspokane.com/events/hoopfest'],
+  ['macker','Gus Macker','Michigan, New York, Minnesota, California, Missouri, Ohio','Town-by-town 3-on-3 tour. Camarillo, CA in Aug 2026, the first in California in 30 years. Zanesville, OH July 10–11, 2027.','https://macker.com'],
+  ['aeg','AEG / L.A. LIVE (Nike Basketball 3ON3)','Los Angeles','Downtown LA tournament. 2023: over 1,500 teams and 6,000 players. No 2026 edition found.','https://www.businesswire.com/news/home/20230503005932/en'],
+  ['big3','BIG3','Los Angeles, Detroit and other cities','3-on-3 league of former pros. 2026: 13 game dates in nine cities, opened June 20 at Intuit Dome.','https://big3.com/news/big3-schedule-released-as-ice-cube-hypes-2026-season-as-basketball-heaven-in-b-r-interview/'],
+  ['fiba','USA Basketball / FIBA 3x3','Birmingham, AL · Glendale, AZ','Pro 3x3 circuit. US Challengers in 2026 at FISE Birmingham and Phoenix (Sept 19–20).','https://www.fiba.basketball/en/news/top-ranked-contenders-collide-at-fiba-3x3-phoenix-challenger-2026']];
+$('orgs').innerHTML=ORGS.map(o=>`<tr><td><b>${esc(o[1])}</b><a href="${o[4]}" target="_blank" rel="noopener">source</a></td><td>${esc(o[2])}</td><td><small>${esc(o[3])}</small></td><td><label class="pk"><input type="checkbox" name="call" value="${o[0]}">Call</label></td><td><input type="text" name="n-${o[0]}" aria-label="Notes on ${esc(o[1])}"></td></tr>`).join('');
+$('cities').innerHTML=['Los Angeles','Atlanta','Milwaukee','Spokane','Phoenix','New York','Other'].map(c=>`<label class="pk"><input type="radio" name="city" value="${c}">${c}</label>`).join('');
+const HOSTS=[["Matt Barnes","All The Smoke",15],["Stephen Jackson","All The Smoke",18],["Gilbert Arenas","Gil's Arena",10],["Nick Young","Gil's Arena",3],["Brendan Haywood","Gil's Arena",0],["Iman Shumpert","Gil's Arena, Shump Street Podcast",17],["Kevin Garnett","KG Certified",19],["Paul Pierce","KG Certified, The Truth After Dark",34],["Richard Jefferson","Road Trippin'",2],["Channing Frye","Road Trippin'",0],["Kendrick Perkins","Road Trippin'",3],["Zach Randolph","Out the Mud",15],["Tony Allen","Out the Mud",16],["Lou Williams","Run It Back, The Underground Lounge",19],["Blake Griffin","The Stepback",8],["Shaquille O'Neal","The Big Podcast with Shaq",20],["Quentin Richardson","Knuckleheads",16],["Darius Miles","Knuckleheads",15],["Byron Scott","Byron Scott's Fast Break",14],["Carmelo Anthony","7PM in Brooklyn",25],["Dwight Howard","Above the Rim with DH12",15],["Vince Carter","Cousins",13],["Tracy McGrady","Cousins",15],["Jason Williams","Hoopin' N Hollerin'",16],["Dwyane Wade","WY Network",16],["Raymond Felton","To The Baha",0],["J.R. Smith","Par 3 Podcast",17],["Jeff Teague","Club 520 Podcast",22],["Rudy Gay","7PM in Brooklyn",16],["Austin Rivers","Off Guard",1]];
+$('hosts').innerHTML=HOSTS.map(h=>`<label class="pk" title="${esc(h[1])} · ${h[2]} clips"><input type="checkbox" name="ask" value="${esc(h[0])}">${esc(h[0])}</label>`).join('');
+$('awards').innerHTML=['City legend','Best defender of an era','Best shooter of an era','Best passer of an era','Toughest player of an era','Best teammate'].map(a=>`<label class="pk"><input type="checkbox" name="award" value="${a}">${a}</label>`).join('');
+
+/* save: each form posts its answers to /api/hotg-brief */
+document.querySelectorAll('form[data-part]').forEach(f=>f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const fd=new FormData(f), data={};
+  for(const [k,v] of fd.entries()){ if(!String(v).trim()) continue; (data[k]=data[k]||[]).push(String(v).slice(0,2000)); }
+  const out=f.querySelector('output'), b=f.querySelector('button[type=submit]');
+  b.disabled=true; out.textContent='Saving…';
+  let r; try{ r=await (await fetch('/api/hotg-brief',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({part:f.dataset.part,data})})).json() }catch{ r=null }
+  out.textContent=r&&r.ok?'Saved. The HOTG team has it.':'Could not save, try again.';
+  b.disabled=false;
+}));
+</script>
+</body>
+</html>
