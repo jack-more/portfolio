@@ -533,7 +533,7 @@ a:hover {
 }
 
 .rr-title {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans), sans-serif;
   font-size: 1.4rem;
   font-weight: 600;
   color: var(--text);
@@ -644,7 +644,7 @@ a:hover {
 }
 
 .artwork-title {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans), sans-serif;
   font-size: 1.4rem;
   font-weight: 600;
   color: var(--text);
@@ -687,7 +687,7 @@ a:hover {
 }
 
 .artwork-name {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans), sans-serif;
   font-size: 1.1rem;
   font-weight: 600;
   color: var(--text);
@@ -948,7 +948,7 @@ a:hover {
   pointer-events: none;
 }
 .art3d-cap { display: flex; align-items: baseline; gap: 10px; font-size: 13px; }
-.art3d-name { font-family: var(--font-serif), Georgia, serif; font-weight: 600; font-size: 16px; }
+.art3d-name { font-family: var(--font-sans), sans-serif; font-weight: 600; font-size: 16px; }
 .art3d-size { color: var(--text-secondary); font-size: 12px; }
 .art3d-status { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 7px; border: 1px solid; text-decoration: none; }
 .art3d-available { color: var(--green); border-color: var(--green); }
@@ -975,7 +975,7 @@ a.art3d-available:hover { background: var(--green); color: #fff; }
 .mast { margin-bottom: 14px; container-type: inline-size; }
 .mast-top { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600; padding-bottom: 7px; border-bottom: 3px double #000; }
 .mast-body { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 28px; padding-top: 4px; border-bottom: 1px solid #000; padding-bottom: 16px; }
-.mast-h { font-family: var(--font-news), Georgia, serif; font-weight: 400; font-size: 9.6cqi; line-height: 0.98; letter-spacing: -0.02em; margin: 0; padding: 14px 0 16px; border-bottom: 1px solid #000; }
+.mast-h { font-family: var(--font-sans), sans-serif; font-weight: 800; font-size: 7.4cqi; line-height: 0.98; letter-spacing: -0.01em; margin: 0; padding: 14px 0 16px; border-bottom: 1px solid #000; }
 .mast-text { padding-top: 14px; }
 .mast-list { list-style: none; margin: 0 0 14px; padding: 0; }
 .mast-list li { break-inside: avoid; display: flex; gap: 10px; align-items: baseline; font-size: 14.5px; line-height: 1.35; padding: 6px 0; border-top: 1px dashed var(--dash); }
@@ -991,7 +991,7 @@ a.art3d-available:hover { background: var(--green); color: #fff; }
   .mast-body { grid-template-columns: 1fr; gap: 14px; }
   .mast-fig { order: -1; display: flex; gap: 10px; align-items: end; }
   .mast-fig .pitch-portrait { width: 110px; height: 110px; }
-  .mast-h { font-size: 44px; }
+  .mast-h { font-size: 36px; }
   .mast-br { display: none; }
 }
 
