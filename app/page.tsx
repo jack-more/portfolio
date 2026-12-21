@@ -391,14 +391,14 @@ function Pitch() {
         <div className="mast-body">
           <div className="mast-text">
             <ul className="mast-list">
-              <li>A go-to-market plan</li>
-              <li>Ads that convert better</li>
-              <li>A funnel that converts better</li>
-              <li>Numbers you can actually trust</li>
-              <li>Then, agents that run the work on their own</li>
+              <li>Go-to-market: who to sell to, what to say, where to spend</li>
+              <li>Ads made and tested at volume</li>
+              <li>Landing pages and email that turn clicks into sales</li>
+              <li>Reporting matched to real orders</li>
+              <li>AI agents for the repetitive work</li>
             </ul>
             <p className="mast-dek">
-              I build all of it, through{" "}
+              I run all of it through my agency,{" "}
               <a href="https://ballast.la" target="_blank" rel="noopener noreferrer">Ballast Research</a>.
             </p>
             <div className="pitch-ctas">
