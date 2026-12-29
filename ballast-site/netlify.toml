@@ -67,6 +67,11 @@
     X-Robots-Tag = "noindex, nofollow, noarchive"
 
 [[headers]]
+  for = "/sections-lab/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+
+[[headers]]
   for = "/hero-lab/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow, noarchive"

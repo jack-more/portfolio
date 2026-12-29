@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ballast sections preview</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;800&family=Geist+Mono:wght@500&display=swap">
+<style>
+  :root{--ink:#0A0D18;--mute:#5E6372;--line:#E4E6EC;--paper:#FFFFFF;--soft:#F5F6F8;--honolulu:#0076B6;--orange:#F86608;--g:"Geist","Helvetica Neue",Arial,sans-serif;--m:"Geist Mono",ui-monospace,monospace;--mx:clamp(20px,5vw,88px);--max:1240px}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--g)}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--mx)}
+
+  /* top bar: local time, then the same header pill as ballast.la */
+  .bar{display:flex;justify-content:space-between;align-items:center;height:76px}
+  .clock{font:500 13px/1 var(--m);color:var(--mute)}
+  .nav{display:flex;gap:clamp(18px,3vw,40px);padding:12px 26px;background:#FEFDF8;border-radius:999px;box-shadow:0 0 0 1px var(--line),0 0 18px 8px rgba(255,255,255,.7)}
+  .nav a{font:500 14px/1 var(--m);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+  .book{font:600 14px/1 var(--g);text-decoration:none;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px}
+
+  .tag{display:inline-block;margin:28px 0 0;font:500 13px/1 var(--m);color:var(--mute)}
+  section{padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--line)}
+  section:first-of-type{border-top:0}
+  h2{margin:0 0 clamp(28px,4vw,48px);font-weight:800;font-size:clamp(32px,4vw,56px);letter-spacing:-.035em;line-height:1}
+
+  /* 1. clients */
+  .logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .logos li{display:flex;align-items:center;justify-content:center;height:clamp(84px,9vw,120px);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .logos img{max-width:58%;max-height:42%;object-fit:contain;filter:grayscale(1);opacity:.85;transition:filter .2s,opacity .2s}
+  .logos li:hover img{filter:none;opacity:1}
+
+  /* 2. services */
+  .svc{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,28px)}
+  .card h3{margin:0 0 14px;padding-top:16px;border-top:1px solid var(--ink);font-weight:800;font-size:22px;letter-spacing:-.02em}
+  .media{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--soft);margin-bottom:16px}
+  .media img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block}
+  .media.bally{background:linear-gradient(#5DB8EE,#9AD4F5);display:flex;align-items:flex-end;justify-content:center}
+  .media.bally img{width:62%;height:auto;object-fit:contain}
+  .media.ads{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--ink)}
+  .media.ads img{aspect-ratio:auto}
+  .media.nums{background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 20px}
+  .media.nums div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid rgba(255,255,255,.16);padding-bottom:6px}
+  .media.nums div:last-child{border-bottom:0}
+  .media.nums b{font-weight:800;font-size:clamp(18px,1.6vw,22px);letter-spacing:-.03em}
+  .media.nums span{font-size:12px;line-height:1.3;color:#C9CDD8;text-align:right;max-width:62%}
+  .card p{margin:0;font-size:16px;line-height:1.45;color:#2B2F3A}
+
+  /* 3. built at Ballast */
+  .built{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+  .built li{display:grid;grid-template-columns:minmax(180px,1fr) 2fr 72px;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+  .built b{font-weight:800;font-size:22px;letter-spacing:-.02em}
+  .built span{font-size:16px;line-height:1.45;color:#2B2F3A}
+  .built a,.built em{font:500 14px/1 var(--g);font-style:normal;white-space:nowrap;justify-self:end}
+  .built a{color:var(--honolulu);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+  .built em{color:var(--mute)}
+
+  @media (max-width:980px){.svc{grid-template-columns:repeat(2,1fr)}.logos{grid-template-columns:repeat(4,1fr)}}
+  @media (max-width:640px){
+    .nav{display:none}
+    .logos{grid-template-columns:repeat(2,1fr)}
+    .svc{grid-template-columns:1fr}
+    .built li{grid-template-columns:1fr;gap:6px}.built a,.built em{justify-self:start}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <span class="clock" id="clock">Los Angeles</span>
+    <nav class="nav"><a href="/#work">Work</a><a href="/#sports">Sports</a><a href="/#rd">Services</a><a href="/notes/">Notes</a></nav>
+    <a class="book" href="/#book">Book a call</a>
+  </div>
+  <span class="tag">Preview: sections for the ballast.la homepage</span>
+
+  <section id="clients">
+    <h2>Clients</h2>
+    <ul class="logos">
+      <li><img src="/marks/netflix.svg" alt="Netflix"></li>
+      <li><img src="/marks/disney.png" alt="Disney"></li>
+      <li><img src="/marks/peacock.png" alt="Peacock"></li>
+      <li><img src="/marks/universal.svg" alt="Universal"></li>
+      <li><img src="/marks/starzplay.png" alt="STARZPLAY"></li>
+      <li><img src="/marks/starbucks.png" alt="Starbucks"></li>
+      <li><img src="/marks/toyota.png" alt="Toyota"></li>
+      <li><img src="/marks/lg.png" alt="LG"></li>
+      <li><img src="/marks/bmw.svg" alt="BMW"></li>
+      <li><img src="/marks/near.png" alt="NEAR"></li>
+    </ul>
+  </section>
+
+  <section id="services">
+    <h2>What we do</h2>
+    <div class="svc">
+      <div class="card">
+        <div class="media"><img src="fanread.webp" alt="Fan Read, Ballast's fan research for all 30 NBA teams"></div>
+        <h3>Fan research</h3>
+        <p>Where your audience is, what they watch and who they follow, from YouTube, Reddit, TikTok, X, podcasts and search.</p>
+      </div>
+      <div class="card">
+        <div class="media bally"><img src="bally.webp" alt="Bally, the Ballast mascot"></div>
+        <h3>Brand world</h3>
+        <p>Characters, drops and events for the people who already follow the brand.</p>
+      </div>
+      <div class="card">
+        <div class="media ads">
+          <img src="/work/health/ads/sko-founder-1.webp" alt="">
+          <img src="/work/health/ads/sko-ai-spot.webp" alt="">
+          <img src="/work/health/ads/sko-dna.webp" alt="">
+        </div>
+        <h3>Paid media</h3>
+        <p>Meta, TikTok, Google, Snapchat and Reddit, with creators. 500 to 1,000 ads a month.</p>
+      </div>
+      <div class="card">
+        <div class="media nums">
+          <div><b>$50M+</b><span>paid media managed</span></div>
+          <div><b>$50</b><span>new-customer CAC on a $220 AOV</span></div>
+          <div><b>4×</b><span>blended ROAS at $2M+ a month</span></div>
+        </div>
+        <h3>Measurement</h3>
+        <p>Sales matched to real orders every week. Holdout tests before spend goes up.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="built">
+    <h2>Built at Ballast</h2>
+    <ul class="built">
+      <li><b>Fan Read</b><span>Fan research for all 30 NBA teams, with a data feed other tools can use.</span><a href="/fanread/">Open</a></li>
+      <li><b>Fan Map</b><span>Sports creators and their reach on YouTube.</span><a href="/fanmap/">Open</a></li>
+      <li><b>GTM Desk</b><span>Finds leads from public buying signals and tracks the pipeline against weekly targets.</span><em>Private</em></li>
+      <li><b>Highlight editor</b><span>Marks game footage frame by frame and cuts highlight edits to music.</span><em>Private</em></li>
+      <li><b>Morello Grotesk</b><span>A custom typeface, built on Onest under the Open Font License.</span><a href="https://jackmorello.com">See it</a></li>
+    </ul>
+  </section>
+</div>
+<script>
+  const c = document.getElementById('clock');
+  const tick = () => { c.textContent = 'Los Angeles ' + new Date().toLocaleTimeString('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit' }); };
+  tick(); setInterval(tick, 20000);
+</script>
+</body>
+</html>
