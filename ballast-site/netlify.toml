@@ -118,3 +118,8 @@
   to = "/"
   status = 301
   force = true
+
+[[headers]]
+  for = "/work/ppp/catalogue/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
